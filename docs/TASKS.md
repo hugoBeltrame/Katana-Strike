@@ -27,7 +27,7 @@
 | CORE-007 | ServerService (rôle du serveur) | Hugo | haute | Terminé | P2 | CORE-002 |
 | DATA-001 | DataService : chargement, sauvegarde, session lock | Hugo | critique | En vérification | P2 | CORE-002, CORE-005, ORG-002 |
 | DATA-002 | DataService : versions, migration, tests de perte | Hugo | haute | En vérification | P2 | DATA-001 |
-| COMBAT-001 | CombatConfig, ClassRegistry, configs Katana / Shuriken | Colin | critique | À faire | P2 | CORE-001 |
+| COMBAT-001 | CombatConfig, ClassRegistry, configs Katana / Shuriken | Colin | critique | En cours | P2 | CORE-001 |
 | COMBAT-002 | StateService (machine à états) | Colin | critique | À faire | P3 | CORE-002, COMBAT-001 |
 | COMBAT-003 | CooldownService | Colin | critique | À faire | P3 | CORE-002, COMBAT-001 |
 | COMBAT-004 | DamageService (PV, blocage, mort) | Colin | critique | À faire | P3 | COMBAT-002 |
@@ -190,7 +190,7 @@
 
 #### COMBAT-001 — CombatConfig, ClassRegistry, configs Katana / Shuriken
 - **Description** : toutes les valeurs du combat (PV, durées d'états, blocage, compte à rebours, durée max de manche) et des capacités de chaque classe. `ClassRegistry` liste les classes ; la capacité `Dash` n'existe que dans la config Katana.
-- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : En cours
 - **Dépendances** : CORE-001
 - **Dossiers / fichiers** : `ReplicatedStorage/Shared/Config/CombatConfig`, `ReplicatedStorage/Shared/Classes`
 - **Validation** : aucune valeur de combat en dur ailleurs ; la config Shuriken ne contient aucune capacité de déplacement autre que `Dodge`.
