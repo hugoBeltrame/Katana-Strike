@@ -687,7 +687,15 @@
 #### MAP-006 — Lobby explorable et vivant
 - **Description** : demande de Colin (2026-12-05 soir). (1) Grand temple (`E_GrandTemple/Hondo`) ouvert, intérieur complet, 6 autels de matchmaking (1v1 / 2v2 / 3v3 × Unranked / Ranked) qui utilisent le tag existant `MatchKiosk` et `LobbyZoneController` (aucun nouveau système, règles de groupe et de déblocage Ranked inchangées, côté serveur de Hugo). (2) Plus aucune inscription « Sake ». (3) Toutes les maisons du village ouvertes, avec intérieur différent (forge, maison de thé, herboristerie, auberge…). (4) Sanctuaire du temple 3v3 (à côté du dojo 1v1) ouvert et transformé en salle d'entraînement branchée sur `TrainingService` (4 classes : Katana, Shuriken, Sarbacane, Éventail). (5) Mannequins ragdoll physiques, réaction selon la classe, chute puis retour à leur place. (6-9) Passe qualité, lumière, sons, bugs, mobile. Mobilier fait dans Blender.
 - **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
-- **Dossiers / fichiers** : `Workspace`, `ServerScriptService/Combat/TrainingService` (+ module enfant `DummyRagdoll`), `Shared/Config/TrainingDummyConfig` (nouveau), `ServerStorage/MapKit3` (mobilier Blender). Scripts : fichiers du projet `combat/map/luau/L_*.luau`. Rien dans les dossiers de Hugo.
+- **Fait (2026-12-06, testé en playtest Studio)** :
+  - « Sake » retiré (maison renommée `Maison_GUERRIERS`, offrandes de la grotte).
+  - Mannequins ragdoll (`TrainingService/DummyRagdoll` + `TrainingDummyConfig`) : réaction selon la classe et la force, poison vert (Sarbacane), poussée du vent (Éventail), chute à la mort puis retour en place avec toute la vie, aucune chute à travers le sol.
+  - Grand temple : intérieur complet + 6 autels `Autel_<format>_<mode>` (tag `MatchKiosk` existant ; E sur l'autel 1v1 Non classé → `SetMode Unranked` + `SetFormat 1v1` + page Jouer). Ancienne façade dans `ServerStorage/Backup_MAP006/HondoFacade`.
+  - Salle d'entraînement `D_Temple3v3/SalleEntrainement` (tag `KS_TrainingArena`, lu par `TrainingService`) : 4 postes Katana / Shuriken / Sarbacane / Éventail, socles copiés de `TrainingArena`, mannequins ragdoll.
+  - 12 maisons ouvertes : porte coulissante (client `Combat/DoorController` + `Shared/Config/DoorConfig`, visuelle seulement), marche, intérieur différent par maison (thé, soba, forge avec feu, douceurs, auberge, guerriers, tissus, herboriste avec sarbacanes, boutique, archerie, artisan, grenier), 2 cachettes.
+  - Lumières d'intérieur (attribut `KS_Interior`) allumées jour et nuit (`EnvironmentController`).
+- **Reste** : importer `KatanaMobilier.fbx` (Colin) puis remplacer les meubles provisoires (`KS_Provisoire`) ; sons forge / temple ; tests à plusieurs clients ; passe mobile.
+- **Dossiers / fichiers** : `Workspace`, `ServerScriptService/Combat/TrainingService` (+ module enfant `DummyRagdoll`), `Shared/Config/TrainingDummyConfig`, `Shared/Config/DoorConfig`, `StarterPlayerScripts/Combat/DoorController`, `Combat/EnvironmentController`, `ServerStorage/MapKit3` (mobilier Blender). Scripts : fichiers du projet `combat/map/luau/L_*.luau`, `combat/map/client/`, `combat/training/`. Rien dans les dossiers de Hugo.
 - **Dépendances** : MAP-005
 - **Date** : 2026-12-05
 

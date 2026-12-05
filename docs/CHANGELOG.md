@@ -2,6 +2,9 @@
 
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
+## 2026-12-06
+- **Colin (IA)** · MAP-006 (en cours) · Lobby explorable : grand temple = salle de matchmaking (6 autels 1v1 / 2v2 / 3v3 × Non classé / Classé sur le tag `MatchKiosk` existant, aucun nouveau système) ; salle d'entraînement des 4 classes dans le sanctuaire du temple 3v3 (tag `KS_TrainingArena`) ; mannequins ragdoll physiques (réaction par classe, poison, vent, chute puis retour) ; 12 maisons ouvertes avec porte coulissante (`DoorController`) et intérieur propre à chaque métier ; lumières d'intérieur allumées jour et nuit ; plus aucune inscription « Sake ». Kit de 37 meubles fait dans Blender (`combat/map/blender_mobilier/`), import en attente. Testé en playtest Studio.
+
 ## 2026-12-05
 - **Hugo (IA)** · FPS-014 (D-027) · Classes Sarbacane et Éventail (armes, effets, sons, icônes faits dans Blender) ; Katana 32 dégâts et cadence 0,52 s ; costumes Blender des 4 classes (tissus qui flottent) ; socles d'entraînement Sarbacane / Éventail. Place v113.
 - **Colin (IA)** · MAP-005 · Nouveaux cerisiers faits dans Blender d'après 209 photos de référence (`combat/map/references/sakura/REFERENCES_SAKURA.md`) : 5 variantes (Yoshino, Shidare pleureur, Kanzan, Jeune, Buisson), fleurs en cartes texturées (image `SakuraFleurs.png` intégrée au FBX), branches fines visibles. Les 33 sakura de l'île remplacés (`ServerStorage/SakuraKit3`, anciens dans `ServerStorage/Backup_MAP005_SakuraV3`) : tronc solide (cylindre invisible), fleurs traversables, taille et rotation au hasard, pétales qui tombent. Réglages dans `EnvironmentConfig.SakuraV3`. Testé en playtest Studio. Captures `docs/screenshots/map-sakura-v4.jpg`, `sakura-v4-blender.jpg`.
