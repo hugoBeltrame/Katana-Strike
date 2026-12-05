@@ -89,6 +89,12 @@
 - **Ordre des tâches (demande de Colin)** : avancer ROUND-001 juste après COMBAT-006 dans `TEAM_ASSIGNMENTS.md` (critique, bloque MATCH-001).
 - **Conséquences** : contrats v1.0 = v0.1 + ces précisions. D-005, D-007, D-009, D-010 : hors combat, Colin laisse Hugo trancher.
 
+## D-018 — Joueurs qui quittent un match en cours
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
+- **Décision** : un joueur parti avant la fin du match (et absent au moment du résultat) compte **toujours une défaite**, même si son équipe gagne : statistiques (match joué, défaite, manches, éliminations / morts) et MMR caché ou Ranked calculés comme une défaite depuis l'instantané pris à son arrivée. Il ne reçoit ni XP, ni pièces, ni victoire de déblocage du Ranked.
+- **Mise en œuvre** : `DataService.QueuePatch` (MATCH-003) : la mise à jour est appliquée sur le serveur où son profil est ouvert, sinon à sa prochaine connexion ; jamais d'écrasement d'un profil ouvert ailleurs.
+- **Conséquences** : quitter n'évite plus une défaite Ranked. Un joueur qui revient pendant le match (reconnexion D-012 §5) est présent à la fin et compte normalement.
+
 ## D-017 — Interfaces construites par code
 - **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
 - **Décision** :

@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.7** (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.8** (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -60,6 +60,7 @@ Seul module qui lit et écrit les DataStores.
 | `IncrementStat(player, key: string, amount: number): boolean` | raccourci pour `stats` ; clé inconnue = refus |
 | `ForceSave(player): boolean` | sauvegarde immédiate (fin de match, achat) |
 | `IsMemoryOnly(): boolean` | `true` en Studio sans accès aux API (rien n'est sauvegardé) |
+| `QueuePatch(userId, patchId, ops): boolean` | mise à jour d'un joueur **absent de ce serveur** : `ops = { { op = "inc" \| "set", path = {...}, value } }`, appliquée une seule fois (anti-doublon par `patchId`) par le serveur qui a le profil ouvert (MessagingService + sauvegarde auto) ou au prochain chargement. DataStore `ProfilePatches_v1` (MATCH-003) |
 
 Schéma `PlayerData` v1 :
 ```lua
@@ -157,8 +158,8 @@ sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de class
 | `PartyService` | `GetParty(player): Party?`, `GetPartyByUserId(userId): Party?`, `GetPartyById(partyId): Party?`, `IsLeader(player): boolean`, `SetSearching(partyId, boolean)` (réservé à MatchmakingService), `PartyChanged: Signal(partyId, party)`, `PartyDisbanded: Signal(partyId)`. Toutes les valeurs renvoyées sont des copies. |
 | `LobbyService` | `IsAvailable(player): boolean`, `GetStatus(player): string`, `SetBusy(player, reason?)` (`"Searching"`, `"Teleporting"` ; `nil` = disponible), `AvailabilityChanged: Signal(player, available, status)`. Attribut `KS_Status` sur le joueur (`"Loading"`, `"Available"` ou la raison) lisible par l'UI. |
 | `MatchmakingService` | `IsSearching(player): boolean`, `CancelSearch(player)`, `FindMatches(tickets, teamSize, now)` (calcul pur). Lobby uniquement. |
-| `UnrankedMMRService` | `GetRating(player, format): (rating, deviation)` (incertitude d'inactivité incluse), `GetTeamRating(players, format): number`, `ApplyResult(result: MatchResult, spec: MatchSpec): boolean` (Unranked seulement, idempotent par `matchId`), `Compute(teamA, teamB, scoreA)` (calcul pur). Jamais exposé au client. |
-| `RankedService` | `IsUnlocked(player): boolean`, `GetRank(player, format): (rankId, division, mmr)` (division 3 = la plus basse), `GetTeamMMR(players, format)`, `RegisterWin(player, result, spec): (counted, reason?)` (règles D-009, appelé par MatchService pour chaque gagnant Unranked), `ApplyResult(result, spec): { [userId]: Change }` (Ranked, idempotent ; `Change` = mmr et rang avant / après pour `MatchSummary`), `RankFromMMR(mmr)`. |
+| `UnrankedMMRService` | `GetRating(player, format): (rating, deviation)` (incertitude d'inactivité incluse), `GetTeamRating(players, format): number`, `ApplyResult(result, spec, snapshot?): (applied, absentUpdates)` (Unranked seulement, idempotent par `matchId` ; absents = défaite, D-018), `Compute(teamA, teamB, scoreA)` (calcul pur). Jamais exposé au client. |
+| `RankedService` | `IsUnlocked(player): boolean`, `GetRank(player, format): (rankId, division, mmr)` (division 3 = la plus basse), `GetTeamMMR(players, format)`, `RegisterWin(player, result, spec): (counted, reason?)` (règles D-009, appelé par MatchService pour chaque gagnant Unranked), `ApplyResult(result, spec, snapshot?): ({ [userId]: Change }, absentUpdates)` (Ranked, idempotent, absents = défaite D-018 ; `Change` = mmr et rang avant / après pour `MatchSummary`), `RankFromMMR(mmr)`. |
 | `ProgressionService` | `AddXP(player, amount, source): { levelsGained, coins, items }?` (récompenses de niveau données dans la même mise à jour), `GetLevel(player): (level, xp, xpToNext)`, `XPToNext(level)`, `GetLevelRewards(level)`, `LevelUp: Signal(player, newLevel, rewards)` |
 | `RewardService` | `GrantMatchRewards(result, spec): { [userId]: { xp, coins, levelsGained, items } }` (idempotent, rien si `Aborted`), `ComputeMatchRewards(result, spec, userId)`. Les récompenses de niveau sont dans ProgressionService. |
 | `InventoryService` | `Owns(player, itemId)`, `Grant(player, itemId, source)`, `Equip(player, itemId): (ok, reason?)`, `Unequip(player, slot)`, `GetOwned(player)`, `GetEquipped(player): { katanaSkin, shurikenSkin, title, effect }`, `EquippedChanged: Signal(player, equipped)` |

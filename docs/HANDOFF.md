@@ -8,7 +8,7 @@
 - **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;
   MatchService fait (MATCH-001 / 002 en vérification). **Le jeu est jouable de bout en bout en théorie** : prochaine étape INT-001 sur le jeu publié avec 2 comptes.
 - Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 fait : RoundService prêt pour MATCH-001 (Hugo). Test Studio : attribut `KS_StudioTestMatch` sur ServerScriptService + Server and Clients à 2 joueurs.
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 23.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 24.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
 ## Ce qui existe dans Studio (côté Hugo)
@@ -43,7 +43,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 - D-001 2 développeurs · D-002 pas de Rojo · D-003 serveur autoritaire, un seul DataService · D-004 bootstrap par côté
 - D-005 matchmaking MemoryStore + serveur élu · D-006 **une seule place** lobby + match · D-008 propriétaires des dossiers ajoutés à CLAUDE.md
 - D-009 anti-abus du déblocage Ranked · D-010 MMR (Glicko simplifié caché, Elo Ranked) · D-011 / D-012 contrat MatchService ↔ RoundService
-- D-013 détails des fondations · D-014 règles des groupes · D-015 détails du matchmaking · D-016 extensions CombatService (Colin) · D-017 interfaces par code
+- D-013 détails des fondations · D-014 règles des groupes · D-015 détails du matchmaking · D-016 extensions CombatService (Colin) · D-017 interfaces par code · D-018 joueurs qui quittent = défaite
 
 ## En attente
 - **D-007** : la place appartient au compte de **Colin** (« lebosseabab ») ; Hugo = « princesse_hugo ». Groupe Roblox commun à décider avant la publication.
@@ -53,7 +53,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 ## Prochaines tâches
 | Qui | Tâche |
 |---|---|
-| Hugo | MATCH-003 (joueurs partis), RANK-003 / RANK-004, SOC-003 ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
+| Hugo | RANK-003 / RANK-004, SOC-003 ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
 | Colin | VFX-001, ANIM-001 → MAP-002 |
 
 ## Points de vigilance
