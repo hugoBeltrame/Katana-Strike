@@ -17,6 +17,8 @@
   une parade la bloque sans étourdir. **Propulsion** (E, cooldown 7 s) : +26 studs de hauteur (marge accordée par le serveur,
   `MovementService.GrantVertical`). **Vol plané** (passif, maintenir saut en l'air) : chute plafonnée à 8 studs/s, jamais de montée,
   vitesse horizontale max 18 ; le serveur pose `KS_Gliding` (remote `Glide`).
+- **VisÃ©e de l’onde** (2026-12-05, demande de Hugo) : l’onde part vers l’endroit regardÃ©, haut et bas compris ; si elle touche le sol
+  (ou un plafond), elle le rase et continue Ã  l’horizontale (Ã©vÃ©nement `GustTurn = { id, pos, dir }`).
 - **Dash** toujours exclusif au Katana ; esquive, course, glissade, double saut, wall jump communs aux quatre classes.
 - **Costumes** : modélisés et texturés dans Blender (`blender/costumes_ks.py`), une pièce par partie du corps, adaptés à la taille de
   chaque avatar (`Assets/Costumes/<Classe>`, attributs `Part` / `Offset` / `Flow`) ; tissus flottants animés par `ClothController`.
