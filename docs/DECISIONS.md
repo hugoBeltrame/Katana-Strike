@@ -43,7 +43,11 @@
 - **Contexte** : la place `82701005902580` appartient à un compte utilisateur (« lebosseabab »). Team Create fonctionne avec une place personnelle, mais les revenus, les droits API et la transmission sont plus simples avec un groupe Roblox.
 - **Décision proposée** : garder la place actuelle pour le développement ; envisager un groupe Roblox commun avant la publication publique.
 - **Conséquences** : à vérifier par Hugo : quel compte possède la place, et Colin a-t-il les droits d'édition.
-- **Constat du 2026-12-05** : Team Create est déjà actif (la sauvegarde de la place part en Team Create). Reste ouvert : compte propriétaire et groupe Roblox.
+- **Constat du 2026-12-05** : Team Create est déjà actif (la sauvegarde de la place part en Team Create).
+- **Réponse de Hugo (2026-12-05)** : « lebosseabab » est le compte de **Colin** (propriétaire de l'expérience) ; Hugo travaille avec le compte « princesse_hugo » (collaborateur Team Create).
+  Conséquences : les réglages de l'expérience réservés au propriétaire (Game Settings > Security, dont « Enable Studio Access to API Services »,
+  publication, monétisation) se font depuis le compte de Colin ou après qu'il a donné les droits nécessaires à Hugo.
+  Statut : place gardée telle quelle pour le développement ; le passage à un groupe Roblox commun reste à décider avant la publication publique.
 
 ## D-008 — Dossiers non listés dans CLAUDE.md §4
 - **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05) · lignes ajoutées à `CLAUDE.md` §4

@@ -32,8 +32,8 @@ Exemple complet dans `API_CONTRACTS.md` §6.
 - D-013 détails des fondations (Remotes créés par le serveur, types, `GetPrivateServerId`, appels sans `self`, mode mémoire)
 
 ## En attente
-- **D-007** : quel compte possède la place, faut-il un groupe Roblox (Hugo).
-- **ORG-002** (Hugo, action manuelle) : activer « Enable Studio Access to API Services » (Game Settings > Security) et confirmer que Colin a l'accès Team Create.
+- **D-007** : la place appartient au compte de **Colin** (« lebosseabab ») ; Hugo = « princesse_hugo ». Groupe Roblox commun à décider avant la publication.
+- **ORG-002** (action manuelle, compte de Colin si Hugo n'a pas les droits) : activer « Enable Studio Access to API Services » (Game Settings > Security).
 - **DATA-001 / DATA-002** « En vérification » : à retester avec le vrai DataStore après l'activation de l'accès API.
 
 ## Prochaines tâches
