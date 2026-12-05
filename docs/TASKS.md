@@ -61,7 +61,7 @@
 | INV-001 | ItemConfig et InventoryService | Hugo | moyenne | À faire | P5 | DATA-001 |
 | SHOP-001 | ShopService | Hugo | moyenne | À faire | P5 | INV-001 |
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | À faire | P5 | INV-001, COMBAT-006 |
-| MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | À faire | P6 | DATA-001 |
+| MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | En cours | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | À faire | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | À faire | P6 | MATCH-002 |
 | RANK-003 | Saisons et récompenses de fin de saison | Hugo | moyenne | À faire | P6 | RANK-001, PROG-002 |
@@ -470,7 +470,7 @@
 
 #### MMR-001 — UnrankedMMRService
 - **Description** : note + incertitude par format (type Glicko simplifié), mise à jour après chaque match Unranked, comparaison de la moyenne d'équipe ; jamais envoyée au client.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : DATA-001
 - **Dossiers / fichiers** : `ServerScriptService/Competitive/UnrankedMMRService`
 - **Validation** : tests sur des séries de résultats simulés (l'incertitude baisse, un nouveau joueur bouge plus vite) ; aucun remote n'expose la valeur.
