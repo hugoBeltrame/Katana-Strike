@@ -55,7 +55,7 @@
 | MM-003 | Matchmaking : réservation et téléportation | Hugo | critique | En vérification | P4 | MM-002 |
 | MATCH-001 | MatchService : accueil des joueurs et lancement | Hugo | critique | En vérification | P4 | CORE-007, ROUND-001 |
 | MATCH-002 | MatchService : résultats et retour au lobby | Hugo | critique | En vérification | P4 | MATCH-001, DATA-001 |
-| MATCH-003 | Résultats des joueurs partis avant la fin (écriture hors ligne) | Hugo | haute | À faire | P4 | MATCH-002 |
+| MATCH-003 | Résultats des joueurs partis avant la fin (écriture hors ligne) | Hugo | haute | En cours | P4 | MATCH-002 |
 | INT-001 | Intégration bout en bout lobby → match → lobby | Hugo | critique | À faire | P4 | MM-003, MATCH-002, KATANA-001, SHURI-001 |
 | PROG-001 | LevelConfig et ProgressionService | Hugo | haute | Terminé | P5 | DATA-001 |
 | PROG-002 | RewardService | Hugo | moyenne | Terminé | P5 | PROG-001, INV-001 |
@@ -419,7 +419,7 @@
 
 #### MATCH-003 — Résultats des joueurs partis avant la fin
 - **Description** : aujourd'hui un joueur qui quitte avant la fin n'est ni pénalisé (MMR, défaite) ni récompensé, ce qui permet d'éviter une défaite Ranked en partant. Ajouter à DataService une écriture « hors ligne » sûre (UpdateAsync qui respecte le verrou ; si le joueur est déjà chargé sur un autre serveur, transmettre la mise à jour par MessagingService) et l'appeler depuis MatchService pour les absents.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : MATCH-002
 - **Dossiers / fichiers** : `ServerScriptService/Core/DataService`, `ServerScriptService/Competitive/MatchService`, `RankedService`, `UnrankedMMRService`
 - **Validation** : un joueur qui quitte un match Ranked perd son MMR et une défaite est comptée, sans écraser un profil ouvert ailleurs.
