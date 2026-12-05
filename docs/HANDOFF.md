@@ -9,7 +9,7 @@
   MatchService fait (MATCH-001 / 002 en vérification). **Le jeu est jouable de bout en bout en théorie** : prochaine étape INT-001 sur le jeu publié avec 2 comptes.
 - Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 fait : RoundService prêt pour MATCH-001 (Hugo). Test Studio : attribut `KS_StudioTestMatch` sur ServerScriptService + Server and Clients à 2 joueurs. KATANA-001..004, SHURI-001..004, ANTI-001, VFX-001 faits (contrôleurs client : `InputController.Fire` utilisable par le HUD). HUD-001 fait : le HUD s'affiche quand le personnage a `ClassId`. **Pour Hugo** : le menu principal doit être masqué sur le serveur de match, sinon il couvre le HUD. MAP-001 (arène `Dojo`) et MAP-002 (entraînement dans le lobby, `TrainingService` active le combat sur le serveur lobby pour les joueurs sur les socles) faits. MAP-003 : décor du lobby + **StreamingEnabled activé** (Hugo : côté client, utiliser WaitForChild pour les objets du Workspace). COS-001 fait : les modèles sont dans `Assets/Cosmetics/<ItemId>` (pas besoin de `assetPath` dans ItemConfig) ; tout nouvel objet KatanaSkin / ShurikenSkin / Effect doit avoir son modèle à ce nom (sinon arme par défaut).
 - **Colin, 2026-12-05 (animations et katanas)** : ANIM-001 fait, en vérification. Course R15 avec flou (`MovementController`). 9 animations de combat publiées et branchées : sabre, blocage, dash, lancer, triple, recharge, esquive, étourdi, mort. Règles dans D-019. COS-002 : 5 nouveaux katanas 3D dans `Assets/Cosmetics`. Les skins existants changent de modèle, pas d'ItemId. COS-003 fait par Hugo (`skin_katana_or`, 2000 pièces). Le jeu doit être republié pour que tout passe en ligne.
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 50.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 54.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
 ## Ce qui existe dans Studio (côté Hugo)
@@ -39,6 +39,10 @@ Exemple complet dans `API_CONTRACTS.md` §6.
 
 **Côté match** : le serveur de match retrouve sa fiche avec `mm_servers[ServerService.GetPrivateServerId()]` → `matchId`,
 puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Matchmaking`). C'est le travail de MATCH-001.
+
+## Chantier FPS (D-022) — en cours, IA de Hugo
+- Fait : vue à la première personne (`FirstPersonController`), course / double saut / wall jump (`ParkourController` + `MovementService`), parade, dash long, esquive transparente, Shuriken (2 tirs, chargeur 12, recharge auto, projectiles 3D), effets. Animations provisoires.
+- Reste : vérifications visuelles (Studio ne rendait plus la 3D), tests à 2 joueurs (parade, transparence), animations définitives après les vidéos de Hugo (FPS-010). Colin ne touche pas ces fichiers pendant le chantier.
 
 ## Décisions prises
 - D-001 2 développeurs · D-002 pas de Rojo · D-003 serveur autoritaire, un seul DataService · D-004 bootstrap par côté

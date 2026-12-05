@@ -24,6 +24,7 @@
      double saut, wall jump limité (pas de sauts infinis). Le dash long reste au Katana seul.
   7. Animations : provisoires d'abord ; définitives après les vidéos de référence de Hugo. Publication depuis le compte
      propriétaire du jeu (Colin).
+- **Modèle du shuriken** : construit en pièces Roblox dans Studio plutôt qu'importé depuis Blender, car un maillage importé avec le compte de Hugo pourrait ne pas être autorisé dans le jeu de Colin. Blender reste prévu pour les animations (publiées par Colin).
 - **Contrats** : `UseAbility` → Katana `Slash`, `Parry`, `Dodge`, `Dash` ; Shuriken `ThrowSingle`, `ThrowTriple`, `Dodge`.
   `SetBlocking` est retiré. Voir `API_CONTRACTS.md` (mis à jour au fil des lots).
 
