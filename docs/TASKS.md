@@ -33,14 +33,14 @@
 | COMBAT-004 | DamageService (PV, blocage, mort) | Colin | critique | Terminé | P3 | COMBAT-002 |
 | COMBAT-005 | CombatService et Remotes/Combat | Colin | critique | Terminé | P3 | CORE-004, COMBAT-002, COMBAT-003 |
 | COMBAT-006 | ClassService et AbilityService | Colin | critique | Terminé | P3 | COMBAT-005 |
-| KATANA-001 | Katana : attaque au sabre | Colin | haute | À faire | P3 | COMBAT-006, COMBAT-004 |
-| KATANA-002 | Katana : blocage | Colin | haute | À faire | P3 | KATANA-001 |
-| KATANA-003 | Katana : esquive courte | Colin | haute | À faire | P3 | COMBAT-006 |
-| KATANA-004 | Katana : projection vers l'avant (dash) | Colin | haute | À faire | P3 | KATANA-003, ANTI-001 |
+| KATANA-001 | Katana : attaque au sabre | Colin | haute | En cours | P3 | COMBAT-006, COMBAT-004 |
+| KATANA-002 | Katana : blocage | Colin | haute | En cours | P3 | KATANA-001 |
+| KATANA-003 | Katana : esquive courte | Colin | haute | En cours | P3 | COMBAT-006 |
+| KATANA-004 | Katana : projection vers l'avant (dash) | Colin | haute | En cours | P3 | KATANA-003, ANTI-001 |
 | SHURI-001 | Shuriken : tir individuel | Colin | haute | À faire | P3 | COMBAT-006, COMBAT-004 |
 | SHURI-002 | Shuriken : tir triple et choix selon distance | Colin | haute | À faire | P3 | SHURI-001 |
 | SHURI-003 | Shuriken : munitions et rechargement | Colin | haute | À faire | P3 | SHURI-001 |
-| SHURI-004 | Shuriken : esquive courte | Colin | haute | À faire | P3 | KATANA-003 |
+| SHURI-004 | Shuriken : esquive courte | Colin | haute | En cours | P3 | KATANA-003 |
 | ANTI-001 | Contrôle serveur des déplacements spéciaux | Colin | haute | Terminé | P3 | COMBAT-005 |
 | ROUND-001 | RoundService BO3 / BO5 + mode test Studio | Colin | critique | Terminé | P3 | COMBAT-005, CORE-005 |
 | ANIM-001 | Animations des deux classes | Colin | moyenne | À faire | P3 | COMBAT-006 |
@@ -241,7 +241,7 @@
 
 #### KATANA-001 — Attaque au sabre
 - **Description** : hitbox serveur (portée et angle depuis la config), dégâts, cooldown, animation.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : COMBAT-006, COMBAT-004
 - **Dossiers / fichiers** : `Combat/Abilities/Katana`, `Shared/Classes/Katana`, `Assets/Animations`
 - **Validation** : touche une cible à portée, rate hors portée ; ne touche pas un allié.
@@ -249,7 +249,7 @@
 
 #### KATANA-002 — Blocage
 - **Description** : état `Blocking` maintenu, dégâts réduits / annulés selon les règles, prévu pour une parade parfaite future.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : KATANA-001
 - **Dossiers / fichiers** : `Combat/Abilities/Katana`, `CombatConfig`
 - **Validation** : un coup de sabre bloqué applique la règle de blocage ; impossible d'attaquer en bloquant.
@@ -257,7 +257,7 @@
 
 #### KATANA-003 — Esquive courte
 - **Description** : déplacement court dans la direction des commandes, cooldown, invulnérabilité éventuelle selon la config. Module d'esquive réutilisable par les deux classes.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : COMBAT-006
 - **Dossiers / fichiers** : `Combat/Abilities`, `Shared/Classes/Katana`
 - **Validation** : distance conforme à la config, cooldown respecté.
@@ -265,7 +265,7 @@
 
 #### KATANA-004 — Projection vers l'avant (dash)
 - **Description** : dash vers l'avant, distance supérieure à l'esquive, cooldown propre, collisions, **Katana uniquement**.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : KATANA-003, ANTI-001
 - **Dossiers / fichiers** : `Combat/Abilities/Katana`
 - **Validation** : un Shuriken qui envoie `UseAbility("Dash")` est refusé côté serveur ; pas de traversée de mur.
@@ -297,7 +297,7 @@
 
 #### SHURI-004 — Esquive courte Shuriken
 - **Description** : réutilise le module d'esquive de KATANA-003 avec les valeurs Shuriken. Aucune autre mobilité.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : KATANA-003
 - **Dossiers / fichiers** : `Shared/Classes/Shuriken`
 - **Validation** : esquive conforme ; aucune capacité de dash disponible.
