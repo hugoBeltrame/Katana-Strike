@@ -47,8 +47,8 @@
 | VFX-001 | Contrôleurs client combat (entrées, animations, effets) | Colin | haute | À faire | P3 | COMBAT-005, CORE-002 |
 | MAP-001 | Arène de match (1v1 à 3v3) | Colin | haute | À faire | P3 | CORE-001 |
 | MAP-002 | Arène d'entraînement (tests de combat) | Colin | moyenne | À faire | P3 | CORE-001 |
-| SOC-001 | LobbyService | Hugo | moyenne | À faire | P4 | DATA-001 |
-| SOC-002 | PartyService (groupes locaux) | Hugo | haute | À faire | P4 | CORE-004, SOC-001 |
+| SOC-001 | LobbyService | Hugo | moyenne | En cours | P4 | DATA-001 |
+| SOC-002 | PartyService (groupes locaux) | Hugo | haute | En cours | P4 | CORE-004, SOC-001 |
 | SOC-003 | Invitations interserveurs | Hugo | moyenne | À faire | P4 | SOC-002 |
 | MM-001 | Matchmaking : tickets et files MemoryStore | Hugo | critique | À faire | P4 | SOC-002, CORE-006, CORE-007 |
 | MM-002 | Matchmaking : appariement, élargissement MMR, équipes | Hugo | haute | À faire | P4 | MM-001, MMR-001 |
@@ -354,7 +354,7 @@
 
 #### SOC-001 — LobbyService
 - **Description** : arrivée au lobby, disponibilité des joueurs (`IsAvailable`, `SetBusy`), retour au lobby après match.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
 - **Dépendances** : DATA-001
 - **Dossiers / fichiers** : `ServerScriptService/Social/LobbyService`
 - **Validation** : un joueur en recherche ou en téléportation est indisponible.
@@ -362,7 +362,7 @@
 
 #### SOC-002 — PartyService (groupes locaux)
 - **Description** : créer, rejoindre, quitter, inviter, accepter, refuser, expulser, changement de chef au départ du chef, un seul groupe par joueur, mode et format choisis par le chef, remotes `Remotes/Social`.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : CORE-004, SOC-001
 - **Dossiers / fichiers** : `ServerScriptService/Social/PartyService`, `ReplicatedStorage/Remotes/Social`
 - **Validation** : seul le chef peut expulser ou changer le format ; taille du groupe ≤ taille d'équipe du format ; tests à 2 et 3 joueurs en Studio (Local Server).
