@@ -50,9 +50,9 @@
 | SOC-001 | LobbyService | Hugo | moyenne | Terminé | P4 | DATA-001 |
 | SOC-002 | PartyService (groupes locaux) | Hugo | haute | En vérification | P4 | CORE-004, SOC-001 |
 | SOC-003 | Invitations interserveurs | Hugo | moyenne | À faire | P4 | SOC-002 |
-| MM-001 | Matchmaking : tickets et files MemoryStore | Hugo | critique | À faire | P4 | SOC-002, CORE-006, CORE-007 |
-| MM-002 | Matchmaking : appariement, élargissement MMR, équipes | Hugo | haute | À faire | P4 | MM-001, MMR-001 |
-| MM-003 | Matchmaking : réservation et téléportation | Hugo | critique | À faire | P4 | MM-002 |
+| MM-001 | Matchmaking : tickets et files MemoryStore | Hugo | critique | En cours | P4 | SOC-002, CORE-006, CORE-007 |
+| MM-002 | Matchmaking : appariement, élargissement MMR, équipes | Hugo | haute | En cours | P4 | MM-001, MMR-001 |
+| MM-003 | Matchmaking : réservation et téléportation | Hugo | critique | En cours | P4 | MM-002 |
 | MATCH-001 | MatchService : accueil des joueurs et lancement | Hugo | critique | À faire | P4 | CORE-007, ROUND-001 |
 | MATCH-002 | MatchService : résultats et retour au lobby | Hugo | critique | À faire | P4 | MATCH-001, DATA-001 |
 | INT-001 | Intégration bout en bout lobby → match → lobby | Hugo | critique | À faire | P4 | MM-003, MATCH-002, KATANA-001, SHURI-001 |
@@ -378,7 +378,7 @@
 
 #### MM-001 — Tickets et files MemoryStore
 - **Description** : `StartSearch` / `CancelSearch`, vérifications (chef, disponibilité, Ranked débloqué pour tous), ticket dans `mm_queue_<mode>_<format>`, état dans `mm_tickets`, annulation au départ d'un membre.
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En cours
 - **Dépendances** : SOC-002, CORE-006, CORE-007
 - **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchmakingService`, `ReplicatedStorage/Remotes/Competitive`
 - **Validation** : un ticket apparaît puis disparaît à l'annulation ; un groupe avec un membre sans Ranked débloqué est refusé en Ranked.
@@ -386,7 +386,7 @@
 
 #### MM-002 — Appariement, élargissement MMR, équipes
 - **Description** : serveur lobby élu par verrou MemoryStore, fenêtre MMR qui s'élargit avec l'attente, composition d'équipes de niveau global comparable (groupes gardés ensemble), MMR par format.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : MM-001, MMR-001
 - **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchmakingService`
 - **Validation** : tests unitaires de l'algorithme sur des tickets simulés (écart de MMR, élargissement, 2v2 avec un duo + deux solos).
@@ -394,7 +394,7 @@
 
 #### MM-003 — Réservation et téléportation
 - **Description** : `ReserveServer`, écriture de la `MatchSpec` dans `mm_matches`, notification MessagingService, téléportation avec `TeleportData = { matchId }`, gestion des échecs (`TeleportInitFailed`, retour en file).
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En cours
 - **Dépendances** : MM-002
 - **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchmakingService`
 - **Validation** : sur le jeu publié, deux comptes en 1v1 arrivent sur le même serveur réservé.
