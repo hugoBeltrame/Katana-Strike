@@ -66,10 +66,10 @@
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | À faire | P6 | MATCH-002 |
 | RANK-003 | Saisons et récompenses de fin de saison | Hugo | moyenne | À faire | P6 | RANK-001, PROG-002 |
 | RANK-004 | Classements par format | Hugo | moyenne | À faire | P6 | RANK-001 |
-| UI-001 | Kit UI commun (styles, responsive, manette) | Hugo | haute | À faire | P7 | CORE-002 |
-| UI-002 | Écran de chargement et menu principal | Hugo | haute | À faire | P7 | UI-001 |
-| UI-003 | Interface lobby, groupe et invitations | Hugo | haute | À faire | P7 | UI-001, SOC-002 |
-| UI-004 | Interface de matchmaking | Hugo | haute | À faire | P7 | UI-003, MM-001 |
+| UI-001 | Kit UI commun (styles, responsive, manette) | Hugo | haute | En cours | P7 | CORE-002 |
+| UI-002 | Écran de chargement et menu principal | Hugo | haute | En cours | P7 | UI-001 |
+| UI-003 | Interface lobby, groupe et invitations | Hugo | haute | En cours | P7 | UI-001, SOC-002 |
+| UI-004 | Interface de matchmaking | Hugo | haute | En cours | P7 | UI-003, MM-001 |
 | UI-005 | Sélection de classe | Hugo | haute | À faire | P7 | UI-001, COMBAT-006 |
 | UI-006 | Profil et statistiques | Hugo | moyenne | À faire | P7 | UI-001, DATA-001 |
 | UI-007 | Interface Ranked (rang, progression, 7/10) | Hugo | moyenne | À faire | P7 | UI-001, RANK-001, RANK-002 |
@@ -512,7 +512,7 @@
 
 #### UI-001 — Kit UI commun
 - **Description** : styles, couleurs, composants (bouton, panneau, liste, modal), mise à l'échelle PC / mobile / console, navigation à la manette. Colin peut s'en servir pour le HUD (lecture seule).
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : CORE-002
 - **Dossiers / fichiers** : `StarterPlayerScripts/UI`, `StarterGui/Menus`
 - **Validation** : rendu correct dans l'émulateur Studio (téléphone, tablette, 1080p, console).
@@ -520,7 +520,7 @@
 
 #### UI-002 — Écran de chargement et menu principal
 - **Description** : Jouer, Classement, Profil, Inventaire, Boutique, Paramètres.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : UI-001
 - **Dossiers / fichiers** : `ReplicatedFirst` (proposé), `StarterPlayerScripts/UI/MainMenuController`, `StarterGui/Menus`
 - **Validation** : chaque bouton ouvre le bon écran ; navigation manette.
@@ -528,7 +528,7 @@
 
 #### UI-003 — Lobby, groupe et invitations
 - **Description** : liste des membres, invitations reçues / envoyées, gestion du groupe (chef), choix du mode et du format.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : UI-001, SOC-002
 - **Dossiers / fichiers** : `UI/LobbyController`, `UI/PartyController`
 - **Validation** : un non-chef ne voit pas les actions de chef ; l'état se met à jour pour tous les membres.
@@ -536,7 +536,7 @@
 
 #### UI-004 — Matchmaking
 - **Description** : bouton de recherche (chef), temps d'attente, annulation, états Trouvé / Téléportation / Erreur.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : UI-003, MM-001
 - **Dossiers / fichiers** : `UI/MatchmakingController`
 - **Validation** : affichage conforme à chaque état de `SearchState`.
