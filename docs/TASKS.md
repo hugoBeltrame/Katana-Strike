@@ -65,15 +65,15 @@
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
-| RANK-003 | Saisons et récompenses de fin de saison | Hugo | moyenne | En cours | P6 | RANK-001, PROG-002 |
-| RANK-004 | Classements par format | Hugo | moyenne | En cours | P6 | RANK-001 |
+| RANK-003 | Saisons et récompenses de fin de saison | Hugo | moyenne | Terminé | P6 | RANK-001, PROG-002 |
+| RANK-004 | Classements par format | Hugo | moyenne | Terminé | P6 | RANK-001 |
 | UI-001 | Kit UI commun (styles, responsive, manette) | Hugo | haute | En vérification | P7 | CORE-002 |
 | UI-002 | Écran de chargement et menu principal | Hugo | haute | Terminé | P7 | UI-001 |
 | UI-003 | Interface lobby, groupe et invitations | Hugo | haute | En vérification | P7 | UI-001, SOC-002 |
 | UI-004 | Interface de matchmaking | Hugo | haute | Terminé | P7 | UI-003, MM-001 |
 | UI-005 | Sélection de classe | Hugo | haute | Terminé | P7 | UI-001, COMBAT-006 |
 | UI-006 | Profil et statistiques | Hugo | moyenne | Terminé | P7 | UI-001, DATA-001 |
-| UI-007 | Interface Ranked (rang, progression, 7/10) | Hugo | moyenne | En vérification | P7 | UI-001, RANK-001, RANK-002 |
+| UI-007 | Interface Ranked (rang, progression, 7/10) | Hugo | moyenne | Terminé | P7 | UI-001, RANK-001, RANK-002 |
 | UI-008 | Inventaire | Hugo | moyenne | En vérification | P7 | UI-001, INV-001 |
 | UI-009 | Boutique | Hugo | moyenne | Terminé | P7 | UI-008, SHOP-001 |
 | UI-010 | Écran de fin de match et progression | Hugo | moyenne | Terminé | P7 | UI-001, MATCH-002, PROG-001 |
@@ -503,7 +503,7 @@
 
 #### RANK-003 — Saisons et récompenses de fin de saison
 - **Description** : identifiant de saison dans `RankConfig`, réinitialisation douce du MMR, récompenses selon le rang max de la saison.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : Terminé — changement de saison au chargement du profil (RankConfig.SeasonId), récompenses selon le meilleur rang (pièces + titres de saison), réinitialisation douce ×0,7 et placements à refaire, historique ; testé (une seule fois, format non joué inchangé)
 - **Dépendances** : RANK-001, PROG-002
 - **Dossiers / fichiers** : `Shared/Config/RankConfig`, `RankedService`
 - **Validation** : changement de saison simulé : récompenses données une seule fois, MMR réinitialisé selon la règle.
@@ -511,7 +511,7 @@
 
 #### RANK-004 — Classements par format
 - **Description** : OrderedDataStore par format et par saison, lecture paginée avec cache.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : Terminé — OrderedDataStore par format et par saison, top 50 en cache 60 s, Remote Competitive/GetLeaderboard, section « Top 50 » de la page Classement ; testé (écriture, lecture, format invalide refusé)
 - **Dépendances** : RANK-001
 - **Dossiers / fichiers** : `RankedService`, `Remotes/Competitive/GetLeaderboard`
 - **Validation** : top 50 cohérent avec les profils ; limite de requêtes respectée.
@@ -569,7 +569,7 @@
 
 #### UI-007 — Ranked
 - **Description** : rang actuel, progression MMR, historique, récompenses, verrou « 7/10 victoires pour débloquer le Ranked ».
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En vérification — page Classement (verrou x/10, rang et progression par format, échelle des rangs) ; vue « débloqué » à revoir avec un vrai profil Ranked ; top joueurs et historique = RANK-004
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : Terminé — page Classement : verrou x/10, rang et progression par format, échelle des rangs, top 50 par format
 - **Dépendances** : UI-001, RANK-001, RANK-002
 - **Dossiers / fichiers** : `UI/RankedController`
 - **Validation** : verrou correct avant 10 victoires, déverrouillé après.

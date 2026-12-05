@@ -8,7 +8,7 @@
 - **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;
   MatchService fait (MATCH-001 / 002 en vérification). **Le jeu est jouable de bout en bout en théorie** : prochaine étape INT-001 sur le jeu publié avec 2 comptes.
 - Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 fait : RoundService prêt pour MATCH-001 (Hugo). Test Studio : attribut `KS_StudioTestMatch` sur ServerScriptService + Server and Clients à 2 joueurs. KATANA-001..004, SHURI-001..004, ANTI-001, VFX-001 faits (contrôleurs client : `InputController.Fire` utilisable par le HUD).
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 24.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 26.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
 ## Ce qui existe dans Studio (côté Hugo)
@@ -47,13 +47,14 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 
 ## En attente
 - **D-007** : la place appartient au compte de **Colin** (« lebosseabab ») ; Hugo = « princesse_hugo ». Groupe Roblox commun à décider avant la publication.
+- **Nouvelle saison** : incrémenter `RankConfig.SeasonId` (+ entrée dans `Seasons`) puis publier ; les récompenses et la réinitialisation se font au prochain chargement de chaque profil.
 - Accès API Studio **activé** : les playtests écrivent dans les vrais profils et les vraies files MemoryStore.
 - **Vérifications sur le jeu publié** (2 comptes) : SOC-002 avec de vrais joueurs, MM-003 téléportation réelle.
 
 ## Prochaines tâches
 | Qui | Tâche |
 |---|---|
-| Hugo | RANK-003 / RANK-004, SOC-003 ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
+| Hugo | SOC-003 (invitations entre serveurs), vérif. mobile des menus ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
 | Colin | HUD-001 (en cours), puis MAP-001/002, ANIM-001 |
 
 ## Points de vigilance
