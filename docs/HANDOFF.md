@@ -7,7 +7,7 @@
 - **Phase 1 terminée** (organisation validée par Hugo). Contrats en **v1.2**.
 - **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;
   reste MatchService (MATCH-001 / MATCH-002), qui attend RoundService de Colin (ROUND-001).
-- Colin : COMBAT-001 et COMBAT-002 faits, COMBAT-003 en cours.
+- Colin : COMBAT-001 à COMBAT-003 faits (configs, StateService, CooldownService), COMBAT-004 en cours.
 - Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 10.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
@@ -48,7 +48,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 | Qui | Tâche |
 |---|---|
 | Hugo | UI-001 → UI-002 → UI-003 → UI-004 (menus, groupe, recherche) ; RANK-001 / PROG-001 / INV-001 ; MATCH-001 dès que ROUND-001 existe |
-| Colin | COMBAT-003 → COMBAT-004 → COMBAT-005 → COMBAT-006 → ROUND-001 ; MAP-002 |
+| Colin | COMBAT-004 → COMBAT-005 → COMBAT-006 → ROUND-001 ; MAP-002 |
 
 ## Points de vigilance
 - Les tests interserveurs (MemoryStore, MessagingService, téléportation) exigent le jeu publié et plusieurs comptes.
