@@ -55,7 +55,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 | Qui | Tâche |
 |---|---|
 | Hugo | SOC-003 (invitations entre serveurs), vérif. mobile des menus ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
-| Colin | ANIM-001 (course publiée ; 9 animations de combat faites, à publier : `Katana/Attack_R15`, `Block_R15`, `Dash_R15`, `Shuriken/Throw_R15`, `ThrowTriple_R15`, `Reload_R15`, `Common/Dodge_R15`, `Stunned_R15`, `Death_R15`, puis mettre chaque ID dans l'Animation du même nom), BAL-001 après INT-001 ; MAP-003 à vérifier sur téléphone ; TEST-001 / TEST-002 avec Hugo |
+| Colin | ANIM-001 (course + 8 anims de combat publiées et branchées ; `Katana/Attack_R15` à republier, l'ID donné n'est pas une animation ; republier le jeu ensuite), BAL-001 après INT-001 ; MAP-003 à vérifier sur téléphone ; TEST-001 / TEST-002 avec Hugo |
 
 ## Points de vigilance
 - Les tests interserveurs (MemoryStore, MessagingService, téléportation) exigent le jeu publié et plusieurs comptes.

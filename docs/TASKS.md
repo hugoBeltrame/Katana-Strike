@@ -321,7 +321,7 @@
 
 #### ANIM-001 — Animations des deux classes
 - **Description** : animations sabre, blocage, esquive, dash, lancer simple, lancer triple, rechargement, mort ; IDs dans `Assets/Animations`.
-- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : En attente (course publiée et branchée ; 9 animations de combat faites dans Studio et testées avec des ID temporaires ; Colin doit publier les 9 `<Nom>_R15` et donner les ID)
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : En attente (course + 8 animations de combat publiées, branchées et testées ; `Katana/Attack_R15` à republier par Colin)
 - **Dépendances** : COMBAT-006
 - **Dossiers / fichiers** : `ReplicatedStorage/Assets/Animations`
 - **Validation** : chaque capacité joue son animation, visible par les autres joueurs.
