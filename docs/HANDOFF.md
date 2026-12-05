@@ -7,7 +7,7 @@
 - **Phase 1 terminée** (organisation validée par Hugo). Contrats en **v1.2**.
 - **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;
   MatchService fait (MATCH-001 / 002 en vérification). **Le jeu est jouable de bout en bout en théorie** : prochaine étape INT-001 sur le jeu publié avec 2 comptes.
-- Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 fait : RoundService prêt pour MATCH-001 (Hugo). Test Studio : attribut `KS_StudioTestMatch` sur ServerScriptService + Server and Clients à 2 joueurs. KATANA-001..004, SHURI-001..004, ANTI-001, VFX-001 faits (contrôleurs client : `InputController.Fire` utilisable par le HUD).
+- Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 fait : RoundService prêt pour MATCH-001 (Hugo). Test Studio : attribut `KS_StudioTestMatch` sur ServerScriptService + Server and Clients à 2 joueurs. KATANA-001..004, SHURI-001..004, ANTI-001, VFX-001 faits (contrôleurs client : `InputController.Fire` utilisable par le HUD). HUD-001 fait : le HUD s'affiche quand le personnage a `ClassId`. **Pour Hugo** : le menu principal doit être masqué sur le serveur de match, sinon il couvre le HUD.
 - Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 26.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
@@ -55,7 +55,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 | Qui | Tâche |
 |---|---|
 | Hugo | SOC-003 (invitations entre serveurs), vérif. mobile des menus ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
-| Colin | HUD-001 (en cours), puis MAP-001/002, ANIM-001 |
+| Colin | MAP-001 / MAP-002, puis ANIM-001, BAL-001 |
 
 ## Points de vigilance
 - Les tests interserveurs (MemoryStore, MessagingService, téléportation) exigent le jeu publié et plusieurs comptes.

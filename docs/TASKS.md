@@ -77,7 +77,7 @@
 | UI-008 | Inventaire | Hugo | moyenne | En vérification | P7 | UI-001, INV-001 |
 | UI-009 | Boutique | Hugo | moyenne | Terminé | P7 | UI-008, SHOP-001 |
 | UI-010 | Écran de fin de match et progression | Hugo | moyenne | Terminé | P7 | UI-001, MATCH-002, PROG-001 |
-| HUD-001 | HUD de combat | Colin | haute | En cours | P7 | COMBAT-005, ROUND-001 |
+| HUD-001 | HUD de combat | Colin | haute | Terminé | P7 | COMBAT-005, ROUND-001 |
 | MAP-003 | Lobby visuel | Colin | moyenne | À faire | P7 | CORE-001 |
 | BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
 | TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | À faire | P8 | INT-001 |
@@ -601,7 +601,7 @@
 
 #### HUD-001 — HUD de combat
 - **Description** : barre de vie, cooldowns, compétences de la classe, munitions et barre de rechargement (Shuriken), score des manches, compte à rebours.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : Terminé
 - **Dépendances** : COMBAT-005, ROUND-001
 - **Dossiers / fichiers** : `StarterGui/CombatHUD`, `StarterPlayerScripts/Combat/CombatUIController`
 - **Validation** : HUD Katana sans munitions, HUD Shuriken sans dash ; lisible sur mobile.
