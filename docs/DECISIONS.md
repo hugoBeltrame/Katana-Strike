@@ -118,3 +118,13 @@
   3. `ServerService` expose `GetPrivateServerId()` au lieu de `GetMatchId()` : `MatchService` retrouve le `matchId` dans MemoryStore à partir de cet identifiant (le client ne fournit jamais le `matchId`).
   4. Les fonctions des services s'appellent **sans `self`** (`DataService.GetData(player)`, `Init()`, `Start()`) ; champ optionnel `Priority` pour l'ordre de chargement dans un dossier.
   5. DataService passe en **mode mémoire** en Studio quand l'accès aux API n'est pas activé : rien n'est sauvegardé, avertissement dans l'Output.
+
+## D-014 — Extensions de l'API de CombatService (Colin)
+- **Date** : 2026-12-05 · **Statut** : Proposée (Colin) — compatible avec le contrat v1.0, à valider par Hugo puis à reporter dans `API_CONTRACTS.md` §4
+- **Décision proposée** :
+  1. `CombatService.SpawnFighter(player, classId, spawnCFrame, teamId: TeamId?)` : 4e argument **optionnel** pour empêcher le tir ami (les appels à 3 arguments restent valides).
+  2. Nouvelles méthodes internes au combat : `IsCombatEnabled()`, `GetFighter(player)`, `SendEvent(payload, to?)`, `SendRoundEvent(payload)`.
+  3. `DamageService.GetStats()` / `ResetStats()` (stats par `userId`, recopiées par RoundService dans `MatchResult.playerStats`).
+  4. Type `PlayerState` provisoirement exporté par `StateService` en attendant son ajout dans `Shared/Types/GameTypes` (Hugo).
+- **Conséquences** : aucun changement pour MatchService ; seul RoundService (Colin) utilise ces ajouts.
+

@@ -31,8 +31,8 @@
 | COMBAT-002 | StateService (machine à états) | Colin | critique | Terminé | P3 | CORE-002, COMBAT-001 |
 | COMBAT-003 | CooldownService | Colin | critique | Terminé | P3 | CORE-002, COMBAT-001 |
 | COMBAT-004 | DamageService (PV, blocage, mort) | Colin | critique | Terminé | P3 | COMBAT-002 |
-| COMBAT-005 | CombatService et Remotes/Combat | Colin | critique | En cours | P3 | CORE-004, COMBAT-002, COMBAT-003 |
-| COMBAT-006 | ClassService et AbilityService | Colin | critique | À faire | P3 | COMBAT-005 |
+| COMBAT-005 | CombatService et Remotes/Combat | Colin | critique | Terminé | P3 | CORE-004, COMBAT-002, COMBAT-003 |
+| COMBAT-006 | ClassService et AbilityService | Colin | critique | En cours | P3 | COMBAT-005 |
 | KATANA-001 | Katana : attaque au sabre | Colin | haute | À faire | P3 | COMBAT-006, COMBAT-004 |
 | KATANA-002 | Katana : blocage | Colin | haute | À faire | P3 | KATANA-001 |
 | KATANA-003 | Katana : esquive courte | Colin | haute | À faire | P3 | COMBAT-006 |
@@ -224,7 +224,7 @@
 
 #### COMBAT-005 — CombatService et Remotes/Combat
 - **Description** : `SpawnFighter`, `DespawnFighter`, `SetCombatEnabled`, remotes `UseAbility`, `SetBlocking`, `Reload`, `CombatEvent`, `RoundEvent` branchés sur `Net`.
-- **Responsable** : Colin · **Priorité** : critique · **Statut** : En cours
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : Terminé — `ServerScriptService/Combat/CombatService` : `SpawnFighter(player, classId, spawnCFrame, teamId?)`, `DespawnFighter`, `SetCombatEnabled`, `IsCombatEnabled`, `GetFighter`, `SendEvent`, `SendRoundEvent`, signal `FighterDied`. Remotes `Combat/UseAbility` (20/s), `SetBlocking` (10/s), `Reload` (2/s), `CombatEvent`, `RoundEvent` créés via `Net`. Testé en playtest solo (voir journal). Extensions de contrat proposées en D-014
 - **Dépendances** : CORE-004, COMBAT-002, COMBAT-003
 - **Dossiers / fichiers** : `ServerScriptService/Combat/CombatService`, `ReplicatedStorage/Remotes/Combat`
 - **Validation** : contrat `API_CONTRACTS.md` §4 et §6 respecté ; remotes invalides ignorés.
@@ -232,7 +232,7 @@
 
 #### COMBAT-006 — ClassService et AbilityService
 - **Description** : choix de classe (refusé pendant une manche), chargement du module de capacités de la classe, routage `UseAbility` → capacité, refus des `abilityId` inconnus pour la classe.
-- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : En cours
 - **Dépendances** : COMBAT-005
 - **Dossiers / fichiers** : `ServerScriptService/Combat/ClassService`, `AbilityService`, `Combat/Abilities`
 - **Validation** : ajouter une classe factice ne demande que de nouveaux modules dans `Shared/Classes` et `Combat/Abilities`.

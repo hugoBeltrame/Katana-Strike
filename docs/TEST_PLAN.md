@@ -115,6 +115,7 @@
 ## Journal des exécutions
 | Date | Test | Qui | Résultat | Notes |
 |---|---|---|---|---|
+| 2026-12-05 | COMBAT-005 CombatService + Remotes/Combat (playtest solo, SEC-01 partiel) | Colin (IA) | OK 11/11 | 5 remotes créés ; classe inconnue refusée ; spawn → Idle 100 PV ; `SetBlocking(true)` du client → `Blocking`, puis `false` → `Idle` ; `UseAbility(123)`, `SetBlocking("oui")` rejetés par Net, capacité inconnue rejetée ; PV du Humanoid synchronisés ; `FighterDied` une seule fois ; despawn ; 8 `CombatEvent` reçus côté client ; ServerMain 11/11 services. Scripts de test temporaires supprimés |
 | 2026-12-05 | COMBAT-004 DamageService (CMB-03, CMB-14) | Colin (IA) | OK 20/20 | dégâts = valeur donnée ; blocage ×0,2 (20 → 4) ; tir ami, auto-dégâts, NaN et négatif refusés ; invulnérabilité ; mort → `Dead`, `Died` émis une seule fois ; stats dégâts/kills/morts |
 | 2026-12-05 | COMBAT-003 CooldownService (CMB-12) | Colin (IA) | OK 13/13 | durées lues dans la config ; 50 appels en rafale → 0 accepté ; cooldowns indépendants par capacité et par joueur ; `ResetPlayer` / `ResetAll` |
 | 2026-12-05 | COMBAT-002 StateService (CMB-13 + règles de classe) | Colin (IA) | OK 20/20 | Attaquer/bloquer/esquiver exclusifs ; Shuriken jamais `Dashing` ni `Blocking` ; Katana jamais `Reloading` ; `Dead` → seulement par `Reset` ; retour auto à Idle (durée, Stunned depuis la config) ; playtest Run : ServerMain 5/5 services démarrés sans erreur |

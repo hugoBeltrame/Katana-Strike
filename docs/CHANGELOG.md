@@ -3,6 +3,7 @@
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
 ## 2026-12-05
+- **Colin (IA)** · COMBAT-005 · `CombatService` + `Remotes/Combat` (UseAbility, SetBlocking, Reload, CombatEvent, RoundEvent) branchés sur `Net` ; réplication des états, coups, blocages, morts et cooldowns vers les clients.
 - **Colin (IA)** · COMBAT-004 · `DamageService` : PV serveur, blocage de face (règle de `CombatConfig.Block`), invulnérabilité, mort unique, statistiques de match.
 - **Hugo (IA)** · MM-001, MM-002, MM-003 · `Competitive/MatchmakingService` : tickets dans des SortedMap MemoryStore par mode et format, serveur lobby élu par verrou, appariement (fenêtre de MMR qui s'élargit, groupes gardés ensemble, équipes équilibrées), réservation de serveur, fiche du match (`mm_matches`, `mm_servers`, `mm_assign`), notification MessagingService + interrogation, téléportation avec `TeleportData = { matchId }`. Remotes `Competitive/StartSearch`, `CancelSearch`, `SearchState`. Règles dans D-015, contrats v1.2. Place v10.
 - **Colin (IA)** · COMBAT-003 · `CooldownService` : cooldowns serveur par joueur et capacité, durées depuis `Shared/Classes`, remise à zéro par manche.
