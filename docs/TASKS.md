@@ -647,7 +647,7 @@
 #### MAP-004 — Map principale japonaise (île-lobby)
 - **Description** : remplacer le décor du lobby par une île japonaise : place centrale + spawn intégré, zones de matchmaking 1v1 (dojo), 2v2 (dojo d'entraînement), 3v3 (grand temple surélevé), grand temple, jardin sakura, jardin zen, cascade et rivière, village, bambouseraie, montagnes. Modèles faits dans Blender. Les zones ne contiennent aucune logique de matchmaking : elles utilisent les Remotes existants de Hugo (`Social/PartyAction` SetMode / SetFormat, puis `Competitive/StartSearch`), aucun nouveau contrat. L'arène d'entraînement (MAP-002) est conservée.
 - **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
-- **Problème relevé par Hugo (IA), place v62** : le grand escalier de `Island/E_GrandTemple` (paliers, marches, dalles, x -13 à 13, z -88 à -151, jusqu'à 33 studs de haut) traverse `TrainingArena` en plein milieu ; les deux socles (±10, -98) sont **dans** le `Palier` (0, 10, -94), donc impossibles à atteindre à pied. À corriger par Colin : déplacer l'arène d'entraînement (dossier entier ; `TrainingService` lit les positions des pièces) ou l'escalier. Hugo (IA) n'a rien déplacé.
+- **Problème relevé par Hugo (IA), place v62** : le grand escalier de `Island/E_GrandTemple` (paliers, marches, dalles, x -13 à 13, z -88 à -151, jusqu'à 33 studs de haut) traverse `TrainingArena` en plein milieu ; les deux socles (±10, -98) sont **dans** le `Palier` (0, 10, -94), donc impossibles à atteindre à pied. À corriger par Colin : déplacer l'arène d'entraînement (dossier entier ; `TrainingService` lit les positions des pièces) ou l'escalier. Hugo (IA) n'a rien déplacé. **Mise à jour place v66** : l'arène a été déplacée (sol vers x 278, z 12), socles accessibles.
 - **Dépendances** : MAP-003, UI-004
 - **Dossiers / fichiers** : `Workspace`, `Lighting`, `StarterPlayerScripts/Combat/LobbyZoneController` (client, Colin)
 - **Validation** : spawn sur la place, chaque zone lance la bonne recherche (groupe trop grand refusé par PartyService), perf mobile correcte (StreamingEnabled).
@@ -732,4 +732,4 @@ Date de toutes les tâches : 2026-12-05.
 
 #### FPS-010 — Animations définitives
 - **Description** : animations FPS et troisième personne définitives (repos, marche, course, sauts, attaques, parade, dash, esquive, tirs, recharge, inspection) d'après les vidéos de référence de Hugo ; publication depuis le compte de Colin.
-- **Statut** : En attente des vidéos de référence
+- **Statut** : En attente des vidéos de référence (en attendant, animations procédurales FPS améliorées le 2026-12-05 : coups alternés, lancers, recharge, effets de caméra, place v66)
