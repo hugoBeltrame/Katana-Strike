@@ -81,6 +81,7 @@
 | UI-010 | Écran de fin de match et progression | Hugo | moyenne | Terminé | P7 | UI-001, MATCH-002, PROG-001 |
 | HUD-001 | HUD de combat | Colin | haute | Terminé | P7 | COMBAT-005, ROUND-001 |
 | MAP-003 | Lobby visuel | Colin | moyenne | En vérification | P7 | CORE-001 |
+| MAP-004 | Map principale japonaise (île-lobby, zones 1v1/2v2/3v3) | Colin | haute | En cours | P7 | MAP-003, UI-004 |
 | BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
 | TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En attente | P8 | INT-001 |
 | TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
@@ -641,6 +642,14 @@
 - **Dépendances** : CORE-001
 - **Dossiers / fichiers** : `Workspace`, `Lighting`
 - **Validation** : performances correctes sur mobile (StreamingEnabled activé).
+- **Date** : 2026-12-05
+
+#### MAP-004 — Map principale japonaise (île-lobby)
+- **Description** : remplacer le décor du lobby par une île japonaise : place centrale + spawn intégré, zones de matchmaking 1v1 (dojo), 2v2 (dojo d'entraînement), 3v3 (grand temple surélevé), grand temple, jardin sakura, jardin zen, cascade et rivière, village, bambouseraie, montagnes. Modèles faits dans Blender. Les zones ne contiennent aucune logique de matchmaking : elles utilisent les Remotes existants de Hugo (`Social/PartyAction` SetMode / SetFormat, puis `Competitive/StartSearch`), aucun nouveau contrat. L'arène d'entraînement (MAP-002) est conservée.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
+- **Dépendances** : MAP-003, UI-004
+- **Dossiers / fichiers** : `Workspace`, `Lighting`, `StarterPlayerScripts/Combat/LobbyZoneController` (client, Colin)
+- **Validation** : spawn sur la place, chaque zone lance la bonne recherche (groupe trop grand refusé par PartyService), perf mobile correcte (StreamingEnabled).
 - **Date** : 2026-12-05
 
 ### P8 — Tests et équilibrage
