@@ -1,0 +1,68 @@
+# DECISIONS — Katana Strike
+
+> Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
+> avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
+
+## D-001 — Deux développeurs, répartition de CLAUDE.md
+- **Date** : 2026-12-05 · **Statut** : Acceptée
+- **Contexte** : le prompt initial prévoyait 3 développeurs (IA principale + 2 collaborateurs).
+- **Décision** : l'équipe compte 2 développeurs, Hugo (systèmes, données, menus) et Colin (gameplay, combat, visuel, map). `CLAUDE.md` §3-4 fait foi.
+- **Conséquences** : les tâches « interface et progression » du collaborateur 2 vont à Hugo, sauf le HUD de combat (Colin).
+
+## D-002 — Pas de Rojo : scripts directement dans Studio via le MCP
+- **Date** : 2026-12-05 · **Statut** : Acceptée
+- **Contexte** : place partagée en Team Create, édition par les IA via le MCP Studio.
+- **Décision** : les scripts vivent dans Studio, Git ne contient que `CLAUDE.md` et `docs/`. Conflits évités par la propriété des dossiers.
+- **Conséquences** : pas de branches par développeur ni de Pull Requests pour l'instant. Si passage à Rojo / Script Sync : une branche par développeur + PR + validation avant fusion.
+
+## D-003 — Serveur autoritaire, un seul DataService
+- **Date** : 2026-12-05 · **Statut** : Acceptée (CLAUDE.md §5-6)
+- **Décision** : le serveur décide de tout ; seul DataService accède aux DataStores ; toutes les valeurs dans les modules Config.
+
+## D-004 — Services en ModuleScripts `Init` / `Start`, un bootstrap par côté
+- **Date** : 2026-12-05 · **Statut** : Acceptée (CLAUDE.md §7)
+- **Décision** : `ServerMain` et `ClientMain` découvrent automatiquement les modules des dossiers ; chaque développeur ajoute ses services sans toucher au bootstrap.
+
+## D-005 — Matchmaking : file MemoryStore + serveur lobby élu
+- **Date** : 2026-12-05 · **Statut** : Proposée
+- **Contexte** : le matchmaking doit être global (interserveurs).
+- **Décision** : files `MemoryStoreSortedMap` par mode et format (clé de tri = MMR), un serveur lobby élu par verrou MemoryStore fait l'appariement, fiche du match dans MemoryStore, MessagingService pour prévenir, TeleportService (serveur réservé) pour envoyer. `TeleportData` ne contient que le `matchId`.
+- **Alternatives** : chaque serveur apparie ses propres joueurs (pas global) ; service externe (hors Roblox, refusé).
+- **Conséquences** : tests réels uniquement sur le jeu publié avec plusieurs comptes ; surveiller les quotas MemoryStore.
+
+## D-006 — Une seule place pour le lobby et les matchs
+- **Date** : 2026-12-05 · **Statut** : Proposée (à trancher par Hugo, contredit la suggestion de CLAUDE.md §10)
+- **Contexte** : CLAUDE.md §10 suggère une place lobby et une place match. Sans Rojo ni Packages, deux places obligent à recopier chaque script à la main dans les deux.
+- **Décision proposée** : une seule place ; les matchs tournent sur des serveurs réservés de cette même place ; `ServerService` détecte le rôle au démarrage et `ServerMain` ne démarre que les services utiles (`RunOn`).
+- **Alternatives** : deux places + Packages Roblox pour partager le code (plus de complexité, mises à jour de packages à publier).
+- **Conséquences** : la place contient à la fois le lobby et les arènes (arènes rangées dans `ServerStorage/Maps`, clonées sur les serveurs de match).
+
+## D-007 — Propriétaire de l'expérience
+- **Date** : 2026-12-05 · **Statut** : Proposée
+- **Contexte** : la place `82701005902580` appartient à un compte utilisateur (« lebosseabab »). Team Create fonctionne avec une place personnelle, mais les revenus, les droits API et la transmission sont plus simples avec un groupe Roblox.
+- **Décision proposée** : garder la place actuelle pour le développement ; envisager un groupe Roblox commun avant la publication publique.
+- **Conséquences** : à vérifier par Hugo : quel compte possède la place, et Colin a-t-il les droits d'édition.
+
+## D-008 — Dossiers non listés dans CLAUDE.md §4
+- **Date** : 2026-12-05 · **Statut** : Proposée
+- **Décision proposée** :
+  - `StarterPlayerScripts/ClientMain` → Hugo (bootstrap client)
+  - `ReplicatedFirst` (écran de chargement) → Hugo
+  - `ServerStorage/Maps` (arènes de match) → Colin
+  - `ReplicatedStorage/Assets/Cosmetics` (modèles de skins) → Colin ; catalogue `ItemConfig` → Hugo
+  - `Lighting` → Colin (avec Workspace)
+- **Conséquences** : une fois acceptée, ajouter ces lignes au tableau de `CLAUDE.md` §4.
+
+## D-009 — Règles anti-abus du déblocage Ranked
+- **Date** : 2026-12-05 · **Statut** : Proposée
+- **Décision proposée** : seules comptent les victoires de **match** (pas de manche) Unranked terminées normalement (`reason = "Completed"` ou forfait de l'adversaire après au moins une manche jouée), durée minimale configurable, adversaires réels, et au plus N victoires comptées contre le même adversaire par jour (N dans `GameConfig`).
+- **Conséquences** : `MatchService` transmet `MatchResult` à `RankedService.RegisterWin`.
+
+## D-010 — Algorithme MMR
+- **Date** : 2026-12-05 · **Statut** : Proposée
+- **Décision proposée** : MMR caché Unranked de type Glicko simplifié (note 1500, incertitude 350 qui diminue avec les matchs) ; MMR Ranked de type Elo avec gain / perte ajusté par l'écart d'équipe, départ du Ranked à partir du MMR caché Unranked du même format (amorçage doux). Équipes : moyenne des notes des membres, avec un bonus de groupe configurable.
+- **Conséquences** : tous les coefficients dans `GameConfig` / `RankConfig`.
+
+## D-011 — Contrat MatchService ↔ RoundService
+- **Date** : 2026-12-05 · **Statut** : Proposée (Colin doit valider)
+- **Décision proposée** : `MatchService` fournit une `MatchSpec` et appelle `RoundService.StartMatch` ; `RoundService` gère toutes les manches et émet `MatchEnded(MatchResult)` une seule fois ; `MatchService` applique les résultats de façon idempotente. Détails : `API_CONTRACTS.md` §3.

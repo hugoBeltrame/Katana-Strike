@@ -1,0 +1,641 @@
+# TASKS — Katana Strike
+
+> Dernière mise à jour du fichier : 2026-12-05
+> **Avant de commencer une tâche** : `git pull`, vérifier les dépendances, passer le statut à « En cours », commit + push.
+> **Après** : tester, passer à « En vérification » ou « Terminé », mettre à jour la date, `CHANGELOG.md`, et `HANDOFF.md` si important.
+
+**Statuts** : À faire · En cours · En attente · En vérification · Terminé
+**Priorités** : critique · haute · moyenne · basse
+**Responsables** : Hugo (systèmes, données, menus) · Colin (gameplay, combat, visuel)
+**Phases** : P1 Organisation · P2 Fondations · P3 Gameplay · P4 Multijoueur · P5 Progression · P6 Compétition · P7 Interface · P8 Tests
+
+---
+
+## Tableau de suivi
+
+| ID | Tâche | Resp. | Prio. | Statut | Phase | Dépend de |
+|---|---|---|---|---|---|---|
+| ORG-001 | Organisation et documentation Phase 1 | Hugo | critique | En vérification | P1 | — |
+| ORG-002 | Team Create, accès Colin, API Services | Hugo | critique | À faire | P1 | — |
+| ORG-003 | Validation des contrats v0.1 et des décisions ouvertes | Hugo + Colin | critique | À faire | P1 | ORG-001 |
+| CORE-001 | Arborescence des dossiers dans Studio | Hugo | critique | À faire | P2 | ORG-003 |
+| CORE-002 | Scripts de démarrage ServerMain et ClientMain | Hugo | critique | À faire | P2 | CORE-001 |
+| CORE-003 | Utilitaires Signal, Trove, Log | Hugo | critique | À faire | P2 | CORE-001 |
+| CORE-004 | Net (Remotes sécurisés) et RateLimiter | Hugo | critique | À faire | P2 | CORE-003 |
+| CORE-005 | Types partagés v1 | Hugo | haute | À faire | P2 | CORE-001 |
+| CORE-006 | GameConfig | Hugo | haute | À faire | P2 | CORE-001 |
+| CORE-007 | ServerService (rôle du serveur) | Hugo | haute | À faire | P2 | CORE-002 |
+| DATA-001 | DataService : chargement, sauvegarde, session lock | Hugo | critique | À faire | P2 | CORE-002, CORE-005, ORG-002 |
+| DATA-002 | DataService : versions, migration, tests de perte | Hugo | haute | À faire | P2 | DATA-001 |
+| COMBAT-001 | CombatConfig, ClassRegistry, configs Katana / Shuriken | Colin | critique | À faire | P2 | CORE-001 |
+| COMBAT-002 | StateService (machine à états) | Colin | critique | À faire | P3 | CORE-002, COMBAT-001 |
+| COMBAT-003 | CooldownService | Colin | critique | À faire | P3 | CORE-002, COMBAT-001 |
+| COMBAT-004 | DamageService (PV, blocage, mort) | Colin | critique | À faire | P3 | COMBAT-002 |
+| COMBAT-005 | CombatService et Remotes/Combat | Colin | critique | À faire | P3 | CORE-004, COMBAT-002, COMBAT-003 |
+| COMBAT-006 | ClassService et AbilityService | Colin | critique | À faire | P3 | COMBAT-005 |
+| KATANA-001 | Katana : attaque au sabre | Colin | haute | À faire | P3 | COMBAT-006, COMBAT-004 |
+| KATANA-002 | Katana : blocage | Colin | haute | À faire | P3 | KATANA-001 |
+| KATANA-003 | Katana : esquive courte | Colin | haute | À faire | P3 | COMBAT-006 |
+| KATANA-004 | Katana : projection vers l'avant (dash) | Colin | haute | À faire | P3 | KATANA-003, ANTI-001 |
+| SHURI-001 | Shuriken : tir individuel | Colin | haute | À faire | P3 | COMBAT-006, COMBAT-004 |
+| SHURI-002 | Shuriken : tir triple et choix selon distance | Colin | haute | À faire | P3 | SHURI-001 |
+| SHURI-003 | Shuriken : munitions et rechargement | Colin | haute | À faire | P3 | SHURI-001 |
+| SHURI-004 | Shuriken : esquive courte | Colin | haute | À faire | P3 | KATANA-003 |
+| ANTI-001 | Contrôle serveur des déplacements spéciaux | Colin | haute | À faire | P3 | COMBAT-005 |
+| ROUND-001 | RoundService BO3 / BO5 + mode test Studio | Colin | critique | À faire | P3 | COMBAT-005, CORE-005 |
+| ANIM-001 | Animations des deux classes | Colin | moyenne | À faire | P3 | COMBAT-006 |
+| VFX-001 | Contrôleurs client combat (entrées, animations, effets) | Colin | haute | À faire | P3 | COMBAT-005, CORE-002 |
+| MAP-001 | Arène de match (1v1 à 3v3) | Colin | haute | À faire | P3 | CORE-001 |
+| MAP-002 | Arène d'entraînement (tests de combat) | Colin | moyenne | À faire | P3 | CORE-001 |
+| SOC-001 | LobbyService | Hugo | moyenne | À faire | P4 | DATA-001 |
+| SOC-002 | PartyService (groupes locaux) | Hugo | haute | À faire | P4 | CORE-004, SOC-001 |
+| SOC-003 | Invitations interserveurs | Hugo | moyenne | À faire | P4 | SOC-002 |
+| MM-001 | Matchmaking : tickets et files MemoryStore | Hugo | critique | À faire | P4 | SOC-002, CORE-006, CORE-007 |
+| MM-002 | Matchmaking : appariement, élargissement MMR, équipes | Hugo | haute | À faire | P4 | MM-001, MMR-001 |
+| MM-003 | Matchmaking : réservation et téléportation | Hugo | critique | À faire | P4 | MM-002 |
+| MATCH-001 | MatchService : accueil des joueurs et lancement | Hugo | critique | À faire | P4 | CORE-007, ROUND-001 |
+| MATCH-002 | MatchService : résultats et retour au lobby | Hugo | critique | À faire | P4 | MATCH-001, DATA-001 |
+| INT-001 | Intégration bout en bout lobby → match → lobby | Hugo | critique | À faire | P4 | MM-003, MATCH-002, KATANA-001, SHURI-001 |
+| PROG-001 | LevelConfig et ProgressionService | Hugo | haute | À faire | P5 | DATA-001 |
+| PROG-002 | RewardService | Hugo | moyenne | À faire | P5 | PROG-001, INV-001 |
+| INV-001 | ItemConfig et InventoryService | Hugo | moyenne | À faire | P5 | DATA-001 |
+| SHOP-001 | ShopService | Hugo | moyenne | À faire | P5 | INV-001 |
+| COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | À faire | P5 | INV-001, COMBAT-006 |
+| MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | À faire | P6 | DATA-001 |
+| RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | À faire | P6 | DATA-001 |
+| RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | À faire | P6 | MATCH-002 |
+| RANK-003 | Saisons et récompenses de fin de saison | Hugo | moyenne | À faire | P6 | RANK-001, PROG-002 |
+| RANK-004 | Classements par format | Hugo | moyenne | À faire | P6 | RANK-001 |
+| UI-001 | Kit UI commun (styles, responsive, manette) | Hugo | haute | À faire | P7 | CORE-002 |
+| UI-002 | Écran de chargement et menu principal | Hugo | haute | À faire | P7 | UI-001 |
+| UI-003 | Interface lobby, groupe et invitations | Hugo | haute | À faire | P7 | UI-001, SOC-002 |
+| UI-004 | Interface de matchmaking | Hugo | haute | À faire | P7 | UI-003, MM-001 |
+| UI-005 | Sélection de classe | Hugo | haute | À faire | P7 | UI-001, COMBAT-006 |
+| UI-006 | Profil et statistiques | Hugo | moyenne | À faire | P7 | UI-001, DATA-001 |
+| UI-007 | Interface Ranked (rang, progression, 7/10) | Hugo | moyenne | À faire | P7 | UI-001, RANK-001, RANK-002 |
+| UI-008 | Inventaire | Hugo | moyenne | À faire | P7 | UI-001, INV-001 |
+| UI-009 | Boutique | Hugo | moyenne | À faire | P7 | UI-008, SHOP-001 |
+| UI-010 | Écran de fin de match et progression | Hugo | moyenne | À faire | P7 | UI-001, MATCH-002, PROG-001 |
+| HUD-001 | HUD de combat | Colin | haute | À faire | P7 | COMBAT-005, ROUND-001 |
+| MAP-003 | Lobby visuel | Colin | moyenne | À faire | P7 | CORE-001 |
+| BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
+| TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | À faire | P8 | INT-001 |
+| TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
+| TEST-003 | Tests de sauvegarde et de déconnexion | Hugo | haute | À faire | P8 | DATA-002, INT-001 |
+
+---
+
+## Détail des tâches
+
+### P1 — Organisation
+
+#### ORG-001 — Organisation et documentation Phase 1
+- **Description** : analyser la place et le dépôt, créer les 9 fichiers de `docs/`, l'architecture, les contrats, la répartition, le plan de test.
+- **Responsable** : Hugo (rédigé par son IA) · **Priorité** : critique · **Statut** : En vérification
+- **Dépendances** : —
+- **Dossiers / fichiers** : `docs/*`
+- **Validation** : Hugo valide l'organisation ; Colin a lu `CLAUDE.md`, `TEAM_ASSIGNMENTS.md` et `API_CONTRACTS.md`.
+- **Date** : 2026-12-05
+
+#### ORG-002 — Team Create, accès Colin, API Services
+- **Description** : activer Team Create sur la place, donner à Colin les droits d'édition, activer « Enable Studio Access to API Services »
+  (DataStores en Studio), vérifier que le MCP Studio fonctionne chez les deux développeurs. Décider du propriétaire de l'expérience (D-007).
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : —
+- **Dossiers / fichiers** : paramètres du jeu (Game Settings), `docs/DECISIONS.md`
+- **Validation** : Colin voit la place en Team Create et peut créer un script de test dans un dossier à lui ; un `DataStore:GetAsync` en Studio ne renvoie pas d'erreur d'accès.
+- **Date** : 2026-12-05
+
+#### ORG-003 — Validation des contrats v0.1 et des décisions ouvertes
+- **Description** : relire ensemble `API_CONTRACTS.md` (surtout MatchService ↔ RoundService) et trancher les décisions « Proposée » de `DECISIONS.md`.
+- **Responsable** : Hugo + Colin · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : ORG-001
+- **Dossiers / fichiers** : `docs/API_CONTRACTS.md`, `docs/DECISIONS.md`
+- **Validation** : contrats passés en v1.0, décisions D-005 à D-010 au statut « Acceptée » ou « Refusée ».
+- **Date** : 2026-12-05
+
+### P2 — Fondations
+
+#### CORE-001 — Arborescence des dossiers dans Studio
+- **Description** : créer tous les dossiers vides de `ARCHITECTURE.md` section 4 (y compris ceux de Colin, une seule fois, avec son accord), avec un attribut `Owner` (`Hugo` / `Colin`) sur chaque dossier racine.
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : ORG-003
+- **Dossiers / fichiers** : tous les dossiers racine de `ARCHITECTURE.md` §4
+- **Validation** : l'arborescence dans Studio correspond exactement au document ; aucun script créé.
+- **Date** : 2026-12-05
+
+#### CORE-002 — Scripts de démarrage ServerMain et ClientMain
+- **Description** : `ServerMain` charge automatiquement les ModuleScripts de `Core`, `Social`, `Competitive`, `Progression`, `Combat`, appelle `Init` puis `Start`, respecte `RunOn`, isole les erreurs. `ClientMain` fait de même pour `StarterPlayerScripts/UI` et `/Combat`.
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : CORE-001
+- **Dossiers / fichiers** : `ServerScriptService/Core/ServerMain`, `StarterPlayerScripts/ClientMain`
+- **Validation** : un module de test vide dans chaque dossier est chargé (log `Init`/`Start` dans l'Output) ; un module qui lève une erreur n'empêche pas les autres de démarrer.
+- **Date** : 2026-12-05
+
+#### CORE-003 — Utilitaires Signal, Trove, Log
+- **Description** : `Signal` (Connect, Once, Fire, Wait, DisconnectAll), `Trove` (nettoyage des connexions et instances), `Log` (niveaux, préfixe du service).
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : CORE-001
+- **Dossiers / fichiers** : `ReplicatedStorage/Shared/Util`
+- **Validation** : tests manuels en Studio (connexion, déconnexion, nettoyage) sans erreur ; `--!strict` sans avertissement.
+- **Date** : 2026-12-05
+
+#### CORE-004 — Net (Remotes sécurisés) et RateLimiter
+- **Description** : helper serveur `Net.OnServerEvent(remote, schema, limit, handler)` qui vérifie types, bornes (longueur de chaîne, vecteurs finis et unitaires), joueur valide, et rate limit par joueur ; journalise et ignore les appels invalides.
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : CORE-003
+- **Dossiers / fichiers** : `ReplicatedStorage/Shared/Util/Net`, `ReplicatedStorage/Shared/Util/RateLimiter`
+- **Validation** : un appel avec un mauvais type, un NaN, une chaîne trop longue ou au-delà de la limite est rejeté sans erreur serveur.
+- **Date** : 2026-12-05
+
+#### CORE-005 — Types partagés v1
+- **Description** : `MatchSpec`, `MatchPlayer`, `MatchResult`, `RoundResult`, `PlayerData`, `Party`, `Ticket`, énumérations Mode / Format / ClassId / TeamId.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : CORE-001
+- **Dossiers / fichiers** : `ReplicatedStorage/Shared/Types`
+- **Validation** : types identiques à `API_CONTRACTS.md` §1 ; Colin les importe sans erreur.
+- **Date** : 2026-12-05
+
+#### CORE-006 — GameConfig
+- **Description** : formats, `RoundsToWin`, `RankedUnlockWins = 10`, paramètres du matchmaking, délais de téléportation et d'attente des joueurs.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : CORE-001
+- **Dossiers / fichiers** : `ReplicatedStorage/Shared/Config/GameConfig`
+- **Validation** : aucune de ces valeurs n'apparaît en dur ailleurs (recherche dans les scripts).
+- **Date** : 2026-12-05
+
+#### CORE-007 — ServerService (rôle du serveur)
+- **Description** : détecter Lobby / Match / Studio, exposer `GetRole`, `GetMatchId`, `IsStudio` ; arrêt propre (`BindToClose`) coordonné avec DataService.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : CORE-002
+- **Dossiers / fichiers** : `ServerScriptService/Core/ServerService`
+- **Validation** : en Studio le rôle vaut `Studio` ; sur un serveur réservé publié il vaut `Match` avec le bon `matchId`.
+- **Date** : 2026-12-05
+
+#### DATA-001 — DataService : chargement, sauvegarde, session lock
+- **Description** : profil par défaut, chargement avec `UpdateAsync` + session lock, `pcall` + nouvelles tentatives avec attente croissante, sauvegarde auto, à `PlayerRemoving` et `BindToClose`, API de `API_CONTRACTS.md` §2.
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : CORE-002, CORE-005, ORG-002
+- **Dossiers / fichiers** : `ServerScriptService/Core/DataService`
+- **Validation** : données conservées après déconnexion / reconnexion en Studio ; un second serveur qui ouvre le même profil attend la libération du verrou ; aucune perte en arrêtant le playtest brutalement.
+- **Date** : 2026-12-05
+
+#### DATA-002 — DataService : versions, migration, tests de perte
+- **Description** : champ `version`, fonctions de migration v1 → vN, remplissage des champs manquants, journalisation des échecs.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : DATA-001
+- **Dossiers / fichiers** : `ServerScriptService/Core/DataService`
+- **Validation** : un profil v1 incomplet est migré sans perte ; cas d'erreur DataStore simulé correctement géré.
+- **Date** : 2026-12-05
+
+#### COMBAT-001 — CombatConfig, ClassRegistry, configs Katana / Shuriken
+- **Description** : toutes les valeurs du combat (PV, durées d'états, blocage, compte à rebours, durée max de manche) et des capacités de chaque classe. `ClassRegistry` liste les classes ; la capacité `Dash` n'existe que dans la config Katana.
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : CORE-001
+- **Dossiers / fichiers** : `ReplicatedStorage/Shared/Config/CombatConfig`, `ReplicatedStorage/Shared/Classes`
+- **Validation** : aucune valeur de combat en dur ailleurs ; la config Shuriken ne contient aucune capacité de déplacement autre que `Dodge`.
+- **Date** : 2026-12-05
+
+### P3 — Gameplay (Colin) et arènes
+
+#### COMBAT-002 — StateService
+- **Description** : un état par joueur, table de transitions autorisées, `Dashing` réservé au Katana et `Reloading` au Shuriken, durées d'état depuis la config, signal `StateChanged`.
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : CORE-002, COMBAT-001
+- **Dossiers / fichiers** : `ServerScriptService/Combat/StateService`
+- **Validation** : impossible de bloquer, attaquer et esquiver en même temps ; un Shuriken ne peut jamais entrer en `Dashing`.
+- **Date** : 2026-12-05
+
+#### COMBAT-003 — CooldownService
+- **Description** : cooldowns serveur par joueur et par capacité, horloge serveur, réinitialisation au début de chaque manche.
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : CORE-002, COMBAT-001
+- **Dossiers / fichiers** : `ServerScriptService/Combat/CooldownService`
+- **Validation** : un client qui spamme une capacité est limité par le serveur.
+- **Date** : 2026-12-05
+
+#### COMBAT-004 — DamageService
+- **Description** : PV, application des dégâts, réduction par blocage selon la config, mort (`Dead`), signal `FighterDied`, crédit du tueur.
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : COMBAT-002
+- **Dossiers / fichiers** : `ServerScriptService/Combat/DamageService`
+- **Validation** : seuls les appels serveur modifient les PV ; mort déclenchée une seule fois.
+- **Date** : 2026-12-05
+
+#### COMBAT-005 — CombatService et Remotes/Combat
+- **Description** : `SpawnFighter`, `DespawnFighter`, `SetCombatEnabled`, remotes `UseAbility`, `SetBlocking`, `Reload`, `CombatEvent`, `RoundEvent` branchés sur `Net`.
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : CORE-004, COMBAT-002, COMBAT-003
+- **Dossiers / fichiers** : `ServerScriptService/Combat/CombatService`, `ReplicatedStorage/Remotes/Combat`
+- **Validation** : contrat `API_CONTRACTS.md` §4 et §6 respecté ; remotes invalides ignorés.
+- **Date** : 2026-12-05
+
+#### COMBAT-006 — ClassService et AbilityService
+- **Description** : choix de classe (refusé pendant une manche), chargement du module de capacités de la classe, routage `UseAbility` → capacité, refus des `abilityId` inconnus pour la classe.
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : COMBAT-005
+- **Dossiers / fichiers** : `ServerScriptService/Combat/ClassService`, `AbilityService`, `Combat/Abilities`
+- **Validation** : ajouter une classe factice ne demande que de nouveaux modules dans `Shared/Classes` et `Combat/Abilities`.
+- **Date** : 2026-12-05
+
+#### KATANA-001 — Attaque au sabre
+- **Description** : hitbox serveur (portée et angle depuis la config), dégâts, cooldown, animation.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : COMBAT-006, COMBAT-004
+- **Dossiers / fichiers** : `Combat/Abilities/Katana`, `Shared/Classes/Katana`, `Assets/Animations`
+- **Validation** : touche une cible à portée, rate hors portée ; ne touche pas un allié.
+- **Date** : 2026-12-05
+
+#### KATANA-002 — Blocage
+- **Description** : état `Blocking` maintenu, dégâts réduits / annulés selon les règles, prévu pour une parade parfaite future.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : KATANA-001
+- **Dossiers / fichiers** : `Combat/Abilities/Katana`, `CombatConfig`
+- **Validation** : un coup de sabre bloqué applique la règle de blocage ; impossible d'attaquer en bloquant.
+- **Date** : 2026-12-05
+
+#### KATANA-003 — Esquive courte
+- **Description** : déplacement court dans la direction des commandes, cooldown, invulnérabilité éventuelle selon la config. Module d'esquive réutilisable par les deux classes.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : COMBAT-006
+- **Dossiers / fichiers** : `Combat/Abilities`, `Shared/Classes/Katana`
+- **Validation** : distance conforme à la config, cooldown respecté.
+- **Date** : 2026-12-05
+
+#### KATANA-004 — Projection vers l'avant (dash)
+- **Description** : dash vers l'avant, distance supérieure à l'esquive, cooldown propre, collisions, **Katana uniquement**.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : KATANA-003, ANTI-001
+- **Dossiers / fichiers** : `Combat/Abilities/Katana`
+- **Validation** : un Shuriken qui envoie `UseAbility("Dash")` est refusé côté serveur ; pas de traversée de mur.
+- **Date** : 2026-12-05
+
+#### SHURI-001 — Tir individuel
+- **Description** : projectile simulé côté serveur (vitesse, portée, dégâts depuis la config), effet visuel côté client.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : COMBAT-006, COMBAT-004
+- **Dossiers / fichiers** : `Combat/Abilities/Shuriken`, `Shared/Classes/Shuriken`
+- **Validation** : touche à distance, consomme une munition, dégâts serveur uniquement.
+- **Date** : 2026-12-05
+
+#### SHURI-002 — Tir triple et choix selon la distance
+- **Description** : trois shurikens en éventail à courte distance ; le serveur choisit simple ou triple selon la distance de la cible la plus proche dans la direction visée et le seuil de la config.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : SHURI-001
+- **Dossiers / fichiers** : `Combat/Abilities/Shuriken`
+- **Validation** : sous le seuil → triple, au-dessus → simple ; consommation de munitions conforme à la config.
+- **Date** : 2026-12-05
+
+#### SHURI-003 — Munitions et rechargement
+- **Description** : munitions max, consommation, blocage à 0, état `Reloading` d'une durée configurable, rechargement interrompu par la mort.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : SHURI-001
+- **Dossiers / fichiers** : `Combat/Abilities/Shuriken`, `Shared/Classes/Shuriken`
+- **Validation** : impossible de tirer à 0 munition ou pendant le rechargement ; le client ne peut pas modifier son nombre de munitions.
+- **Date** : 2026-12-05
+
+#### SHURI-004 — Esquive courte Shuriken
+- **Description** : réutilise le module d'esquive de KATANA-003 avec les valeurs Shuriken. Aucune autre mobilité.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : KATANA-003
+- **Dossiers / fichiers** : `Shared/Classes/Shuriken`
+- **Validation** : esquive conforme ; aucune capacité de dash disponible.
+- **Date** : 2026-12-05
+
+#### ANTI-001 — Contrôle serveur des déplacements spéciaux
+- **Description** : le serveur calcule la destination autorisée (esquive, dash) par raycast, applique le déplacement et surveille les écarts de position anormaux.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : COMBAT-005
+- **Dossiers / fichiers** : `ServerScriptService/Combat`
+- **Validation** : un client qui se téléporte est replacé ; un dash contre un mur s'arrête au mur.
+- **Date** : 2026-12-05
+
+#### ROUND-001 — RoundService BO3 / BO5 + mode test
+- **Description** : préparation, compte à rebours, combat, fin de manche, score, manche suivante, victoire finale, forfait ; contrat `API_CONTRACTS.md` §3 ; `StartMatch` avec une `MatchSpec` de test en Studio.
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : COMBAT-005, CORE-005
+- **Dossiers / fichiers** : `ServerScriptService/Combat/RoundService`
+- **Validation** : BO3 se termine à 2 manches gagnées, BO5 à 3 ; `MatchEnded` émis une seule fois ; forfait géré.
+- **Date** : 2026-12-05
+
+#### ANIM-001 — Animations des deux classes
+- **Description** : animations sabre, blocage, esquive, dash, lancer simple, lancer triple, rechargement, mort ; IDs dans `Assets/Animations`.
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : COMBAT-006
+- **Dossiers / fichiers** : `ReplicatedStorage/Assets/Animations`
+- **Validation** : chaque capacité joue son animation, visible par les autres joueurs.
+- **Date** : 2026-12-05
+
+#### VFX-001 — Contrôleurs client combat
+- **Description** : `InputController` (clavier, souris, tactile, manette), `AnimationController`, `VFXController` ; prédiction locale des animations, aucune décision de gameplay côté client.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : COMBAT-005, CORE-002
+- **Dossiers / fichiers** : `StarterPlayerScripts/Combat`, `ReplicatedStorage/Assets/VFX`
+- **Validation** : jouable au clavier / souris, mobile et manette (émulateur Studio).
+- **Date** : 2026-12-05
+
+#### MAP-001 — Arène de match
+- **Description** : une arène compétitive lisible, points d'apparition par équipe pour 1v1 / 2v2 / 3v3 (attributs `TeamId`, `Slot`), `mapId` déclaré.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : CORE-001
+- **Dossiers / fichiers** : `ServerStorage/Maps`, `Workspace`
+- **Validation** : 6 points d'apparition par équipe valides ; pas de zone où rester hors d'atteinte.
+- **Date** : 2026-12-05
+
+#### MAP-002 — Arène d'entraînement
+- **Description** : zone dans le lobby (ou place de test) avec mannequins pour tester le combat sans match.
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : CORE-001
+- **Dossiers / fichiers** : `Workspace`
+- **Validation** : chaque capacité testable sur un mannequin.
+- **Date** : 2026-12-05
+
+### P4 — Multijoueur (Hugo)
+
+#### SOC-001 — LobbyService
+- **Description** : arrivée au lobby, disponibilité des joueurs (`IsAvailable`, `SetBusy`), retour au lobby après match.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : DATA-001
+- **Dossiers / fichiers** : `ServerScriptService/Social/LobbyService`
+- **Validation** : un joueur en recherche ou en téléportation est indisponible.
+- **Date** : 2026-12-05
+
+#### SOC-002 — PartyService (groupes locaux)
+- **Description** : créer, rejoindre, quitter, inviter, accepter, refuser, expulser, changement de chef au départ du chef, un seul groupe par joueur, mode et format choisis par le chef, remotes `Remotes/Social`.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : CORE-004, SOC-001
+- **Dossiers / fichiers** : `ServerScriptService/Social/PartyService`, `ReplicatedStorage/Remotes/Social`
+- **Validation** : seul le chef peut expulser ou changer le format ; taille du groupe ≤ taille d'équipe du format ; tests à 2 et 3 joueurs en Studio (Local Server).
+- **Date** : 2026-12-05
+
+#### SOC-003 — Invitations interserveurs
+- **Description** : inviter un ami présent sur un autre serveur lobby via MessagingService ; à l'acceptation, téléportation sur le serveur du chef.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : SOC-002
+- **Dossiers / fichiers** : `ServerScriptService/Social/PartyService`
+- **Validation** : testé sur le jeu publié avec deux comptes sur deux serveurs.
+- **Date** : 2026-12-05
+
+#### MM-001 — Tickets et files MemoryStore
+- **Description** : `StartSearch` / `CancelSearch`, vérifications (chef, disponibilité, Ranked débloqué pour tous), ticket dans `mm_queue_<mode>_<format>`, état dans `mm_tickets`, annulation au départ d'un membre.
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : SOC-002, CORE-006, CORE-007
+- **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchmakingService`, `ReplicatedStorage/Remotes/Competitive`
+- **Validation** : un ticket apparaît puis disparaît à l'annulation ; un groupe avec un membre sans Ranked débloqué est refusé en Ranked.
+- **Date** : 2026-12-05
+
+#### MM-002 — Appariement, élargissement MMR, équipes
+- **Description** : serveur lobby élu par verrou MemoryStore, fenêtre MMR qui s'élargit avec l'attente, composition d'équipes de niveau global comparable (groupes gardés ensemble), MMR par format.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : MM-001, MMR-001
+- **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchmakingService`
+- **Validation** : tests unitaires de l'algorithme sur des tickets simulés (écart de MMR, élargissement, 2v2 avec un duo + deux solos).
+- **Date** : 2026-12-05
+
+#### MM-003 — Réservation et téléportation
+- **Description** : `ReserveServer`, écriture de la `MatchSpec` dans `mm_matches`, notification MessagingService, téléportation avec `TeleportData = { matchId }`, gestion des échecs (`TeleportInitFailed`, retour en file).
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : MM-002
+- **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchmakingService`
+- **Validation** : sur le jeu publié, deux comptes en 1v1 arrivent sur le même serveur réservé.
+- **Date** : 2026-12-05
+
+#### MATCH-001 — Accueil des joueurs et lancement
+- **Description** : lire la `MatchSpec` depuis MemoryStore, refuser les joueurs non attendus, attendre les joueurs (délai max), choisir la carte, appeler `RoundService.StartMatch`.
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : CORE-007, ROUND-001
+- **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchService`
+- **Validation** : un joueur absent au délai max donne un forfait ou un match annulé selon `GameConfig`.
+- **Date** : 2026-12-05
+
+#### MATCH-002 — Résultats et retour au lobby
+- **Description** : à `MatchEnded`, appliquer une seule fois (par `matchId`) MMR, stats, victoires de déblocage, XP, pièces, puis renvoyer au lobby ; envoyer `MatchSummary`.
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : MATCH-001, DATA-001
+- **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchService`
+- **Validation** : rejouer `MatchEnded` deux fois ne double rien ; tout le monde revient au lobby.
+- **Date** : 2026-12-05
+
+#### INT-001 — Intégration bout en bout
+- **Description** : lobby → groupe → recherche → match → manches → résultats → lobby, en 1v1 puis 2v2, sur le jeu publié. Colin disponible pour la partie combat.
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Dépendances** : MM-003, MATCH-002, KATANA-001, SHURI-001
+- **Dossiers / fichiers** : aucun nouveau (corrections dans le périmètre de chacun)
+- **Validation** : scénarios `TEST_PLAN.md` INT-01 à INT-05 réussis.
+- **Date** : 2026-12-05
+
+### P5 — Progression (Hugo, sauf COS-001)
+
+#### PROG-001 — LevelConfig et ProgressionService
+- **Description** : courbe d'XP, XP par match (victoire, défaite, manches), montée de niveau, signal `LevelUp`.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : DATA-001
+- **Dossiers / fichiers** : `Shared/Config/LevelConfig`, `ServerScriptService/Progression/ProgressionService`
+- **Validation** : passage de niveau correct sur plusieurs niveaux d'un coup ; XP accordée uniquement par le serveur.
+- **Date** : 2026-12-05
+
+#### PROG-002 — RewardService
+- **Description** : récompenses de match (pièces), de niveau et de paliers ; jamais d'avantage compétitif.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : PROG-001, INV-001
+- **Dossiers / fichiers** : `ServerScriptService/Progression/RewardService`
+- **Validation** : une récompense de niveau n'est donnée qu'une fois.
+- **Date** : 2026-12-05
+
+#### INV-001 — ItemConfig et InventoryService
+- **Description** : catalogue (ID uniques, type, classe, prix, rareté, chemin d'asset), possession, équipement, `GetEquipped`.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : DATA-001
+- **Dossiers / fichiers** : `Shared/Config/ItemConfig`, `ServerScriptService/Progression/InventoryService`
+- **Validation** : impossible d'équiper un objet non possédé.
+- **Date** : 2026-12-05
+
+#### SHOP-001 — ShopService
+- **Description** : achat en pièces : prix lu dans `ItemConfig`, solde, déjà possédé, débit + ajout dans une seule mise à jour.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : INV-001
+- **Dossiers / fichiers** : `ServerScriptService/Progression/ShopService`, `ReplicatedStorage/Remotes/Progression`
+- **Validation** : double clic rapide = un seul achat ; solde insuffisant refusé.
+- **Date** : 2026-12-05
+
+#### COS-001 — Modèles des cosmétiques et application au spawn
+- **Description** : modèles de skins Katana / Shuriken et effets, rangés par `ItemId`, appliqués au spawn d'après `InventoryService.GetEquipped`, sans impact sur la hitbox.
+- **Responsable** : Colin · **Priorité** : basse · **Statut** : À faire
+- **Dépendances** : INV-001, COMBAT-006
+- **Dossiers / fichiers** : `ReplicatedStorage/Assets/Cosmetics` (proposé), `ServerScriptService/Combat`
+- **Validation** : skin visible par tous, valeurs de combat inchangées.
+- **Date** : 2026-12-05
+
+### P6 — Compétition (Hugo)
+
+#### MMR-001 — UnrankedMMRService
+- **Description** : note + incertitude par format (type Glicko simplifié), mise à jour après chaque match Unranked, comparaison de la moyenne d'équipe ; jamais envoyée au client.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : DATA-001
+- **Dossiers / fichiers** : `ServerScriptService/Competitive/UnrankedMMRService`
+- **Validation** : tests sur des séries de résultats simulés (l'incertitude baisse, un nouveau joueur bouge plus vite) ; aucun remote n'expose la valeur.
+- **Date** : 2026-12-05
+
+#### RANK-001 — RankConfig et RankedService
+- **Description** : rangs Fer → God, seuils, divisions, gains / pertes, promotions et rétrogradations, MMR par format.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : DATA-001
+- **Dossiers / fichiers** : `Shared/Config/RankConfig`, `ServerScriptService/Competitive/RankedService`
+- **Validation** : promotion et rétrogradation correctes aux seuils ; formats indépendants.
+- **Date** : 2026-12-05
+
+#### RANK-002 — Déblocage du Ranked
+- **Description** : compteur de victoires (règles D-009), déblocage définitif à 10, refus du Ranked avant, progression envoyée au client.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : MATCH-002
+- **Dossiers / fichiers** : `ServerScriptService/Competitive/RankedService`
+- **Validation** : 9 → 10 victoires débloque ; une défaite ne retire rien ; un match annulé ne compte pas.
+- **Date** : 2026-12-05
+
+#### RANK-003 — Saisons et récompenses de fin de saison
+- **Description** : identifiant de saison dans `RankConfig`, réinitialisation douce du MMR, récompenses selon le rang max de la saison.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : RANK-001, PROG-002
+- **Dossiers / fichiers** : `Shared/Config/RankConfig`, `RankedService`
+- **Validation** : changement de saison simulé : récompenses données une seule fois, MMR réinitialisé selon la règle.
+- **Date** : 2026-12-05
+
+#### RANK-004 — Classements par format
+- **Description** : OrderedDataStore par format et par saison, lecture paginée avec cache.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : RANK-001
+- **Dossiers / fichiers** : `RankedService`, `Remotes/Competitive/GetLeaderboard`
+- **Validation** : top 50 cohérent avec les profils ; limite de requêtes respectée.
+- **Date** : 2026-12-05
+
+### P7 — Interface
+
+#### UI-001 — Kit UI commun
+- **Description** : styles, couleurs, composants (bouton, panneau, liste, modal), mise à l'échelle PC / mobile / console, navigation à la manette. Colin peut s'en servir pour le HUD (lecture seule).
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : CORE-002
+- **Dossiers / fichiers** : `StarterPlayerScripts/UI`, `StarterGui/Menus`
+- **Validation** : rendu correct dans l'émulateur Studio (téléphone, tablette, 1080p, console).
+- **Date** : 2026-12-05
+
+#### UI-002 — Écran de chargement et menu principal
+- **Description** : Jouer, Classement, Profil, Inventaire, Boutique, Paramètres.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : UI-001
+- **Dossiers / fichiers** : `ReplicatedFirst` (proposé), `StarterPlayerScripts/UI/MainMenuController`, `StarterGui/Menus`
+- **Validation** : chaque bouton ouvre le bon écran ; navigation manette.
+- **Date** : 2026-12-05
+
+#### UI-003 — Lobby, groupe et invitations
+- **Description** : liste des membres, invitations reçues / envoyées, gestion du groupe (chef), choix du mode et du format.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : UI-001, SOC-002
+- **Dossiers / fichiers** : `UI/LobbyController`, `UI/PartyController`
+- **Validation** : un non-chef ne voit pas les actions de chef ; l'état se met à jour pour tous les membres.
+- **Date** : 2026-12-05
+
+#### UI-004 — Matchmaking
+- **Description** : bouton de recherche (chef), temps d'attente, annulation, états Trouvé / Téléportation / Erreur.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : UI-003, MM-001
+- **Dossiers / fichiers** : `UI/MatchmakingController`
+- **Validation** : affichage conforme à chaque état de `SearchState`.
+- **Date** : 2026-12-05
+
+#### UI-005 — Sélection de classe
+- **Description** : choix Katana / Shuriken dans le lobby, liste fournie par `ClassService.GetAvailableClasses`, description des capacités lue dans `Shared/Classes`.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : UI-001, COMBAT-006
+- **Dossiers / fichiers** : `UI/MainMenuController` ou `UI/LobbyController`
+- **Validation** : une nouvelle classe ajoutée au registre apparaît sans modifier l'UI.
+- **Date** : 2026-12-05
+
+#### UI-006 — Profil et statistiques
+- **Description** : niveau, XP, victoires, défaites, statistiques, rangs par format.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : UI-001, DATA-001
+- **Dossiers / fichiers** : `UI/ProfileController`
+- **Validation** : valeurs identiques au profil serveur ; le MMR caché n'apparaît nulle part.
+- **Date** : 2026-12-05
+
+#### UI-007 — Ranked
+- **Description** : rang actuel, progression MMR, historique, récompenses, verrou « 7/10 victoires pour débloquer le Ranked ».
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : UI-001, RANK-001, RANK-002
+- **Dossiers / fichiers** : `UI/RankedController`
+- **Validation** : verrou correct avant 10 victoires, déverrouillé après.
+- **Date** : 2026-12-05
+
+#### UI-008 — Inventaire
+- **Description** : objets possédés par catégorie (skins Katana, skins Shuriken, effets, titres), équipement.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : UI-001, INV-001
+- **Dossiers / fichiers** : `UI/InventoryController`
+- **Validation** : équiper met à jour l'affichage et le profil serveur.
+- **Date** : 2026-12-05
+
+#### UI-009 — Boutique
+- **Description** : catalogue, prix, achat, objets déjà possédés grisés.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : UI-008, SHOP-001
+- **Dossiers / fichiers** : `UI/ShopController`
+- **Validation** : achat réussi et refus (solde) affichés correctement.
+- **Date** : 2026-12-05
+
+#### UI-010 — Écran de fin de match et progression
+- **Description** : résultat, score des manches, XP et pièces gagnées, changement de rang, barre de niveau.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : UI-001, MATCH-002, PROG-001
+- **Dossiers / fichiers** : `UI/ProgressionController`
+- **Validation** : affichage cohérent avec `MatchSummary`.
+- **Date** : 2026-12-05
+
+#### HUD-001 — HUD de combat
+- **Description** : barre de vie, cooldowns, compétences de la classe, munitions et barre de rechargement (Shuriken), score des manches, compte à rebours.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : COMBAT-005, ROUND-001
+- **Dossiers / fichiers** : `StarterGui/CombatHUD`, `StarterPlayerScripts/Combat/CombatUIController`
+- **Validation** : HUD Katana sans munitions, HUD Shuriken sans dash ; lisible sur mobile.
+- **Date** : 2026-12-05
+
+#### MAP-003 — Lobby visuel
+- **Description** : décor du lobby, éclairage, emplacement de l'arène d'entraînement.
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : CORE-001
+- **Dossiers / fichiers** : `Workspace`, `Lighting`
+- **Validation** : performances correctes sur mobile (StreamingEnabled activé).
+- **Date** : 2026-12-05
+
+### P8 — Tests et équilibrage
+
+#### BAL-001 — Équilibrage des classes
+- **Description** : ajuster `CombatConfig` et `Shared/Classes` après des matchs Katana vs Shuriken ; consigner chaque changement dans `CHANGELOG.md`.
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : À faire
+- **Dépendances** : INT-001
+- **Dossiers / fichiers** : `Shared/Config/CombatConfig`, `Shared/Classes`
+- **Validation** : aucune classe ne gagne plus de 60 % des duels sur une série de tests.
+- **Date** : 2026-12-05
+
+#### TEST-001 — Tests de sécurité des Remotes
+- **Description** : envoyer des arguments invalides, des fréquences abusives et des capacités interdites sur chaque remote.
+- **Responsable** : Hugo + Colin (chacun ses remotes) · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : INT-001
+- **Dossiers / fichiers** : —
+- **Validation** : scénarios SEC de `TEST_PLAN.md` réussis.
+- **Date** : 2026-12-05
+
+#### TEST-002 — Tests multiserveurs publiés
+- **Description** : 1v1, 2v2, 3v3 en Unranked et Ranked avec plusieurs comptes, déconnexions en recherche et en match.
+- **Responsable** : Hugo + Colin · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : INT-001
+- **Dossiers / fichiers** : —
+- **Validation** : scénarios MM et INT de `TEST_PLAN.md` réussis.
+- **Date** : 2026-12-05
+
+#### TEST-003 — Tests de sauvegarde et de déconnexion
+- **Description** : déconnexion pendant un match, arrêt de serveur, changement de serveur rapide, migration de version.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : DATA-002, INT-001
+- **Dossiers / fichiers** : —
+- **Validation** : scénarios DATA de `TEST_PLAN.md` réussis, aucune perte.
+- **Date** : 2026-12-05

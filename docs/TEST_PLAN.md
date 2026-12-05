@@ -1,0 +1,118 @@
+# TEST_PLAN — Katana Strike
+
+> Dernière mise à jour : 2026-12-05
+> Une fonctionnalité n'est « Terminée » que si ses scénarios ont été **réellement exécutés**. Le code qui existe ne suffit pas.
+> Noter chaque exécution dans la section « Journal » (date, qui, résultat). Un test impossible à exécuter est noté avec la raison.
+
+## 1. Méthodes
+| Méthode | Usage | Limites |
+|---|---|---|
+| Playtest Studio via le MCP (Play) | combat, états, UI, données (avec API Services activé) | 1 joueur |
+| Local Server Studio (2 à 3 joueurs) | combat à plusieurs, groupes | pas de téléportation, pas de vrais serveurs multiples |
+| Tests unitaires Luau (ModuleScripts de test) | algorithmes : MMR, appariement, courbe d'XP, machine à états | aucune |
+| Jeu publié, plusieurs comptes | MessagingService, MemoryStore, téléportation, invitations interserveurs | nécessite plusieurs comptes et appareils |
+| Émulateur d'appareils Studio | UI mobile, tablette, console | n'émule pas parfaitement le tactile |
+
+## 2. Combat (Colin)
+| ID | Scénario | Attendu |
+|---|---|---|
+| CMB-01 | Katana frappe une cible à portée | dégâts = config, cooldown appliqué |
+| CMB-02 | Katana frappe hors portée | aucun dégât |
+| CMB-03 | Katana bloque un coup de sabre | règle de blocage appliquée |
+| CMB-04 | Attaquer pendant un blocage | refusé |
+| CMB-05 | Esquive Katana et Shuriken | distance et cooldown conformes à chaque classe |
+| CMB-06 | Dash Katana | distance > esquive, cooldown propre, arrêt contre un mur |
+| CMB-07 | Shuriken envoie `UseAbility("Dash")` | **refusé** côté serveur, journalisé |
+| CMB-08 | Tir individuel à distance | touche, consomme une munition |
+| CMB-09 | Tir triple à courte distance | trois projectiles, consommation conforme |
+| CMB-10 | Tirer à 0 munition | refusé |
+| CMB-11 | Rechargement | durée conforme, impossible de tirer pendant, interrompu par la mort |
+| CMB-12 | Spam d'une capacité | limité par le cooldown serveur |
+| CMB-13 | États incompatibles (bloquer + attaquer + esquiver) | un seul état actif |
+| CMB-14 | Mort | état `Dead`, `FighterDied` émis une fois |
+
+## 3. Manches (Colin, avec Hugo pour l'intégration)
+| ID | Scénario | Attendu |
+|---|---|---|
+| RND-01 | BO3 Unranked | fin à 2 manches gagnées |
+| RND-02 | BO5 Ranked | fin à 3 manches gagnées |
+| RND-03 | Compte à rebours | entrées gelées jusqu'à la fin |
+| RND-04 | Un joueur quitte pendant une manche | éliminé pour la manche ; forfait si son équipe est vide |
+| RND-05 | `MatchEnded` | émis une seule fois |
+
+## 4. Groupes et matchmaking (Hugo)
+| ID | Scénario | Attendu |
+|---|---|---|
+| PTY-01 | Créer, inviter, accepter, refuser, quitter, expulser | états corrects pour tous les membres |
+| PTY-02 | Rejoindre un deuxième groupe | refusé |
+| PTY-03 | Départ du chef | nouveau chef désigné |
+| MM-01 | Recherche 1v1 Unranked, deux comptes | même serveur de match |
+| MM-02 | 2v2 avec un duo + deux solos | équipes de niveau comparable, duo gardé ensemble |
+| MM-03 | 3v3 | 6 joueurs placés |
+| MM-04 | Ranked avec un membre non débloqué | refusé |
+| MM-05 | Annulation de la recherche | ticket supprimé |
+| MM-06 | Déconnexion pendant la recherche | ticket du groupe annulé |
+| MM-07 | Attente longue | la fenêtre de MMR s'élargit |
+| MM-08 | Échec de téléportation | retour en file ou message d'erreur |
+| MM-09 | Joueur non attendu sur un serveur de match | renvoyé au lobby |
+
+## 5. Compétition (Hugo)
+| ID | Scénario | Attendu |
+|---|---|---|
+| CMP-01 | Gains et pertes de MMR Ranked | conformes à la formule |
+| CMP-02 | Promotion / rétrogradation aux seuils | rang mis à jour |
+| CMP-03 | MMR par format | indépendants |
+| CMP-04 | MMR caché | jamais présent dans un remote ou une UI |
+| CMP-05 | 10e victoire | Ranked débloqué définitivement |
+| CMP-06 | Défaite après déblocage partiel | compteur inchangé |
+| CMP-07 | Match annulé / farm contre le même adversaire | non comptabilisé (D-009) |
+
+## 6. Progression et économie (Hugo)
+| ID | Scénario | Attendu |
+|---|---|---|
+| PRG-01 | Gain d'XP en fin de match | conforme à `LevelConfig` |
+| PRG-02 | Montée de plusieurs niveaux | toutes les récompenses données une fois |
+| SHP-01 | Achat avec solde suffisant | pièces débitées, objet possédé |
+| SHP-02 | Solde insuffisant / déjà possédé | refusé |
+| SHP-03 | Double clic rapide | un seul achat |
+| INV-01 | Équiper un objet non possédé | refusé |
+| INV-02 | Skin équipé en combat | visible, valeurs de combat inchangées |
+
+## 7. Données (Hugo)
+| ID | Scénario | Attendu |
+|---|---|---|
+| DATA-01 | Déconnexion / reconnexion | données identiques |
+| DATA-02 | Arrêt brutal du serveur | sauvegarde par `BindToClose` |
+| DATA-03 | Changement de serveur rapide (lobby → match) | pas de perte grâce au session lock |
+| DATA-04 | Profil d'une ancienne version | migré sans perte |
+| DATA-05 | Erreur DataStore simulée | nouvelles tentatives, aucune donnée écrasée |
+
+## 8. Sécurité (Hugo + Colin)
+| ID | Scénario | Attendu |
+|---|---|---|
+| SEC-01 | Arguments de mauvais type / NaN / chaînes trop longues sur chaque remote | ignorés sans erreur serveur |
+| SEC-02 | Fréquence abusive | rate limit appliqué |
+| SEC-03 | Téléportation du personnage par le client | replacé |
+| SEC-04 | Faux résultat de match envoyé par un client | aucun remote ne le permet |
+| SEC-05 | Achat d'un objet à prix modifié | prix serveur utilisé |
+
+## 9. Bout en bout (Hugo + Colin)
+| ID | Scénario |
+|---|---|
+| INT-01 | Lobby → groupe → recherche 1v1 Unranked → match BO3 → résultats → lobby |
+| INT-02 | Même chose en 2v2 |
+| INT-03 | Ranked 1v1 BO5 avec deux comptes débloqués |
+| INT-04 | Déconnexion d'un joueur en plein match |
+| INT-05 | Profil, Ranked et inventaire à jour après le retour au lobby |
+
+## 10. UI (Hugo, HUD Colin)
+| ID | Scénario | Attendu |
+|---|---|---|
+| UI-01 | Toutes les interfaces sur téléphone, tablette, 1080p, console | lisibles, aucun élément hors écran |
+| UI-02 | Navigation manette | tous les menus accessibles |
+| HUD-01 | HUD Katana / Shuriken | Katana sans munitions, Shuriken sans dash |
+
+## Journal des exécutions
+| Date | Test | Qui | Résultat | Notes |
+|---|---|---|---|---|
+| — | — | — | — | Aucun test exécuté : Phase 1 (organisation) uniquement. |
