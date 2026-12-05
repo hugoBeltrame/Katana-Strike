@@ -3,6 +3,7 @@
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
 ## 2026-12-05
+- **Hugo (IA)** · MMR-001 · `Competitive/UnrankedMMRService` : MMR caché type Glicko pour équipes (note + incertitude par format, incertitude qui remonte avec l'inactivité, variation plafonnée), `GetRating`, `GetTeamRating`, `ApplyResult` idempotent, `Compute` pur. `GameConfig.UnrankedMMR` complété, champ `lastPlayedAt` ajouté au profil (complété automatiquement). Place v8.
 - **Colin (IA)** · COMBAT-002 · `StateService` : machine à états serveur (8 états, table de transitions, règles de classe via ClassRegistry, retour auto à Idle, `Reset`, `StateChanged`).
 - **Hugo (IA)** · SOC-001, SOC-002 · `Social/LobbyService` (disponibilité, attribut `KS_Status`) et `Social/PartyService`
   (groupes, invitations, chef, mode et format) + Remotes `Social/PartyAction`, `GetPartyState`, `PartyState`, `PartyInvite`, `Core/Notify`.
