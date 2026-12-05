@@ -32,7 +32,7 @@
 | COMBAT-003 | CooldownService | Colin | critique | Terminé | P3 | CORE-002, COMBAT-001 |
 | COMBAT-004 | DamageService (PV, blocage, mort) | Colin | critique | Terminé | P3 | COMBAT-002 |
 | COMBAT-005 | CombatService et Remotes/Combat | Colin | critique | Terminé | P3 | CORE-004, COMBAT-002, COMBAT-003 |
-| COMBAT-006 | ClassService et AbilityService | Colin | critique | En cours | P3 | COMBAT-005 |
+| COMBAT-006 | ClassService et AbilityService | Colin | critique | Terminé | P3 | COMBAT-005 |
 | KATANA-001 | Katana : attaque au sabre | Colin | haute | À faire | P3 | COMBAT-006, COMBAT-004 |
 | KATANA-002 | Katana : blocage | Colin | haute | À faire | P3 | KATANA-001 |
 | KATANA-003 | Katana : esquive courte | Colin | haute | À faire | P3 | COMBAT-006 |
@@ -42,7 +42,7 @@
 | SHURI-003 | Shuriken : munitions et rechargement | Colin | haute | À faire | P3 | SHURI-001 |
 | SHURI-004 | Shuriken : esquive courte | Colin | haute | À faire | P3 | KATANA-003 |
 | ANTI-001 | Contrôle serveur des déplacements spéciaux | Colin | haute | À faire | P3 | COMBAT-005 |
-| ROUND-001 | RoundService BO3 / BO5 + mode test Studio | Colin | critique | À faire | P3 | COMBAT-005, CORE-005 |
+| ROUND-001 | RoundService BO3 / BO5 + mode test Studio | Colin | critique | En cours | P3 | COMBAT-005, CORE-005 |
 | ANIM-001 | Animations des deux classes | Colin | moyenne | À faire | P3 | COMBAT-006 |
 | VFX-001 | Contrôleurs client combat (entrées, animations, effets) | Colin | haute | À faire | P3 | COMBAT-005, CORE-002 |
 | MAP-001 | Arène de match (1v1 à 3v3) | Colin | haute | À faire | P3 | CORE-001 |
@@ -232,7 +232,7 @@
 
 #### COMBAT-006 — ClassService et AbilityService
 - **Description** : choix de classe (refusé pendant une manche), chargement du module de capacités de la classe, routage `UseAbility` → capacité, refus des `abilityId` inconnus pour la classe.
-- **Responsable** : Colin · **Priorité** : critique · **Statut** : En cours
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : Terminé
 - **Dépendances** : COMBAT-005
 - **Dossiers / fichiers** : `ServerScriptService/Combat/ClassService`, `AbilityService`, `Combat/Abilities`
 - **Validation** : ajouter une classe factice ne demande que de nouveaux modules dans `Shared/Classes` et `Combat/Abilities`.
@@ -312,7 +312,7 @@
 
 #### ROUND-001 — RoundService BO3 / BO5 + mode test
 - **Description** : préparation, compte à rebours, combat, fin de manche, score, manche suivante, victoire finale, forfait ; contrat `API_CONTRACTS.md` §3 ; `StartMatch` avec une `MatchSpec` de test en Studio.
-- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : En cours
 - **Dépendances** : COMBAT-005, CORE-005
 - **Dossiers / fichiers** : `ServerScriptService/Combat/RoundService`
 - **Validation** : BO3 se termine à 2 manches gagnées, BO5 à 3 ; `MatchEnded` émis une seule fois ; forfait géré.
