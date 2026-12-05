@@ -4,47 +4,55 @@
 > Dernière mise à jour : 2026-12-05 par Hugo (IA)
 
 ## Où en est le projet
-- **Phase 1 terminée** (organisation validée par Hugo, contrats **v1.0**).
-- **Phase 2 (fondations) : socle de Hugo terminé.** Colin peut démarrer COMBAT-001 puis COMBAT-002 à COMBAT-006.
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 8.
+- **Phase 1 terminée** (organisation validée par Hugo). Contrats en **v1.2**.
+- **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;
+  reste MatchService (MATCH-001 / MATCH-002), qui attend RoundService de Colin (ROUND-001).
+- Colin : COMBAT-001 et COMBAT-002 faits, COMBAT-003 en cours.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 10.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
-## Ce qui existe dans Studio
+## Ce qui existe dans Studio (côté Hugo)
 | Élément | Rôle |
 |---|---|
 | `ServerScriptService/Core/ServerMain` | démarrage serveur : charge les ModuleScripts de premier niveau de Core, Social, Competitive, Progression, Combat ; `Init()` puis `Start()` |
-| `ServerScriptService/Core/ServerService` | rôle Lobby / Match / Studio, `ShouldRun`, `OnShutdown` (BindToClose unique) |
+| `ServerScriptService/Core/ServerService` | rôle Lobby / Match / Studio, `ShouldRun`, `OnShutdown` (BindToClose unique), `GetPrivateServerId` |
+| `ServerScriptService/Core/DataService` | profils joueurs (UpdateAsync, verrou de session, autosave, migrations). Mode mémoire seulement si l'accès API est coupé |
 | `ServerScriptService/Social/LobbyService` | disponibilité des joueurs (`IsAvailable`, `SetBusy`), attribut `KS_Status` |
 | `ServerScriptService/Social/PartyService` | groupes (toujours un groupe par joueur), invitations, chef, mode et format ; Remotes `Social/*` (D-014) |
 | `ServerScriptService/Competitive/UnrankedMMRService` | MMR caché Unranked (Glicko pour équipes), jamais envoyé au client |
-| `ServerScriptService/Core/DataService` | profils joueurs (UpdateAsync, verrou de session, autosave, migrations). **Mode mémoire en Studio** tant que l'accès API est désactivé |
+| `ServerScriptService/Competitive/MatchmakingService` | files MemoryStore, serveur élu, appariement, réservation, téléportation ; Remotes `Competitive/*` (D-015) |
 | `StarterPlayerScripts/ClientMain` | démarrage client : charge `UI/*` puis `Combat/*` |
 | `ReplicatedStorage/Shared/Util` | `Signal`, `Trove`, `Log`, `RateLimiter`, `Net` (Remotes + validation + rate limit) |
 | `ReplicatedStorage/Shared/Types` | `GameTypes`, `PlayerDataTypes` |
-| `ReplicatedStorage/Shared/Config/GameConfig` | formats, BO3/BO5, déblocage Ranked, matchmaking, données |
-| Dossiers vides avec attribut `Owner` | Social, Competitive, Progression, Combat (+ Abilities), Shared/Classes, Remotes/*, Assets/*, UI, Combat client, Menus, CombatHUD, ServerStorage/Maps |
+| `ReplicatedStorage/Shared/Config/GameConfig` | formats, BO3/BO5, groupes, matchmaking (+ noms MemoryStore), données, MMR caché, déblocage Ranked |
 
 **Pour écrire un service** : ModuleScript dans son dossier qui retourne `{ RunOn = "Any", Priority = 100, Init = function() end, Start = function() end }`,
 fonctions appelées sans `self`. Remotes : `Net.Event("Combat", "Nom")` + `Net.OnServerEvent(remote, { rate = {n, s}, args = {...} }, handler)`.
 Exemple complet dans `API_CONTRACTS.md` §6.
 
+**Côté match** : le serveur de match retrouve sa fiche avec `mm_servers[ServerService.GetPrivateServerId()]` → `matchId`,
+puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Matchmaking`). C'est le travail de MATCH-001.
+
 ## Décisions prises
 - D-001 2 développeurs · D-002 pas de Rojo · D-003 serveur autoritaire, un seul DataService · D-004 bootstrap par côté
 - D-005 matchmaking MemoryStore + serveur élu · D-006 **une seule place** lobby + match · D-008 propriétaires des dossiers ajoutés à CLAUDE.md
 - D-009 anti-abus du déblocage Ranked · D-010 MMR (Glicko simplifié caché, Elo Ranked) · D-011 / D-012 contrat MatchService ↔ RoundService
-- D-013 détails des fondations (Remotes créés par le serveur, types, `GetPrivateServerId`, appels sans `self`, mode mémoire)
+- D-013 détails des fondations · D-014 règles des groupes · D-015 détails du matchmaking
 
 ## En attente
 - **D-007** : la place appartient au compte de **Colin** (« lebosseabab ») ; Hugo = « princesse_hugo ». Groupe Roblox commun à décider avant la publication.
-- Accès API Studio **activé** (2026-12-05) : DataService sauvegarde réellement en Studio. Attention, les playtests écrivent dans les vrais profils.
+- Accès API Studio **activé** : les playtests écrivent dans les vrais profils et les vraies files MemoryStore.
+- **Vérifications sur le jeu publié** (2 comptes) : SOC-002 avec de vrais joueurs, MM-003 téléportation réelle.
 
 ## Prochaines tâches
 | Qui | Tâche |
 |---|---|
-| Hugo | MM-001 → MM-002 → MM-003 (matchmaking) ; en parallèle UI-001 → UI-003 (qui permettra de finir la vérification de SOC-002) |
-| Colin | ~~COMBAT-001~~ (fait : `CombatConfig`, `Shared/Classes/*`, `ClassRegistry`) → ~~COMBAT-002~~ (fait : `StateService`) → COMBAT-003 → COMBAT-004 → COMBAT-005 → COMBAT-006 → ROUND-001 ; MAP-002 |
+| Hugo | UI-001 → UI-002 → UI-003 → UI-004 (menus, groupe, recherche) ; RANK-001 / PROG-001 / INV-001 ; MATCH-001 dès que ROUND-001 existe |
+| Colin | COMBAT-003 → COMBAT-004 → COMBAT-005 → COMBAT-006 → ROUND-001 ; MAP-002 |
 
 ## Points de vigilance
 - Les tests interserveurs (MemoryStore, MessagingService, téléportation) exigent le jeu publié et plusieurs comptes.
-- `require` depuis la barre de commande ou `execute_luau` crée une autre instance des modules : pour tester un service en jeu, passer par un Script de test temporaire (le supprimer ensuite).
+- `require` depuis la barre de commande ou `execute_luau` crée une autre instance des modules (et garde en cache d'anciennes versions) :
+  pour tester un service, passer par un Script de test temporaire « ZZ_… » et le supprimer ensuite.
 - Team Create : valider ses brouillons de scripts à la fin de chaque session.
+- Fichiers `docs/` modifiés par les deux IA : toujours `git pull` (ou `git pull --rebase`) juste avant de committer.

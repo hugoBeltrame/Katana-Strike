@@ -155,9 +155,10 @@ périodique, à `PlayerRemoving` et à `BindToClose`, session lock dans le profi
 | Structure | Clé | Contenu | Durée |
 |---|---|---|---|
 | SortedMap `mm_queue_<mode>_<format>` | `ticketId` | ticket (joueurs, MMR, heure d'entrée, serveur d'origine) | 10 min |
-| SortedMap `mm_lock` | `matchmaker` | serveur élu pour apparier | 15 s, renouvelé |
-| HashMap `mm_matches` | `matchId` | MatchSpec (équipes, mode, format, code d'accès) | 30 min |
-| HashMap `mm_tickets` | `ticketId` | état du ticket (en attente / trouvé / annulé) | 10 min |
+| SortedMap `mm_lock` | `leader` | serveur élu pour apparier | 15 s, renouvelé |
+| HashMap `mm_matches` | `matchId` | `{ spec: MatchSpec, accessCode }` | 30 min |
+| HashMap `mm_servers` | `privateServerId` | `matchId` (le serveur de match retrouve sa fiche) | 30 min |
+| HashMap `mm_assign` | `ticketId` | `matchId` affecté (lu en boucle par le serveur du ticket) | 10 min |
 | MessagingService `mm_found` | — | `{ matchId, ticketIds }` | — |
 | MessagingService `party_invite` | — | invitation interserveurs | — |
 

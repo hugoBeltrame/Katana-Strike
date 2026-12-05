@@ -128,4 +128,7 @@
 | 2026-12-05 | PTY-01 à PTY-03 (+ format auto, groupe complet, recherche bloquante, refus, départ du serveur) | Hugo (IA) | OK 25/25 | joueurs **simulés** (userIds factices via `PartyService._hooks`) ; test à 2-3 vrais joueurs (Local Server) à refaire avec l'UI (UI-003) |
 | 2026-12-05 | SEC-01 / SEC-02 sur `PartyAction` (action inconnue, chaîne trop longue, rafale de 12 appels) | Hugo (IA) | OK | refusés par Net, rate limit 5/s appliqué |
 | 2026-12-05 | MMR-001 : 7 cas de calcul (égalité, incertitude, exploit, nul, 2v2, convergence) + ApplyResult sur un vrai profil, idempotence, Ranked ignoré, CMP-04 (aucun Remote) | Hugo (IA) | OK 12/12 | profil remis dans son état initial après le test |
+| 2026-12-05 | MM-02, MM-07 et algorithme d'appariement (10 cas : fenêtre, élargissement, protection des nouveaux, duo gardé ensemble, équilibrage 2v2, 3v3, incomplet) | Hugo (IA) | OK 10/10 | `MatchmakingService.FindMatches` |
+| 2026-12-05 | MM-05 + bout en bout Studio : ticket du vrai joueur dans MemoryStore, ticket simulé d'un autre serveur, match formé par le serveur élu, fiche BO3, tickets retirés, annulation | Hugo (IA) | OK 9/9 | téléportation sautée en Studio |
+| — | MM-01, MM-03, MM-06, MM-08 avec téléportation réelle | — | Non exécuté | jeu publié + plusieurs comptes nécessaires (TEST-002) |
 | — | DATA-03 (deux serveurs, même profil), DATA-05 (erreur DataStore simulée) | — | Non exécuté | nécessite le jeu publié / un outil de simulation : prévu en TEST-003 |

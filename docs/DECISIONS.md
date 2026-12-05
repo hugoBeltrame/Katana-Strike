@@ -89,6 +89,16 @@
 - **Ordre des tâches (demande de Colin)** : avancer ROUND-001 juste après COMBAT-006 dans `TEAM_ASSIGNMENTS.md` (critique, bloque MATCH-001).
 - **Conséquences** : contrats v1.0 = v0.1 + ces précisions. D-005, D-007, D-009, D-010 : hors combat, Colin laisse Hugo trancher.
 
+## D-015 — Détails du matchmaking (MM-001 à MM-003)
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
+- **Décision** :
+  1. Fenêtre de MMR : `InitialMMRWindow + WindowGrowthPerSec × attente`, plafonnée. Deux tickets ne sont appariés que si l'écart tient dans **les deux** fenêtres : un nouveau ticket n'est pas jeté contre n'importe qui sous prétexte qu'un autre attend depuis longtemps (protection des débutants).
+  2. Le plus ancien ticket sert d'ancre ; parmi les 10 candidats les plus proches, on cherche les deux équipes complètes dont les moyennes de MMR sont les plus proches. Les groupes ne sont jamais séparés. MMR d'un groupe = moyenne + 25 par membre supplémentaire.
+  3. Le serveur d'un ticket apprend l'affectation par MessagingService **et** en interrogeant `mm_assign` toutes les 2 s (MessagingService n'est pas garanti).
+  4. En attendant RankedService (RANK-001), le mode Ranked utilise le MMR caché Unranked pour apparier.
+  5. V1 : pas de remise en file automatique après un échec de téléportation ; le joueur est prévenu et relance.
+  6. Toute modification de la composition du groupe pendant la recherche l'annule.
+
 ## D-014 — Règles des groupes (SOC-002)
 - **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
 - **Décision** :

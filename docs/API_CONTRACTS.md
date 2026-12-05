@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.1** (v1.0 + groupes et lobby détaillés, D-014). v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.2** (v1.1 + matchmaking et MMR caché, D-015). v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -151,7 +151,7 @@ sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de class
 | `ServerService` | `GetRole(): "Lobby" \| "Match" \| "Studio"`, `GetPrivateServerId(): string?`, `IsStudio(): boolean`, `ShouldRun(runOn): boolean`, `OnShutdown(fn)` (appelé dans l'unique `BindToClose`), `IsShuttingDown(): boolean`. En Studio, l'attribut `KS_ForceRole` (`"Lobby"`/`"Match"`) sur ServerScriptService force un rôle. |
 | `PartyService` | `GetParty(player): Party?`, `GetPartyByUserId(userId): Party?`, `GetPartyById(partyId): Party?`, `IsLeader(player): boolean`, `SetSearching(partyId, boolean)` (réservé à MatchmakingService), `PartyChanged: Signal(partyId, party)`, `PartyDisbanded: Signal(partyId)`. Toutes les valeurs renvoyées sont des copies. |
 | `LobbyService` | `IsAvailable(player): boolean`, `GetStatus(player): string`, `SetBusy(player, reason?)` (`"Searching"`, `"Teleporting"` ; `nil` = disponible), `AvailabilityChanged: Signal(player, available, status)`. Attribut `KS_Status` sur le joueur (`"Loading"`, `"Available"` ou la raison) lisible par l'UI. |
-| `MatchmakingService` | `IsSearching(player): boolean`, `CancelSearch(player)` |
+| `MatchmakingService` | `IsSearching(player): boolean`, `CancelSearch(player)`, `FindMatches(tickets, teamSize, now)` (calcul pur). Lobby uniquement. |
 | `UnrankedMMRService` | `GetRating(player, format): (rating, deviation)` (incertitude d'inactivité incluse), `GetTeamRating(players, format): number`, `ApplyResult(result: MatchResult, spec: MatchSpec): boolean` (Unranked seulement, idempotent par `matchId`), `Compute(teamA, teamB, scoreA)` (calcul pur). Jamais exposé au client. |
 | `RankedService` | `IsUnlocked(player): boolean`, `GetRank(player, format)`, `ApplyResult(result, spec)`, `RegisterWin(player)` |
 | `ProgressionService` | `AddXP(player, amount, source)`, `GetLevel(player)`, `LevelUp: Signal(player, newLevel)` |
@@ -207,7 +207,7 @@ Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Pa
 |---|---|---|---|---|
 | `StartSearch` | RemoteEvent | C→S | — (mode et format pris dans le groupe) | 1/2 s |
 | `CancelSearch` | RemoteEvent | C→S | — | 1/s |
-| `SearchState` | RemoteEvent | S→C | `{ status: "Idle" \| "Searching" \| "Found" \| "Teleporting" \| "Error", elapsed: number, reason: string? }` | — |
+| `SearchState` | RemoteEvent | S→C | `{ status: "Idle" \| "Searching" \| "Found" \| "Teleporting" \| "Error", mode?, format?, startedAt?: number (os.time, le client calcule le temps écoulé), reason: string? }` | — |
 | `GetLeaderboard` | RemoteFunction | C→S | `format: Format` | 1/5 s |
 | `MatchSummary` | RemoteEvent | S→C | `{ result, xpGained, coinsGained, mmrDelta?, rankBefore?, rankAfter? }` | — |
 
