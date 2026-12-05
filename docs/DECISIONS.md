@@ -3,6 +3,22 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-023 — Dégâts par zone du Shuriken, Katana plus fort, combo de 4 coups, sons et modèle importés
+- **Date** : 2026-12-05 · **Statut** : Acceptée (demande de Hugo, 2026-12-05) · chantier D-022 (IA de Hugo)
+- **Équilibrage** (valeurs dans `Shared/Classes`) : Katana `Slash.Damage` 20 → **30**, `Range` 7 → **9** studs, **ligne de vue**
+  obligatoire (raycast serveur tête → cible, pas de coup à travers les murs). Shuriken : **tête 50 / corps 20** par shuriken
+  (tir simple et triple) → avec 100 PV, **2 têtes ou 5 corps** éliminent. La zone est décidée par le serveur (pièce `Head`
+  réellement touchée par le raycast ; les accessoires sont traversés pour éviter les faux tirs à la tête).
+- **Combo** : le serveur numérote les coups de sabre (1 à 4, remis à 1 après 1,1 s sans attaque) et l'envoie à tous
+  (`CombatEvent Slash`) ; vue FPS et corps vu par les autres jouent le même coup.
+- **Corps** : mouvements procéduraux du corps (`BodyMotionController`) sur les articulations R15 (Motor6D ou AnimationConstraint) ;
+  les animations Attack (Katana), Dodge et Dash de Colin ne sont plus jouées pour ne pas se superposer.
+- **Modèle du shuriken** : cette fois importé depuis Blender (envoyé avec le compte de Hugo, maillages utilisables dans le jeu).
+  Remplace la note de D-022. Ancien modèle en pièces gardé dans `ServerStorage/_KS_OldShurikens`.
+- **Sons** : créés par synthèse (`blender/sfx_ks.py` sur le PC de Hugo), regroupés dans **un seul fichier audio** (atlas) envoyé
+  avec le compte de Hugo ; chaque son = une zone (`Sound.PlaybackRegion`). L'expérience doit avoir la permission d'utiliser
+  cet audio (accordée par Hugo). Pour Colin : le jeu doit être republié.
+
 ## D-022 — Combat en première personne, parade, nouveau tir du Shuriken, déplacements avancés
 - **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05) · plan détaillé : `docs/PLAN_COMBAT_FPS.md`
 - **Qui** : Hugo a décidé que **son IA réalise tout le chantier**, y compris dans les dossiers de combat de Colin

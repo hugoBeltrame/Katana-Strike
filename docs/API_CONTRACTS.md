@@ -233,14 +233,15 @@ Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Pa
 | `Reload` | RemoteEvent | C→S | — (le rechargement est aussi automatique à 0 munition) | 2/s |
 | `SetSprint` | RemoteEvent | C→S | `active: boolean` → la vitesse est fixée par le serveur (`MovementService`) | 10/s |
 | `AirJump` | RemoteEvent | C→S | `kind: "Double" \| "Wall"` → le serveur vérifie compteurs et mur ; s'il accorde : `CombatEvent AirJumpGranted` (au joueur) et `AirJump` (à tous) | 6/s |
-| `CombatEvent` | RemoteEvent | S→C | `{ kind: "Hit" \| "Blocked" \| "Parried" \| "Dodge" \| "Dash" \| "Throw" \| "ProjectileHit" \| "Death" \| "StateChanged" \| "Ammo" \| "Cooldown" \| "AirJump" \| "AirJumpGranted", ... }` | — |
+| `CombatEvent` | RemoteEvent | S→C | `{ kind: "Hit" \| "Blocked" \| "Parried" \| "Dodge" \| "Dash" \| "Throw" \| "ProjectileHit" \| "Death" \| "StateChanged" \| "Ammo" \| "Cooldown" \| "AirJump" \| "AirJumpGranted" \| "Slash", ... }` | — |
 | `RoundEvent` | RemoteEvent | S→C | `{ phase, round, score, countdown? }` | — |
 
 `abilityId` autorisés (D-022) : Katana `Slash`, `Parry`, `Dodge`, `Dash` ; Shuriken `ThrowSingle` (1 munition), `ThrowTriple` (3 munitions),
 `Dodge`. Un `abilityId` inconnu pour la classe du joueur est ignoré et journalisé. `SetBlocking` est retiré (remplacé par `Parry`).
 Détails des événements ajoutés : `Throw = { userId, mode: "Single" | "Triple", origin, dirs, ids, speed, range }`,
-`ProjectileHit = { id, pos, normal?, victim? }` (impact décidé par le serveur), `Parried = { victim (défenseur), attacker? }`,
-`Ammo = { ammo, max, reloading }`.
+`ProjectileHit = { id, pos, normal?, victim?, head?, owner }` (impact et zone décidés par le serveur), `Parried = { victim (défenseur), attacker? }`,
+`Ammo = { ammo, max, reloading }`. D-023 : `Slash = { userId, variant: 1..4 }` (numéro du coup du combo, décidé par le serveur),
+`Hit = { victim, attacker?, amount, health, source: "Melee" | "Projectile", head? }`. `DamageService.Damaged` reçoit aussi `info` (5e argument).
 
 ---
 

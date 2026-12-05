@@ -96,6 +96,7 @@
 | FPS-008 | Shuriken : tir simple / triple tir, chargeur 12, recharge automatique | Hugo | critique | Terminé | P3 | SHURI-003 |
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
+| FPS-011 | Qualité : bras samouraï, combo de 4 coups, dégâts par zone, modèle Blender du shuriken, mouvements du corps, sons | Hugo | haute | En vérification | P3 | FPS-001 à FPS-009 |
 
 ---
 
@@ -731,6 +732,13 @@ Date de toutes les tâches : 2026-12-05.
 #### FPS-009 — Projectiles 3D
 - **Description** : modèle 3D de shuriken (Blender), rotation, traînée, vitesse augmentée, impact ; plus de boules.
 - **Statut** : Terminé (modèle détaillé en pièces Roblox dans Assets/VFX/Shuriken et _DefaultShuriken, rotation, traînée, arrêt à l'impact serveur ; triple tir et impacts vérifiés en images) · **Validation** : les projectiles suivent la trajectoire serveur et s'arrêtent sur murs et ennemis.
+
+#### FPS-011 — Qualité du combat, des modèles, des mouvements et des sons (D-023)
+- **Description** : bras style Roblox classique en samouraï ; 4 coups de sabre en combo (diagonale, revers, vertical, horizontal) en vue FPS et vus par les autres ; Katana 30 dégâts / 9 studs sans traverser les murs ; Shuriken tête 50 / corps 20 ; nouveau shuriken modélisé dans Blender d'après la référence de Hugo (version FPS détaillée + version projectile) ; mouvements du corps (course de ninja, salto du double saut, appui du wall jump, esquive, dash) ; silhouettes d'esquive et de dash, effets de double saut et de contact au mur ; 36 bruitages synthétisés (atlas audio).
+- **Responsable** : Hugo (IA) · **Statut** : En vérification · **Date** : 2026-12-05
+- **Dossiers** : `StarterPlayerScripts/Combat` (FirstPersonController, BodyMotionController, SoundController, VFXController, AnimationController), `Shared/Config` (FirstPersonConfig, BodyMotionConfig, SoundConfig), `Shared/Classes`, `Combat/Abilities`, `DamageService`, `CombatService`, `Assets/Cosmetics/_DefaultShuriken`, `Assets/VFX/Shuriken`.
+- **Testé** : dégâts (5 × 20 = élimination, tête bien détectée, chapeaux traversés), 4 coups en vue FPS et vus de l'extérieur (vidéo), salto, dash, esquive, course, modèle du shuriken en main, sifflement attaché aux projectiles.
+- **Reste** : permission de l'audio pour l'expérience (Hugo), écoute et réglage des volumes, test à 2 joueurs sur le jeu publié, wall jump contre un vrai mur.
 
 #### FPS-010 — Animations définitives
 - **Description** : animations FPS et troisième personne définitives (repos, marche, course, sauts, attaques, parade, dash, esquive, tirs, recharge, inspection) d'après les vidéos de référence de Hugo ; publication depuis le compte de Colin.
