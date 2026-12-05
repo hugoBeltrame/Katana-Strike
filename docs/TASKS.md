@@ -62,8 +62,8 @@
 | SHOP-001 | ShopService | Hugo | moyenne | À faire | P5 | INV-001 |
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | À faire | P5 | INV-001, COMBAT-006 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
-| RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | En cours | P6 | DATA-001 |
-| RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | En cours | P6 | MATCH-002 |
+| RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
+| RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | En vérification | P6 | MATCH-002 |
 | RANK-003 | Saisons et récompenses de fin de saison | Hugo | moyenne | À faire | P6 | RANK-001, PROG-002 |
 | RANK-004 | Classements par format | Hugo | moyenne | À faire | P6 | RANK-001 |
 | UI-001 | Kit UI commun (styles, responsive, manette) | Hugo | haute | En vérification | P7 | CORE-002 |
@@ -478,7 +478,7 @@
 
 #### RANK-001 — RankConfig et RankedService
 - **Description** : rangs Fer → God, seuils, divisions, gains / pertes, promotions et rétrogradations, MMR par format.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : Terminé — 11 tests (rangs/divisions, amorçage, Elo, placement, gain minimal, ApplyResult idempotent) ; matchmaking Ranked branché sur le MMR Ranked
 - **Dépendances** : DATA-001
 - **Dossiers / fichiers** : `Shared/Config/RankConfig`, `ServerScriptService/Competitive/RankedService`
 - **Validation** : promotion et rétrogradation correctes aux seuils ; formats indépendants.
@@ -486,7 +486,7 @@
 
 #### RANK-002 — Déblocage du Ranked
 - **Description** : compteur de victoires (règles D-009), déblocage définitif à 10, refus du Ranked avant, progression envoyée au client.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En vérification — 9 règles D-009 testées (victoire valide, doublon, défaite, trop court, annulé, forfait sans manche, Ranked, plafond par adversaire, déblocage à 10 + amorçage) ; reste l'appel depuis MatchService (MATCH-002)
 - **Dépendances** : MATCH-002
 - **Dossiers / fichiers** : `ServerScriptService/Competitive/RankedService`
 - **Validation** : 9 → 10 victoires débloque ; une défaite ne retire rien ; un match annulé ne compte pas.

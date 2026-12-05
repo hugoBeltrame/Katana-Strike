@@ -8,7 +8,7 @@
 - **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;
   reste MatchService (MATCH-001 / MATCH-002), qui attend RoundService de Colin (ROUND-001).
 - Colin : COMBAT-001 à COMBAT-003 faits (configs, StateService, CooldownService), COMBAT-004 en cours.
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 13.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 15.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
 ## Ce qui existe dans Studio (côté Hugo)
@@ -20,6 +20,7 @@
 | `ServerScriptService/Social/LobbyService` | disponibilité des joueurs (`IsAvailable`, `SetBusy`), attribut `KS_Status` |
 | `ServerScriptService/Social/PartyService` | groupes (toujours un groupe par joueur), invitations, chef, mode et format ; Remotes `Social/*` (D-014) |
 | `ServerScriptService/Competitive/UnrankedMMRService` | MMR caché Unranked (Glicko pour équipes), jamais envoyé au client |
+| `ServerScriptService/Competitive/RankedService` | MMR Ranked (Elo), rangs Fer → God (`Shared/Config/RankConfig`), déblocage à 10 victoires (D-009) |
 | `ServerScriptService/Competitive/MatchmakingService` | files MemoryStore, serveur élu, appariement, réservation, téléportation ; Remotes `Competitive/*` (D-015) |
 | `StarterPlayerScripts/UI/*` | menus (D-017) : `UIKit`, `NotificationController`, `PlayerStateController`, `MainMenuController`, `LobbyController`, `PartyController`, `MatchmakingController` |
 | `ReplicatedFirst/LoadingScreen` | écran de chargement |
@@ -50,7 +51,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 ## Prochaines tâches
 | Qui | Tâche |
 |---|---|
-| Hugo | RANK-001 / RANK-002, PROG-001, INV-001 puis UI-006 à UI-010 ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
+| Hugo | PROG-001, INV-001, PROG-002, SHOP-001 puis UI-006 à UI-010 ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
 | Colin | COMBAT-004 → COMBAT-005 → COMBAT-006 → ROUND-001 ; MAP-002 |
 
 ## Points de vigilance

@@ -135,4 +135,7 @@
 | — | MM-01, MM-03, MM-06, MM-08 avec téléportation réelle | — | Non exécuté | jeu publié + plusieurs comptes nécessaires (TEST-002) |
 | 2026-12-05 | UI-002 à UI-004 en playtest PC (1496×753) : chargement, menu, page Jouer, verrou Ranked 0/10, recherche (chrono) puis annulation | Hugo (IA) | OK | captures `docs/screenshots/menu-jouer.jpg` et `menu-recherche.jpg` |
 | — | UI-01 (téléphone, tablette, console) et UI-02 (manette) | — | Non exécuté | à faire avec l'émulateur d'appareils de Studio |
+| 2026-12-05 | CMP-01 à CMP-03, CMP-05 à CMP-07 : rangs et divisions, Elo, déblocage à 10 victoires et règles anti-abus | Hugo (IA) | OK 23/23 | profil remis dans son état initial |
+| 2026-12-05 | MM-04 : recherche Ranked refusée sans déblocage | Hugo (IA) | OK | playtest |
+| 2026-12-05 | Verrou laissé par une ancienne session Studio (signalé par Colin) | Hugo (IA) | OK | profil chargé en 1,1 s au lieu d'un kick |
 | — | DATA-03 (deux serveurs, même profil), DATA-05 (erreur DataStore simulée) | — | Non exécuté | nécessite le jeu publié / un outil de simulation : prévu en TEST-003 |

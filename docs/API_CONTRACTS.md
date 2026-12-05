@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.3** (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.4** (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -157,7 +157,7 @@ sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de class
 | `LobbyService` | `IsAvailable(player): boolean`, `GetStatus(player): string`, `SetBusy(player, reason?)` (`"Searching"`, `"Teleporting"` ; `nil` = disponible), `AvailabilityChanged: Signal(player, available, status)`. Attribut `KS_Status` sur le joueur (`"Loading"`, `"Available"` ou la raison) lisible par l'UI. |
 | `MatchmakingService` | `IsSearching(player): boolean`, `CancelSearch(player)`, `FindMatches(tickets, teamSize, now)` (calcul pur). Lobby uniquement. |
 | `UnrankedMMRService` | `GetRating(player, format): (rating, deviation)` (incertitude d'inactivité incluse), `GetTeamRating(players, format): number`, `ApplyResult(result: MatchResult, spec: MatchSpec): boolean` (Unranked seulement, idempotent par `matchId`), `Compute(teamA, teamB, scoreA)` (calcul pur). Jamais exposé au client. |
-| `RankedService` | `IsUnlocked(player): boolean`, `GetRank(player, format)`, `ApplyResult(result, spec)`, `RegisterWin(player)` |
+| `RankedService` | `IsUnlocked(player): boolean`, `GetRank(player, format): (rankId, division, mmr)` (division 3 = la plus basse), `GetTeamMMR(players, format)`, `RegisterWin(player, result, spec): (counted, reason?)` (règles D-009, appelé par MatchService pour chaque gagnant Unranked), `ApplyResult(result, spec): { [userId]: Change }` (Ranked, idempotent ; `Change` = mmr et rang avant / après pour `MatchSummary`), `RankFromMMR(mmr)`. |
 | `ProgressionService` | `AddXP(player, amount, source)`, `GetLevel(player)`, `LevelUp: Signal(player, newLevel)` |
 | `RewardService` | `GrantMatchRewards(result, spec)`, `GrantLevelRewards(player, level)` |
 | `InventoryService` | `Owns(player, itemId)`, `Grant(player, itemId, source)`, `Equip(player, itemId)`, `GetEquipped(player): { katanaSkin, shurikenSkin, title, effect }` |
