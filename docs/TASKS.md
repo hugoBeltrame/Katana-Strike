@@ -41,7 +41,7 @@
 | SHURI-002 | Shuriken : tir triple et choix selon distance | Colin | haute | À faire | P3 | SHURI-001 |
 | SHURI-003 | Shuriken : munitions et rechargement | Colin | haute | À faire | P3 | SHURI-001 |
 | SHURI-004 | Shuriken : esquive courte | Colin | haute | À faire | P3 | KATANA-003 |
-| ANTI-001 | Contrôle serveur des déplacements spéciaux | Colin | haute | En cours | P3 | COMBAT-005 |
+| ANTI-001 | Contrôle serveur des déplacements spéciaux | Colin | haute | Terminé | P3 | COMBAT-005 |
 | ROUND-001 | RoundService BO3 / BO5 + mode test Studio | Colin | critique | Terminé | P3 | COMBAT-005, CORE-005 |
 | ANIM-001 | Animations des deux classes | Colin | moyenne | À faire | P3 | COMBAT-006 |
 | VFX-001 | Contrôleurs client combat (entrées, animations, effets) | Colin | haute | À faire | P3 | COMBAT-005, CORE-002 |
@@ -304,7 +304,7 @@
 
 #### ANTI-001 — Contrôle serveur des déplacements spéciaux
 - **Description** : le serveur calcule la destination autorisée (esquive, dash) par raycast, applique le déplacement et surveille les écarts de position anormaux.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : Terminé
 - **Dépendances** : COMBAT-005
 - **Dossiers / fichiers** : `ServerScriptService/Combat`
 - **Validation** : un client qui se téléporte est replacé ; un dash contre un mur s'arrête au mur.

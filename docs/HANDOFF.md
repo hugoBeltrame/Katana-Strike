@@ -53,7 +53,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 | Qui | Tâche |
 |---|---|
 | Hugo | UI-005 à UI-010 (sélection de classe, profil, Ranked, inventaire, boutique, fin de match) ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
-| Colin | ANTI-001 → KATANA-001..004 / SHURI-001..004 → VFX-001, ANIM-001 → MAP-002 |
+| Colin | KATANA-001..004 / SHURI-001..004 → VFX-001, ANIM-001 → MAP-002 |
 
 ## Points de vigilance
 - Les tests interserveurs (MemoryStore, MessagingService, téléportation) exigent le jeu publié et plusieurs comptes.
