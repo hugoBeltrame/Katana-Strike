@@ -16,13 +16,16 @@ inventaire, boutique de cosmétiques. Détails complets : `docs/PROJECT_OVERVIEW
 | Capacité | Katana | Shuriken |
 |---|---|---|
 | Attaque principale | Sabre (corps à corps) | Shurikens (distance) |
-| Blocage | Oui | **Non** |
-| Esquive courte | Oui | Oui |
+| Parade 0,5 s (remplace le blocage, D-022) | Oui | **Non** |
+| Esquive courte (légère transparence) | Oui | Oui |
 | Projection avant (dash long) | Oui | **JAMAIS** |
-| Tir individuel / tir triple | Non | Oui |
-| Munitions + rechargement | Non | Oui |
+| Tir simple (1 munition) / triple tir (3 munitions), deux commandes | Non | Oui |
+| Chargeur de 12 + rechargement automatique à 0 | Non | Oui |
+| Course, double saut, wall jump (déplacements communs, D-022) | Oui | Oui |
 
-Le Shuriken n'a **aucune** capacité de déplacement autre que l'esquive classique.
+Le Shuriken n'a **aucune** capacité de déplacement propre à une classe en dehors de l'esquive : pas de projection,
+pas de dash long. Les déplacements communs (course, double saut, wall jump) sont les mêmes pour toutes les classes.
+Combat et entraînement se jouent **en première personne** (bras et arme visibles, D-022).
 Ajouter une classe = ajouter un module de config + un module de capacités, **sans modifier le système de combat**.
 
 ### États du joueur (un seul à la fois, transitions contrôlées)

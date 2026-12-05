@@ -85,6 +85,16 @@
 | TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En attente | P8 | INT-001 |
 | TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
 | TEST-003 | Tests de sauvegarde et de déconnexion | Hugo | haute | À faire | P8 | DATA-002, INT-001 |
+| FPS-001 | Vue à la première personne : caméra, bras et arme (viewmodel) | Hugo | critique | À faire | P3 | COMBAT-006 |
+| FPS-002 | Inspection de l'arme (Katana / Shuriken) | Hugo | basse | À faire | P3 | FPS-001 |
+| FPS-003 | Course (touche dédiée) + effets de caméra | Hugo | haute | À faire | P3 | ANTI-001 |
+| FPS-004 | Saut (montée, descente, atterrissage), double saut, wall jump + contrôles serveur | Hugo | haute | À faire | P3 | FPS-003 |
+| FPS-005 | Katana : dash plus long, traînée, effets de vitesse | Hugo | haute | À faire | P3 | KATANA-004 |
+| FPS-006 | Esquive transparente (deux classes) | Hugo | moyenne | À faire | P3 | KATANA-003 |
+| FPS-007 | Katana : parade 0,5 s, étourdissement 1 s de l'attaquant, oiseaux, effet de réussite | Hugo | critique | À faire | P3 | KATANA-002 |
+| FPS-008 | Shuriken : tir simple / triple tir, chargeur 12, recharge automatique | Hugo | critique | À faire | P3 | SHURI-003 |
+| FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | À faire | P3 | FPS-008 |
+| FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 
 ---
 
@@ -666,3 +676,50 @@
 - **Dossiers / fichiers** : —
 - **Validation** : scénarios DATA de `TEST_PLAN.md` réussis, aucune perte.
 - **Date** : 2026-12-05
+
+### Chantier FPS (D-022, plan : `docs/PLAN_COMBAT_FPS.md`)
+Responsable : Hugo (IA), y compris dans les dossiers de combat de Colin (décision de Hugo du 2026-12-05). Colin valide le résultat.
+Date de toutes les tâches : 2026-12-05.
+
+#### FPS-001 — Vue à la première personne
+- **Description** : caméra verrouillée en première personne en combat et à l'entraînement (troisième personne au lobby) ; bras, mains et arme visibles par le joueur local, arme = skin équipé ; balancement à la marche / course, recul aux attaques.
+- **Statut** : À faire · **Dossiers** : `StarterPlayerScripts/Combat` (nouveau `FirstPersonController`), `Assets/Viewmodels`
+- **Validation** : en combat, la vue est à la première personne et l'arme est bien tenue ; les autres joueurs voient toujours le corps entier.
+
+#### FPS-002 — Inspection de l'arme
+- **Description** : touche V (manette : croix haut), animation différente selon la classe, annulée par toute action. Aucun effet de jeu.
+- **Statut** : À faire · **Validation** : l'inspection se joue et s'interrompt proprement.
+
+#### FPS-003 — Course
+- **Description** : Maj gauche / L3, vitesse dans la config, FOV élargi et balancement de caméra ; le serveur accepte la vitesse de course.
+- **Statut** : À faire · **Dossiers** : `StarterPlayerScripts/Combat`, `Combat/MovementService`, `CombatConfig`
+- **Validation** : la course ne déclenche pas l'anti-téléportation ; une vitesse supérieure est replacée.
+
+#### FPS-004 — Sauts avancés
+- **Description** : montée / descente / atterrissage, double saut (réinitialisé au sol), wall jump (raycast, maximum par saut, pas deux fois le même mur) ; contrôles serveur anti-abus.
+- **Statut** : À faire · **Validation** : impossible d'enchaîner des sauts infinis ; le serveur refuse un saut non autorisé.
+
+#### FPS-005 — Dash du Katana
+- **Description** : distance augmentée (config), effets de vitesse (FOV, lignes), traînée lumineuse.
+- **Statut** : À faire · **Validation** : distance conforme, arrêt avant les murs, cooldown respecté.
+
+#### FPS-006 — Esquive transparente
+- **Description** : transparence partielle avec fondu d'entrée et de sortie, vue par tous ; effet de vitesse discret.
+- **Statut** : À faire · **Validation** : visible sur les deux classes, aucune trace après l'esquive.
+
+#### FPS-007 — Parade
+- **Description** : action `Parry` (0,5 s, immobile, katana gris) ; coup reçu = 0 dégât et attaquant `Stunned` 1 s, oiseaux au-dessus de sa tête, effet de réussite ; cooldown même sans coup. Remplace `SetBlocking`.
+- **Statut** : À faire · **Dossiers** : `Shared/Classes/Katana`, `Combat/Abilities/Katana`, `DamageService`, `StateService`, `CombatService`, effets client
+- **Validation** : tests serveur (dégât annulé, étourdissement 1 s, cooldown) + rendu visuel.
+
+#### FPS-008 — Tirs du Shuriken
+- **Description** : `ThrowSingle` (1 munition) et `ThrowTriple` (3 munitions, éventail) sur deux commandes, chargeur 12, recharge automatique à 0 (durée config), tirs bloqués pendant la recharge.
+- **Statut** : À faire · **Validation** : munitions exactes côté serveur, recharge automatique, HUD à jour.
+
+#### FPS-009 — Projectiles 3D
+- **Description** : modèle 3D de shuriken (Blender), rotation, traînée, vitesse augmentée, impact ; plus de boules.
+- **Statut** : À faire · **Validation** : les projectiles suivent la trajectoire serveur et s'arrêtent sur murs et ennemis.
+
+#### FPS-010 — Animations définitives
+- **Description** : animations FPS et troisième personne définitives (repos, marche, course, sauts, attaques, parade, dash, esquive, tirs, recharge, inspection) d'après les vidéos de référence de Hugo ; publication depuis le compte de Colin.
+- **Statut** : En attente des vidéos de référence

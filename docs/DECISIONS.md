@@ -3,6 +3,30 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-022 — Combat en première personne, parade, nouveau tir du Shuriken, déplacements avancés
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05) · plan détaillé : `docs/PLAN_COMBAT_FPS.md`
+- **Qui** : Hugo a décidé que **son IA réalise tout le chantier**, y compris dans les dossiers de combat de Colin
+  (`ServerScriptService/Combat`, `Shared/Classes`, `CombatConfig`, `Remotes/Combat`, `StarterPlayerScripts/Combat`,
+  `StarterGui/CombatHUD`, `Assets/Animations`, `Assets/VFX`, `Assets/Cosmetics`). Pendant le chantier (tâches FPS-*),
+  l'IA de Colin ne modifie pas ces fichiers ; elle peut relire et commenter dans `TASKS.md`. Colin garde la validation
+  du combat (CLAUDE.md §3) et l'équilibrage.
+- **Règles de jeu** :
+  1. Combat et entraînement **en première personne** : bras, mains et arme visibles par le joueur ; touche d'inspection
+     (animation différente Katana / Shuriken, purement visuelle).
+  2. **Parade** (Katana) au lieu du blocage maintenu : 0,5 s, joueur immobile, katana gris ; un coup reçu pendant la parade
+     ne fait aucun dégât et **étourdit l'attaquant 1 s** (oiseaux au-dessus de la tête) ; cooldown appliqué dans tous les cas.
+  3. **Dash** du Katana beaucoup plus long (valeur dans la config), effets de vitesse et traînée.
+  4. **Esquive** (les deux classes) : légère transparence avec fondu d'entrée et de sortie, effet de vitesse discret.
+  5. **Shuriken** : deux commandes (tir simple = 1 munition ; triple tir = 3 munitions, 3 projectiles en éventail),
+     chargeur de **12**, rechargement automatique à 0, tirs bloqués pendant le rechargement. Projectiles = modèles 3D qui
+     tournent, plus rapides, arrêtés par les murs et les ennemis ; collisions et dégâts décidés par le serveur.
+  6. **Déplacements communs** (toutes les classes) : course (touche dédiée), saut avec montée / descente / atterrissage,
+     double saut, wall jump limité (pas de sauts infinis). Le dash long reste au Katana seul.
+  7. Animations : provisoires d'abord ; définitives après les vidéos de référence de Hugo. Publication depuis le compte
+     propriétaire du jeu (Colin).
+- **Contrats** : `UseAbility` → Katana `Slash`, `Parry`, `Dodge`, `Dash` ; Shuriken `ThrowSingle`, `ThrowTriple`, `Dodge`.
+  `SetBlocking` est retiré. Voir `API_CONTRACTS.md` (mis à jour au fil des lots).
+
 ## D-021 — Données de Studio séparées des données du vrai jeu
 - **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
 - **Contexte** : bug signalé par Hugo et Colin en jouant dans le navigateur : « Impossible de charger tes données », expulsion. Cause vérifiée : le vrai profil de Hugo était encore verrouillé par une session de test Studio (`studio-…`, 288 s plus tôt). Le vrai jeu respecte ce verrou jusqu'à 330 s, donc il expulse le joueur.

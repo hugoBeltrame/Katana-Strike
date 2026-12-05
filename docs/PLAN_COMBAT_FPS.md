@@ -1,6 +1,6 @@
 # PLAN — Combat en première personne, animations et déplacements
 
-> Rédigé le 2026-12-05 par Hugo (IA) à partir de la demande de Hugo. Statut : **proposition, en attente de décision** (voir §5).
+> Rédigé le 2026-12-05 par Hugo (IA) à partir de la demande de Hugo. Statut : **accepté (D-022)** : Hugo a décidé que son IA fait tout le chantier ; double saut et wall jump pour les deux classes.
 > Rien n'a encore été modifié dans Studio pour ce plan.
 
 ## 1. Ce qui existe aujourd'hui (analyse en lecture seule)
