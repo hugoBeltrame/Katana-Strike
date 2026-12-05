@@ -8,7 +8,7 @@
 - **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;
   MatchService fait (MATCH-001 / 002 en vérification). **Le jeu est jouable de bout en bout en théorie** : prochaine étape INT-001 sur le jeu publié avec 2 comptes.
 - Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 fait : RoundService prêt pour MATCH-001 (Hugo). Test Studio : attribut `KS_StudioTestMatch` sur ServerScriptService + Server and Clients à 2 joueurs.
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 21.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 23.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
 ## Ce qui existe dans Studio (côté Hugo)
@@ -23,7 +23,7 @@
 | `ServerScriptService/Competitive/RankedService` | MMR Ranked (Elo), rangs Fer → God (`Shared/Config/RankConfig`), déblocage à 10 victoires (D-009) |
 | `ServerScriptService/Competitive/MatchService` | serveur de match : fiche, accueil, lancement de RoundService, résultats (stats, MMR, Ranked, déblocage, XP, pièces), `MatchSummary`, retour au lobby |
 | `ServerScriptService/Competitive/MatchmakingService` | files MemoryStore, serveur élu, appariement, réservation, téléportation ; Remotes `Competitive/*` (D-015) |
-| `StarterPlayerScripts/UI/*` | menus (D-017) : `UIKit`, `NotificationController`, `PlayerStateController`, `MainMenuController`, `LobbyController`, `PartyController`, `MatchmakingController` |
+| `StarterPlayerScripts/UI/*` | menus (D-017) : `UIKit`, `NotificationController`, `PlayerStateController`, `MainMenuController`, `LobbyController`, `PartyController`, `MatchmakingController`, `ClassSelectController`, `ProfileController`, `RankedController`, `InventoryController`, `ShopController`, `MatchSummaryController` |
 | `ReplicatedFirst/LoadingScreen` | écran de chargement |
 | `ServerScriptService/Core/ProfileSyncService` | profil public vers le client (`Core/GetInitialState`, `Core/ProfileUpdated`), jamais le MMR |
 | `ServerScriptService/Progression/*` | `ProgressionService` (XP, niveaux, récompenses de niveau), `InventoryService`, `RewardService` (gains de match), `ShopService` ; configs `LevelConfig` et `ItemConfig` |
@@ -53,7 +53,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 ## Prochaines tâches
 | Qui | Tâche |
 |---|---|
-| Hugo | UI-005 à UI-010 (sélection de classe, profil, Ranked, inventaire, boutique, fin de match) ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
+| Hugo | MATCH-003 (joueurs partis), RANK-003 / RANK-004, SOC-003 ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
 | Colin | SHURI-001..003 → VFX-001, ANIM-001 → MAP-002 |
 
 ## Points de vigilance

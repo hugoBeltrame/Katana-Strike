@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.6** (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.7** (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -223,7 +223,7 @@ Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Pa
 | `GetCatalog` | RemoteFunction | C→S | — ; renvoie `{ { id, name, type, price, rarity } }` | 2/s |
 | `Unequip` | RemoteEvent | C→S | `slot: "katanaSkin" \| "shurikenSkin" \| "effect" \| "title"` | 4/s |
 | `Equip` | RemoteEvent | C→S | `itemId: string` | 4/s |
-| `SelectClass` | RemoteEvent | C→S | `classId: ClassId` | 2/s (transmis à `ClassService.SetClass`) |
+| `SelectClass` | RemoteEvent | C→S | `classId: ClassId` | 2/s (`Progression/LoadoutService` → `ClassService.SetClass` ; refus affiché par `Core/Notify`) |
 
 ### `Remotes/Combat` (Colin)
 | Nom | Type | Sens | Arguments | Limite |

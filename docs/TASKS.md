@@ -71,12 +71,12 @@
 | UI-002 | Écran de chargement et menu principal | Hugo | haute | Terminé | P7 | UI-001 |
 | UI-003 | Interface lobby, groupe et invitations | Hugo | haute | En vérification | P7 | UI-001, SOC-002 |
 | UI-004 | Interface de matchmaking | Hugo | haute | Terminé | P7 | UI-003, MM-001 |
-| UI-005 | Sélection de classe | Hugo | haute | En cours | P7 | UI-001, COMBAT-006 |
-| UI-006 | Profil et statistiques | Hugo | moyenne | En cours | P7 | UI-001, DATA-001 |
-| UI-007 | Interface Ranked (rang, progression, 7/10) | Hugo | moyenne | En cours | P7 | UI-001, RANK-001, RANK-002 |
-| UI-008 | Inventaire | Hugo | moyenne | En cours | P7 | UI-001, INV-001 |
-| UI-009 | Boutique | Hugo | moyenne | En cours | P7 | UI-008, SHOP-001 |
-| UI-010 | Écran de fin de match et progression | Hugo | moyenne | En cours | P7 | UI-001, MATCH-002, PROG-001 |
+| UI-005 | Sélection de classe | Hugo | haute | Terminé | P7 | UI-001, COMBAT-006 |
+| UI-006 | Profil et statistiques | Hugo | moyenne | Terminé | P7 | UI-001, DATA-001 |
+| UI-007 | Interface Ranked (rang, progression, 7/10) | Hugo | moyenne | En vérification | P7 | UI-001, RANK-001, RANK-002 |
+| UI-008 | Inventaire | Hugo | moyenne | En vérification | P7 | UI-001, INV-001 |
+| UI-009 | Boutique | Hugo | moyenne | Terminé | P7 | UI-008, SHOP-001 |
+| UI-010 | Écran de fin de match et progression | Hugo | moyenne | Terminé | P7 | UI-001, MATCH-002, PROG-001 |
 | HUD-001 | HUD de combat | Colin | haute | À faire | P7 | COMBAT-005, ROUND-001 |
 | MAP-003 | Lobby visuel | Colin | moyenne | À faire | P7 | CORE-001 |
 | BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
@@ -553,7 +553,7 @@
 
 #### UI-005 — Sélection de classe
 - **Description** : choix Katana / Shuriken dans le lobby, liste fournie par `ClassService.GetAvailableClasses`, description des capacités lue dans `Shared/Classes`.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : Terminé — choix de classe sur la page Jouer (liste lue dans ClassRegistry, description des capacités), passerelle serveur Progression/LoadoutService ; changement Shuriken → Katana vérifié dans le profil
 - **Dépendances** : UI-001, COMBAT-006
 - **Dossiers / fichiers** : `UI/MainMenuController` ou `UI/LobbyController`
 - **Validation** : une nouvelle classe ajoutée au registre apparaît sans modifier l'UI.
@@ -561,7 +561,7 @@
 
 #### UI-006 — Profil et statistiques
 - **Description** : niveau, XP, victoires, défaites, statistiques, rangs par format.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : Terminé — page Profil (niveau, barre d'XP, titre, 8 statistiques, rangs) ; jamais le MMR caché
 - **Dépendances** : UI-001, DATA-001
 - **Dossiers / fichiers** : `UI/ProfileController`
 - **Validation** : valeurs identiques au profil serveur ; le MMR caché n'apparaît nulle part.
@@ -569,7 +569,7 @@
 
 #### UI-007 — Ranked
 - **Description** : rang actuel, progression MMR, historique, récompenses, verrou « 7/10 victoires pour débloquer le Ranked ».
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En vérification — page Classement (verrou x/10, rang et progression par format, échelle des rangs) ; vue « débloqué » à revoir avec un vrai profil Ranked ; top joueurs et historique = RANK-004
 - **Dépendances** : UI-001, RANK-001, RANK-002
 - **Dossiers / fichiers** : `UI/RankedController`
 - **Validation** : verrou correct avant 10 victoires, déverrouillé après.
@@ -577,7 +577,7 @@
 
 #### UI-008 — Inventaire
 - **Description** : objets possédés par catégorie (skins Katana, skins Shuriken, effets, titres), équipement.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En vérification — page Inventaire (catégories, équiper / retirer) ; à revoir visuellement avec des objets possédés
 - **Dépendances** : UI-001, INV-001
 - **Dossiers / fichiers** : `UI/InventoryController`
 - **Validation** : équiper met à jour l'affichage et le profil serveur.
@@ -585,7 +585,7 @@
 
 #### UI-009 — Boutique
 - **Description** : catalogue, prix, achat, objets déjà possédés grisés.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : Terminé — page Boutique (catalogue serveur, prix, achat, refus « il te manque X pièces » affiché)
 - **Dépendances** : UI-008, SHOP-001
 - **Dossiers / fichiers** : `UI/ShopController`
 - **Validation** : achat réussi et refus (solde) affichés correctement.
@@ -593,7 +593,7 @@
 
 #### UI-010 — Écran de fin de match et progression
 - **Description** : résultat, score des manches, XP et pièces gagnées, changement de rang, barre de niveau.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : Terminé — écran de fin de match (résultat, score, XP, pièces, niveau, objets, rang avant / après, déblocage)
 - **Dépendances** : UI-001, MATCH-002, PROG-001
 - **Dossiers / fichiers** : `UI/ProgressionController`
 - **Validation** : affichage cohérent avec `MatchSummary`.
