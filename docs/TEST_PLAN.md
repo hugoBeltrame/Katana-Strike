@@ -119,4 +119,6 @@
 | 2026-12-05 | DATA-04 migration d'un profil incomplet + refus d'une version future | Hugo (IA) | OK | `DataService._migrate` |
 | 2026-12-05 | CORE-002 playtest : chargement des services, module en erreur isolé, ClientMain | Hugo (IA) | OK | modules de test supprimés ensuite |
 | 2026-12-05 | DATA-001 en mode mémoire : copie isolée, Update atomique, `version`/`meta` protégés, IncrementStat, DataChanged | Hugo (IA) | OK | vrai DataStore **non testé** : accès API désactivé en Studio |
-| — | DATA-01 à DATA-03, DATA-05 avec le vrai DataStore | — | Non exécuté | en attente de l'activation de « Enable Studio Access to API Services » |
+| 2026-12-05 | DATA-01 vrai DataStore : écriture + ForceSave, arrêt du playtest, nouveau playtest, valeur relue | Hugo (IA) | OK | accès API activé ; le verrou est bien libéré à l'arrêt (rechargement immédiat) |
+| 2026-12-05 | DATA-02 arrêt du serveur (fin de playtest = BindToClose) | Hugo (IA) | OK | sauvegarde finale + libération du verrou |
+| — | DATA-03 (deux serveurs, même profil), DATA-05 (erreur DataStore simulée) | — | Non exécuté | nécessite le jeu publié / un outil de simulation : prévu en TEST-003 |

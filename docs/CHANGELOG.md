@@ -3,6 +3,8 @@
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
 ## 2026-12-05
+- **Hugo (IA)** · ORG-002, DATA-001, DATA-002 · Accès API Studio activé par Colin. DataService testé avec le vrai DataStore
+  (sauvegarde, arrêt, relecture, verrou libéré) : tâches passées à « Terminé ». DATA-03 et DATA-05 reportés en TEST-003.
 - **Hugo (IA)** · CORE-001 à CORE-007, DATA-001, DATA-002 · Fondations créées dans Studio (place sauvegardée, version 6) :
   arborescence complète avec attribut `Owner` (dossiers de Colin créés vides, comme prévu en CORE-001) ;
   `Shared/Util` (Signal, Trove, Log, RateLimiter, Net) ; `Shared/Types` (GameTypes, PlayerDataTypes) ; `Shared/Config/GameConfig` ;

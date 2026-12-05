@@ -16,7 +16,7 @@
 | ID | Tâche | Resp. | Prio. | Statut | Phase | Dépend de |
 |---|---|---|---|---|---|---|
 | ORG-001 | Organisation et documentation Phase 1 | Hugo | critique | Terminé | P1 | — |
-| ORG-002 | Team Create, accès Colin, API Services | Hugo | critique | En cours | P1 | — |
+| ORG-002 | Team Create, accès Colin, API Services | Hugo | critique | Terminé | P1 | — |
 | ORG-003 | Validation des contrats v0.1 et des décisions ouvertes | Hugo + Colin | critique | Terminé | P1 | ORG-001 |
 | CORE-001 | Arborescence des dossiers dans Studio | Hugo | critique | Terminé | P2 | ORG-003 |
 | CORE-002 | Scripts de démarrage ServerMain et ClientMain | Hugo | critique | Terminé | P2 | CORE-001 |
@@ -25,8 +25,8 @@
 | CORE-005 | Types partagés v1 | Hugo | haute | Terminé | P2 | CORE-001 |
 | CORE-006 | GameConfig | Hugo | haute | Terminé | P2 | CORE-001 |
 | CORE-007 | ServerService (rôle du serveur) | Hugo | haute | Terminé | P2 | CORE-002 |
-| DATA-001 | DataService : chargement, sauvegarde, session lock | Hugo | critique | En vérification | P2 | CORE-002, CORE-005, ORG-002 |
-| DATA-002 | DataService : versions, migration, tests de perte | Hugo | haute | En vérification | P2 | DATA-001 |
+| DATA-001 | DataService : chargement, sauvegarde, session lock | Hugo | critique | Terminé | P2 | CORE-002, CORE-005, ORG-002 |
+| DATA-002 | DataService : versions, migration, tests de perte | Hugo | haute | Terminé | P2 | DATA-001 |
 | COMBAT-001 | CombatConfig, ClassRegistry, configs Katana / Shuriken | Colin | critique | En cours | P2 | CORE-001 |
 | COMBAT-002 | StateService (machine à états) | Colin | critique | À faire | P3 | CORE-002, COMBAT-001 |
 | COMBAT-003 | CooldownService | Colin | critique | À faire | P3 | CORE-002, COMBAT-001 |
@@ -100,7 +100,7 @@
 #### ORG-002 — Team Create, accès Colin, API Services
 - **Description** : activer Team Create sur la place, donner à Colin les droits d'édition, activer « Enable Studio Access to API Services »
   (DataStores en Studio), vérifier que le MCP Studio fonctionne chez les deux développeurs. Décider du propriétaire de l'expérience (D-007).
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En cours — Team Create déjà actif ; reste à confirmer l'accès de Colin et à activer « Enable Studio Access to API Services » (action manuelle de Hugo dans Game Settings > Security)
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : Terminé — Team Create actif, place sur le compte de Colin (propriétaire), accès API Studio activé le 2026-12-05
 - **Dépendances** : —
 - **Dossiers / fichiers** : paramètres du jeu (Game Settings), `docs/DECISIONS.md`
 - **Validation** : Colin voit la place en Team Create et peut créer un script de test dans un dossier à lui ; un `DataStore:GetAsync` en Studio ne renvoie pas d'erreur d'accès.
@@ -174,7 +174,7 @@
 
 #### DATA-001 — DataService : chargement, sauvegarde, session lock
 - **Description** : profil par défaut, chargement avec `UpdateAsync` + session lock, `pcall` + nouvelles tentatives avec attente croissante, sauvegarde auto, à `PlayerRemoving` et `BindToClose`, API de `API_CONTRACTS.md` §2.
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En vérification — testé en mode mémoire (Studio sans accès API) ; reste à tester avec le vrai DataStore une fois l'accès API activé (TEST_PLAN DATA-01 à DATA-03)
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : Terminé — testé avec le vrai DataStore (écriture, arrêt, relecture, libération du verrou) ; le cas « deux serveurs sur le même profil » se teste en TEST-003 (DATA-03, jeu publié)
 - **Dépendances** : CORE-002, CORE-005, ORG-002
 - **Dossiers / fichiers** : `ServerScriptService/Core/DataService`
 - **Validation** : données conservées après déconnexion / reconnexion en Studio ; un second serveur qui ouvre le même profil attend la libération du verrou ; aucune perte en arrêtant le playtest brutalement.
@@ -182,7 +182,7 @@
 
 #### DATA-002 — DataService : versions, migration, tests de perte
 - **Description** : champ `version`, fonctions de migration v1 → vN, remplissage des champs manquants, journalisation des échecs.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En vérification — migration et refus de version future testés ; test d'erreur DataStore réelle à faire avec l'accès API
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : Terminé — migration et refus de version future testés ; erreur DataStore simulée reportée en TEST-003 (DATA-05)
 - **Dépendances** : DATA-001
 - **Dossiers / fichiers** : `ServerScriptService/Core/DataService`
 - **Validation** : un profil v1 incomplet est migré sans perte ; cas d'erreur DataStore simulé correctement géré.
