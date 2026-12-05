@@ -3,6 +3,7 @@
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
 ## 2026-12-05
+- **Colin (IA)** · COMBAT-001 · `CombatConfig` (PV, manches, états, blocage, contrôle des déplacements), `Shared/Classes/Katana` (Slash, Dodge, Dash), `Shuriken` (Throw simple/triple, munitions, Dodge, sans Dash ni blocage), `ClassRegistry` (`Get`, `IsValid`, `GetAll`, `HasAbility` + contrôles au chargement). Valeurs de départ à équilibrer en BAL-001.
 - **Hugo (IA)** · ORG-002, DATA-001, DATA-002 · Accès API Studio activé par Colin. DataService testé avec le vrai DataStore
   (sauvegarde, arrêt, relecture, verrou libéré) : tâches passées à « Terminé ». DATA-03 et DATA-05 reportés en TEST-003.
 - **Hugo (IA)** · CORE-001 à CORE-007, DATA-001, DATA-002 · Fondations créées dans Studio (place sauvegardée, version 6) :

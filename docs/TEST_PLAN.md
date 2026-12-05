@@ -115,6 +115,7 @@
 ## Journal des exécutions
 | Date | Test | Qui | Résultat | Notes |
 |---|---|---|---|---|
+| 2026-12-05 | COMBAT-001 (barre de commande Studio) | Colin (IA) | Réussi | `require` des 4 modules sans erreur ; `GetAll` = Katana,Shuriken ; `HasAbility("Shuriken","Dash")` = false ; `HasAbility("Katana","Dash")` = true ; `IsValid("Ninja")` = false ; configs gelées (écriture refusée). Avertissements `--!strict` (Script Analysis) non relus. |
 | 2026-12-05 | CORE-003/004 unitaires (Signal, Trove, RateLimiter, 13 validateurs Net, GameConfig gelée) | Hugo (IA) | OK 20/20 | `execute_luau` en mode Edit |
 | 2026-12-05 | DATA-04 migration d'un profil incomplet + refus d'une version future | Hugo (IA) | OK | `DataService._migrate` |
 | 2026-12-05 | CORE-002 playtest : chargement des services, module en erreur isolé, ClientMain | Hugo (IA) | OK | modules de test supprimés ensuite |
