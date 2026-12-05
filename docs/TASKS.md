@@ -83,6 +83,7 @@
 | MAP-003 | Lobby visuel | Colin | moyenne | En vérification | P7 | CORE-001 |
 | MAP-004 | Map principale japonaise (île-lobby, zones 1v1/2v2/3v3) | Colin | haute | En vérification | P7 | MAP-003, UI-004 |
 | MAP-005 | Refonte visuelle de la map : ambiance dynamique (jour/nuit, lune de sang, pluie), limites, grotte, eau | Colin | haute | En vérification | P7 | MAP-004 |
+| MAP-006 | Lobby explorable : temple principal = hub matchmaking, maisons ouvertes, temple d'entraînement, mannequins ragdoll | Colin | haute | En cours | P7 | MAP-005 |
 | BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
 | TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En attente | P8 | INT-001 |
 | TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
@@ -680,6 +681,13 @@
 - **Reste à vérifier** : perf mobile des cerisiers v4 (fleurs transparentes, jusqu'à 31k triangles par arbre) ; tri des cartes transparentes vu de près ; écouter les sons (Studio non focalisé ne les joue pas) ; perf mobile sur le jeu publié (environ 6 800 pièces de feuillage en plus) ; vérifier que les branches des nouveaux arbres (avec collisions) ne gênent pas les chemins ; placer le reste du kit v2 (buissons, fleurs, rochers moussus, Jizo) dans les zones vides.
 - **Dossiers / fichiers** : `Workspace`, `Lighting`, `ServerScriptService/Combat/EnvironmentService`, `StarterPlayerScripts/Combat/EnvironmentController`, `Shared/Config/EnvironmentConfig` (nouveau fichier dans un dossier de Hugo, voir D-025). Scripts de construction : fichiers du projet `combat/map/luau/H_grotte.luau`, `H_eau.luau`, `K_kit2_normaliser.luau`, `K_kit2_troncs.luau`, `K_arbres_v2.luau`, `K_feuillage_v2.luau` ; copies des modules dans `combat/map/env/`.
 - **Dépendances** : MAP-004
+- **Date** : 2026-12-05
+
+#### MAP-006 — Lobby explorable et vivant
+- **Description** : demande de Colin (2026-12-05 soir). (1) Grand temple (`E_GrandTemple/Hondo`) ouvert, intérieur complet, 6 autels de matchmaking (1v1 / 2v2 / 3v3 × Unranked / Ranked) qui utilisent le tag existant `MatchKiosk` et `LobbyZoneController` (aucun nouveau système, règles de groupe et de déblocage Ranked inchangées, côté serveur de Hugo). (2) Plus aucune inscription « Sake ». (3) Toutes les maisons du village ouvertes, avec intérieur différent (forge, maison de thé, herboristerie, auberge…). (4) Sanctuaire du temple 3v3 (à côté du dojo 1v1) ouvert et transformé en salle d'entraînement branchée sur `TrainingService` (4 classes : Katana, Shuriken, Sarbacane, Éventail). (5) Mannequins ragdoll physiques, réaction selon la classe, chute puis retour à leur place. (6-9) Passe qualité, lumière, sons, bugs, mobile. Mobilier fait dans Blender.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
+- **Dossiers / fichiers** : `Workspace`, `ServerScriptService/Combat/TrainingService` (+ module enfant `DummyRagdoll`), `Shared/Config/TrainingDummyConfig` (nouveau), `ServerStorage/MapKit3` (mobilier Blender). Scripts : fichiers du projet `combat/map/luau/L_*.luau`. Rien dans les dossiers de Hugo.
+- **Dépendances** : MAP-005
 - **Date** : 2026-12-05
 
 ### P8 — Tests et équilibrage
