@@ -29,7 +29,7 @@
 | DATA-002 | DataService : versions, migration, tests de perte | Hugo | haute | Terminé | P2 | DATA-001 |
 | COMBAT-001 | CombatConfig, ClassRegistry, configs Katana / Shuriken | Colin | critique | Terminé | P2 | CORE-001 |
 | COMBAT-002 | StateService (machine à états) | Colin | critique | Terminé | P3 | CORE-002, COMBAT-001 |
-| COMBAT-003 | CooldownService | Colin | critique | À faire | P3 | CORE-002, COMBAT-001 |
+| COMBAT-003 | CooldownService | Colin | critique | En cours | P3 | CORE-002, COMBAT-001 |
 | COMBAT-004 | DamageService (PV, blocage, mort) | Colin | critique | À faire | P3 | COMBAT-002 |
 | COMBAT-005 | CombatService et Remotes/Combat | Colin | critique | À faire | P3 | CORE-004, COMBAT-002, COMBAT-003 |
 | COMBAT-006 | ClassService et AbilityService | Colin | critique | À faire | P3 | COMBAT-005 |
@@ -208,7 +208,7 @@
 
 #### COMBAT-003 — CooldownService
 - **Description** : cooldowns serveur par joueur et par capacité, horloge serveur, réinitialisation au début de chaque manche.
-- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : En cours
 - **Dépendances** : CORE-002, COMBAT-001
 - **Dossiers / fichiers** : `ServerScriptService/Combat/CooldownService`
 - **Validation** : un client qui spamme une capacité est limité par le serveur.
