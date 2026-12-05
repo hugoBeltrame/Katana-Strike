@@ -98,6 +98,7 @@
 | FPS-008 | Shuriken : tir simple / triple tir, chargeur 12, recharge automatique | Hugo | critique | Terminé | P3 | SHURI-003 |
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
+| FPS-014 | Classes Sarbacane et Éventail, Katana plus rapide, costumes Blender des 4 classes, icônes, sons | Hugo | haute | En vérification | P3 | FPS-013 |
 | FPS-013 | Corrections gameplay : Shuriken rééquilibré, glissade, parade complète, sang à l'écran, poussière, marche, costumes, sons | Hugo | haute | En vérification | P3 | FPS-012 |
 | FPS-012 | Projection traversante, invisibilité, mode test Studio, costumes, icônes du HUD, animations du corps complètes, effets, sons v2 | Hugo | haute | En vérification | P3 | FPS-011 |
 | FPS-011 | Qualité : bras samouraï, combo de 4 coups, dégâts par zone, modèle Blender du shuriken, mouvements du corps, sons | Hugo | haute | En vérification | P3 | FPS-001 à FPS-009 |
@@ -766,6 +767,17 @@ Date de toutes les tâches : 2026-12-05.
 #### FPS-009 — Projectiles 3D
 - **Description** : modèle 3D de shuriken (Blender), rotation, traînée, vitesse augmentée, impact ; plus de boules.
 - **Statut** : Terminé (modèle détaillé en pièces Roblox dans Assets/VFX/Shuriken et _DefaultShuriken, rotation, traînée, arrêt à l'impact serveur ; triple tir et impacts vérifiés en images) · **Validation** : les projectiles suivent la trajectoire serveur et s'arrêtent sur murs et ennemis.
+
+#### FPS-014 — Nouvelles classes et refonte des costumes (D-027)
+- **Description** : Sarbacane (fléchette empoisonnée, rechargement en 4 temps, mise en joue, grenade de soin pour tous) et Éventail
+  (3 ondes de vent, propulsion, vol plané) intégrées au système existant (menu de classe, socles d'entraînement, HUD et icônes,
+  vue FPS, corps entier, effets, sons) ; Katana plus rapide ; costumes Blender des 4 classes. Fichiers Blender : `weapons_ks.py`,
+  `costumes_ks.py`, `icons2_ks.py`, `sfx2_ks.py`, `ks_lib.py`.
+- **Responsable** : Hugo (IA) · **Statut** : En vérification · **Date** : 2026-12-05
+- **Testé** (Studio, 1 client) : tir, rechargement, grenade (+25 PV exacts), poison, ondes de vent, propulsion, vol plané (chute
+  plafonnée), costumes des 4 classes en 3e personne, vue FPS des 2 nouvelles armes, sons chargés, console sans erreur.
+- **Reste** : test à 2 clients (soin d'un ennemi, poison sur un joueur, ondes contre un joueur, synchronisation), avis de Colin
+  sur l'équilibrage, permissions audio si le jeu change de propriétaire.
 
 #### FPS-013 — Corrections et améliorations du gameplay (D-026)
 - **Description** : dégâts du Shuriken réduits, triple tir à courte portée (baisse avec la distance) ; shuriken en main corrigé

@@ -3,6 +3,26 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-027 — Deux nouvelles classes (Sarbacane, Éventail), Katana plus rapide, costumes Blender des quatre classes
+- **Date** : 2026-12-05 · **Statut** : Acceptée (demande de Hugo) · chantier D-022 (IA de Hugo) · **à relire par Colin** (nouvelles classes dans ses dossiers)
+- **Katana** : dégâts 30 -> 32, préparation 0,15 -> 0,12 s, récupération 0,25 -> 0,2 s, cooldown 0,6 -> 0,52 s (~+23 % de dégâts
+  par seconde, toujours 4 coups pour 100 PV). Animations FPS / corps et effet de coupe calés automatiquement sur `Windup`.
+- **Sarbacane** (`Shared/Classes/Blowgun`, `Abilities/Blowgun`) : fléchette 34 corps / 68 tête, vitesse 420, portée 320, légère chute ;
+  poison 2 PV toutes les 0,5 s pendant 4 s (16 au total), **sans cumul** (une nouvelle fléchette remet la durée à zéro) ;
+  une fléchette par chargement, rechargement automatique de 2,4 s après chaque tir ; mise en joue (clic droit) = zoom visuel.
+  **Grenade de soin** (E, cooldown 18 s) : lancée en cloche, s'ouvre au premier contact, soigne **tous** les combattants vivants
+  dans 12 studs (alliés, ennemis, lanceur) de exactement 25 % de leur vie max, sans dépasser le max (`DamageService.Heal`).
+- **Éventail** (`Shared/Classes/Fan`, `Abilities/Fan`) : onde de vent 26 dégâts, cooldown 1,15 s, 30 studs, 75 studs/s, largeur
+  7,2 studs, horizontale, arrêtée par les murs, chaque cible touchée une fois, 3 variantes (horizontale, diagonale, grand balayage) ;
+  une parade la bloque sans étourdir. **Propulsion** (E, cooldown 7 s) : +26 studs de hauteur (marge accordée par le serveur,
+  `MovementService.GrantVertical`). **Vol plané** (passif, maintenir saut en l'air) : chute plafonnée à 8 studs/s, jamais de montée,
+  vitesse horizontale max 18 ; le serveur pose `KS_Gliding` (remote `Glide`).
+- **Dash** toujours exclusif au Katana ; esquive, course, glissade, double saut, wall jump communs aux quatre classes.
+- **Costumes** : modélisés et texturés dans Blender (`blender/costumes_ks.py`), une pièce par partie du corps, adaptés à la taille de
+  chaque avatar (`Assets/Costumes/<Classe>`, attributs `Part` / `Offset` / `Flow`) ; tissus flottants animés par `ClothController`.
+- **Animations** : les animations Roblox doivent appartenir au compte qui possède le jeu (Colin) ; elles sont donc faites en
+  images-clés dans le code (vue FPS + corps entier), comme les précédentes. Les modèles, textures, icônes et sons sont faits dans Blender.
+
 ## D-026 — Corrections du gameplay : Shuriken rééquilibré, glissade, parade complète, sang à l'écran, poussière, sons
 - **Date** : 2026-12-05 · **Statut** : Acceptée (demande de Hugo) · chantier D-022 (IA de Hugo)
 - **Shuriken** : tir simple 20/50 -> **14 corps / 34 tête**. Triple tir = arme de courte portée : **13 / 26 par shuriken** à moins de
