@@ -65,8 +65,8 @@
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
-| RANK-003 | Saisons et récompenses de fin de saison | Hugo | moyenne | À faire | P6 | RANK-001, PROG-002 |
-| RANK-004 | Classements par format | Hugo | moyenne | À faire | P6 | RANK-001 |
+| RANK-003 | Saisons et récompenses de fin de saison | Hugo | moyenne | En cours | P6 | RANK-001, PROG-002 |
+| RANK-004 | Classements par format | Hugo | moyenne | En cours | P6 | RANK-001 |
 | UI-001 | Kit UI commun (styles, responsive, manette) | Hugo | haute | En vérification | P7 | CORE-002 |
 | UI-002 | Écran de chargement et menu principal | Hugo | haute | Terminé | P7 | UI-001 |
 | UI-003 | Interface lobby, groupe et invitations | Hugo | haute | En vérification | P7 | UI-001, SOC-002 |
@@ -503,7 +503,7 @@
 
 #### RANK-003 — Saisons et récompenses de fin de saison
 - **Description** : identifiant de saison dans `RankConfig`, réinitialisation douce du MMR, récompenses selon le rang max de la saison.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
 - **Dépendances** : RANK-001, PROG-002
 - **Dossiers / fichiers** : `Shared/Config/RankConfig`, `RankedService`
 - **Validation** : changement de saison simulé : récompenses données une seule fois, MMR réinitialisé selon la règle.
@@ -511,7 +511,7 @@
 
 #### RANK-004 — Classements par format
 - **Description** : OrderedDataStore par format et par saison, lecture paginée avec cache.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
 - **Dépendances** : RANK-001
 - **Dossiers / fichiers** : `RankedService`, `Remotes/Competitive/GetLeaderboard`
 - **Validation** : top 50 cohérent avec les profils ; limite de requêtes respectée.
