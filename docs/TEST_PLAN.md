@@ -126,4 +126,5 @@
 | 2026-12-05 | SOC-001 : disponibilité, SetBusy, attribut KS_Status | Hugo (IA) | OK 4/4 | playtest |
 | 2026-12-05 | PTY-01 à PTY-03 (+ format auto, groupe complet, recherche bloquante, refus, départ du serveur) | Hugo (IA) | OK 25/25 | joueurs **simulés** (userIds factices via `PartyService._hooks`) ; test à 2-3 vrais joueurs (Local Server) à refaire avec l'UI (UI-003) |
 | 2026-12-05 | SEC-01 / SEC-02 sur `PartyAction` (action inconnue, chaîne trop longue, rafale de 12 appels) | Hugo (IA) | OK | refusés par Net, rate limit 5/s appliqué |
+| 2026-12-05 | MMR-001 : 7 cas de calcul (égalité, incertitude, exploit, nul, 2v2, convergence) + ApplyResult sur un vrai profil, idempotence, Ranked ignoré, CMP-04 (aucun Remote) | Hugo (IA) | OK 12/12 | profil remis dans son état initial après le test |
 | — | DATA-03 (deux serveurs, même profil), DATA-05 (erreur DataStore simulée) | — | Non exécuté | nécessite le jeu publié / un outil de simulation : prévu en TEST-003 |

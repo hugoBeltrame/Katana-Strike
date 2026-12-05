@@ -152,7 +152,7 @@ sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de class
 | `PartyService` | `GetParty(player): Party?`, `GetPartyByUserId(userId): Party?`, `GetPartyById(partyId): Party?`, `IsLeader(player): boolean`, `SetSearching(partyId, boolean)` (réservé à MatchmakingService), `PartyChanged: Signal(partyId, party)`, `PartyDisbanded: Signal(partyId)`. Toutes les valeurs renvoyées sont des copies. |
 | `LobbyService` | `IsAvailable(player): boolean`, `GetStatus(player): string`, `SetBusy(player, reason?)` (`"Searching"`, `"Teleporting"` ; `nil` = disponible), `AvailabilityChanged: Signal(player, available, status)`. Attribut `KS_Status` sur le joueur (`"Loading"`, `"Available"` ou la raison) lisible par l'UI. |
 | `MatchmakingService` | `IsSearching(player): boolean`, `CancelSearch(player)` |
-| `UnrankedMMRService` | `GetRating(userId, format): (rating, deviation)`, `ApplyResult(result: MatchResult, spec: MatchSpec)` |
+| `UnrankedMMRService` | `GetRating(player, format): (rating, deviation)` (incertitude d'inactivité incluse), `GetTeamRating(players, format): number`, `ApplyResult(result: MatchResult, spec: MatchSpec): boolean` (Unranked seulement, idempotent par `matchId`), `Compute(teamA, teamB, scoreA)` (calcul pur). Jamais exposé au client. |
 | `RankedService` | `IsUnlocked(player): boolean`, `GetRank(player, format)`, `ApplyResult(result, spec)`, `RegisterWin(player)` |
 | `ProgressionService` | `AddXP(player, amount, source)`, `GetLevel(player)`, `LevelUp: Signal(player, newLevel)` |
 | `RewardService` | `GrantMatchRewards(result, spec)`, `GrantLevelRewards(player, level)` |
