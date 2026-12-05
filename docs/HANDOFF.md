@@ -63,3 +63,5 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
   pour tester un service, passer par un Script de test temporaire « ZZ_… » et le supprimer ensuite.
 - Team Create : valider ses brouillons de scripts à la fin de chaque session.
 - Fichiers `docs/` modifiés par les deux IA : toujours `git pull` (ou `git pull --rebase`) juste avant de committer.
+
+- **Pour Hugo (Colin, 2026-12-05)** : nouveau modèle `Assets/Cosmetics/skin_katana_or` (katana doré). Pour qu'il soit achetable / équipable, il faut ajouter l'ItemId `skin_katana_or` (type `KatanaSkin`) dans `ItemConfig`.
