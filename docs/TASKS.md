@@ -627,7 +627,7 @@
 
 #### TEST-001 — Tests de sécurité des Remotes
 - **Description** : envoyer des arguments invalides, des fréquences abusives et des capacités interdites sur chaque remote.
-- **Responsable** : Hugo + Colin (chacun ses remotes) · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo + Colin (chacun ses remotes) · **Priorité** : haute · **Statut** : En cours (partie Colin faite : remotes de combat 9/9 en Studio ; reste le test sur le jeu publié)
 - **Dépendances** : INT-001
 - **Dossiers / fichiers** : —
 - **Validation** : scénarios SEC de `TEST_PLAN.md` réussis.
