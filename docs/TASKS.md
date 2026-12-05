@@ -44,7 +44,7 @@
 | ANTI-001 | Contrôle serveur des déplacements spéciaux | Colin | haute | Terminé | P3 | COMBAT-005 |
 | ROUND-001 | RoundService BO3 / BO5 + mode test Studio | Colin | critique | Terminé | P3 | COMBAT-005, CORE-005 |
 | ANIM-001 | Animations des deux classes | Colin | moyenne | À faire | P3 | COMBAT-006 |
-| VFX-001 | Contrôleurs client combat (entrées, animations, effets) | Colin | haute | En cours | P3 | COMBAT-005, CORE-002 |
+| VFX-001 | Contrôleurs client combat (entrées, animations, effets) | Colin | haute | Terminé | P3 | COMBAT-005, CORE-002 |
 | MAP-001 | Arène de match (1v1 à 3v3) | Colin | haute | À faire | P3 | CORE-001 |
 | MAP-002 | Arène d'entraînement (tests de combat) | Colin | moyenne | À faire | P3 | CORE-001 |
 | SOC-001 | LobbyService | Hugo | moyenne | Terminé | P4 | DATA-001 |
@@ -77,7 +77,7 @@
 | UI-008 | Inventaire | Hugo | moyenne | En vérification | P7 | UI-001, INV-001 |
 | UI-009 | Boutique | Hugo | moyenne | Terminé | P7 | UI-008, SHOP-001 |
 | UI-010 | Écran de fin de match et progression | Hugo | moyenne | Terminé | P7 | UI-001, MATCH-002, PROG-001 |
-| HUD-001 | HUD de combat | Colin | haute | À faire | P7 | COMBAT-005, ROUND-001 |
+| HUD-001 | HUD de combat | Colin | haute | En cours | P7 | COMBAT-005, ROUND-001 |
 | MAP-003 | Lobby visuel | Colin | moyenne | À faire | P7 | CORE-001 |
 | BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
 | TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | À faire | P8 | INT-001 |
