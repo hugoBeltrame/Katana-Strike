@@ -3,6 +3,22 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-024 — Projection traversante, invisibilité du Shuriken, mode test Studio, costumes, déplacements partout
+- **Date** : 2026-12-05 · **Statut** : Acceptée (demande de Hugo) · chantier D-022 (IA de Hugo)
+- **Projection du Katana** : traverse les ennemis et les mannequins (groupes de collision `KS_Bodies` / `KS_Dashing`), jamais les murs
+  (trajectoire arrêtée avant toute structure, mannequins exclus du raycast) ; dégâts `Dash.Damage` = 20 une seule fois par cible et par
+  activation, détection continue le long du segment parcouru à chaque image (`Dash.HitRadius` = 3,5). Événement `DashHit`.
+- **Portée du sabre** : 9 → 9,7 studs (+8 %), dégâts inchangés.
+- **Invisibilité partielle (Shuriken, `Vanish`)** : 5 s, cooldown 14 s, transparence 0,82 vue par les autres (0,5 pour ses propres bras),
+  durée contrôlée par le serveur (attribut `KS_Camo`), hitbox, collisions et vulnérabilité inchangées ; fin forcée à la mort et au
+  changement de classe. **À décider par Hugo** : `BreakOnAttack` (un lancer met-il fin au camouflage ? false pour l'instant).
+- **Mode test Studio** : `CombatConfig.StudioLobbyCombat` (true) n'agit que si `RunService:IsStudio()` : chaque joueur a sa propre équipe
+  d'entraînement et reste combattant dans tout le lobby. Rien n'est enregistré (pas de stats, récompenses, classement, progression).
+- **Déplacements identiques partout** : course, double saut et wall jump aussi dans le lobby (hors serveur de match) ; même animation du
+  corps partout. Caméra : 3e personne au lobby, 1re personne en combat et entraînement.
+- **Costumes de classe** (`CosmeticService`) : samouraï (Katana) et ninja (Shuriken), ajoutés par-dessus l'avatar (visage et vêtements visibles).
+- **Inspection visible par les autres** : remote `Inspect` (1/s), rejouée à tous.
+
 ## D-023 — Dégâts par zone du Shuriken, Katana plus fort, combo de 4 coups, sons et modèle importés
 - **Date** : 2026-12-05 · **Statut** : Acceptée (demande de Hugo, 2026-12-05) · chantier D-022 (IA de Hugo)
 - **Équilibrage** (valeurs dans `Shared/Classes`) : Katana `Slash.Damage` 20 → **30**, `Range` 7 → **9** studs, **ligne de vue**

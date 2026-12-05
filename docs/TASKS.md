@@ -96,6 +96,7 @@
 | FPS-008 | Shuriken : tir simple / triple tir, chargeur 12, recharge automatique | Hugo | critique | Terminé | P3 | SHURI-003 |
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
+| FPS-012 | Projection traversante, invisibilité, mode test Studio, costumes, icônes du HUD, animations du corps complètes, effets, sons v2 | Hugo | haute | En vérification | P3 | FPS-011 |
 | FPS-011 | Qualité : bras samouraï, combo de 4 coups, dégâts par zone, modèle Blender du shuriken, mouvements du corps, sons | Hugo | haute | En vérification | P3 | FPS-001 à FPS-009 |
 
 ---
@@ -732,6 +733,12 @@ Date de toutes les tâches : 2026-12-05.
 #### FPS-009 — Projectiles 3D
 - **Description** : modèle 3D de shuriken (Blender), rotation, traînée, vitesse augmentée, impact ; plus de boules.
 - **Statut** : Terminé (modèle détaillé en pièces Roblox dans Assets/VFX/Shuriken et _DefaultShuriken, rotation, traînée, arrêt à l'impact serveur ; triple tir et impacts vérifiés en images) · **Validation** : les projectiles suivent la trajectoire serveur et s'arrêtent sur murs et ennemis.
+
+#### FPS-012 — Deuxième passe qualité (D-024)
+- **Description** : bug d'affichage du shuriken (prise en main FPS et 3e personne, couleurs) ; portée du sabre 9,7 ; projection qui traverse et blesse ; invisibilité partielle ; mode test Studio (combat entre joueurs dans le lobby) ; déplacements identiques partout ; animations du corps pour parade, lancers, triple, recharge, inspection, étourdissement ; costumes samouraï / ninja (+ bras FPS ninja) ; icônes du HUD (atlas `blender/icons_ks.py`, image 88969739127454) avec cooldown, touche, effets utilisé / disponible, durée d'invisibilité ; coupes dans l'air, traînée de lame vue par les autres, impacts de lame, shuriken planté dans le décor, éclats d'impact ; 42 sons (atlas 91174464297526).
+- **Responsable** : Hugo (IA) · **Statut** : En vérification · **Date** : 2026-12-05
+- **Testé** (Studio, 1 client) : projection à travers un mannequin (dégâts, DashHit), invisibilité (bras transparents, voile, HUD 5 s), icônes, costumes en 3e personne, coups / parade / inspection / lancers / recharge vus de l'extérieur (vidéo).
+- **Reste** : permission audio (Hugo), test à 2 clients (le MCP ne lance qu'un client : à faire par Hugo avec « Serveur et clients » dans Studio), décision `BreakOnAttack`.
 
 #### FPS-011 — Qualité du combat, des modèles, des mouvements et des sons (D-023)
 - **Description** : bras style Roblox classique en samouraï ; 4 coups de sabre en combo (diagonale, revers, vertical, horizontal) en vue FPS et vus par les autres ; Katana 30 dégâts / 9 studs sans traverser les murs ; Shuriken tête 50 / corps 20 ; nouveau shuriken modélisé dans Blender d'après la référence de Hugo (version FPS détaillée + version projectile) ; mouvements du corps (course de ninja, salto du double saut, appui du wall jump, esquive, dash) ; silhouettes d'esquive et de dash, effets de double saut et de contact au mur ; 36 bruitages synthétisés (atlas audio).
