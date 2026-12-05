@@ -8,8 +8,8 @@
 - **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;
   MatchService fait (MATCH-001 / 002 en vérification). **Le jeu est jouable de bout en bout en théorie** : prochaine étape INT-001 sur le jeu publié avec 2 comptes.
 - Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 fait : RoundService prêt pour MATCH-001 (Hugo). Test Studio : attribut `KS_StudioTestMatch` sur ServerScriptService + Server and Clients à 2 joueurs. KATANA-001..004, SHURI-001..004, ANTI-001, VFX-001 faits (contrôleurs client : `InputController.Fire` utilisable par le HUD). HUD-001 fait : le HUD s'affiche quand le personnage a `ClassId`. **Pour Hugo** : le menu principal doit être masqué sur le serveur de match, sinon il couvre le HUD. MAP-001 (arène `Dojo`) et MAP-002 (entraînement dans le lobby, `TrainingService` active le combat sur le serveur lobby pour les joueurs sur les socles) faits. MAP-003 : décor du lobby + **StreamingEnabled activé** (Hugo : côté client, utiliser WaitForChild pour les objets du Workspace). COS-001 fait : les modèles sont dans `Assets/Cosmetics/<ItemId>` (pas besoin de `assetPath` dans ItemConfig) ; tout nouvel objet KatanaSkin / ShurikenSkin / Effect doit avoir son modèle à ce nom (sinon arme par défaut).
-- **Colin, 2026-12-05 (animations et katanas)** : ANIM-001 fait, en vérification. Course R15 avec flou (`MovementController`). 9 animations de combat publiées et branchées : sabre, blocage, dash, lancer, triple, recharge, esquive, étourdi, mort. Règles dans D-019. COS-002 : 5 nouveaux katanas 3D dans `Assets/Cosmetics`. Les skins existants changent de modèle, pas d'ItemId. **Pour Hugo** : COS-003, ajouter `skin_katana_or` dans `ItemConfig`. Le jeu doit être republié pour que tout passe en ligne.
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 26.
+- **Colin, 2026-12-05 (animations et katanas)** : ANIM-001 fait, en vérification. Course R15 avec flou (`MovementController`). 9 animations de combat publiées et branchées : sabre, blocage, dash, lancer, triple, recharge, esquive, étourdi, mort. Règles dans D-019. COS-002 : 5 nouveaux katanas 3D dans `Assets/Cosmetics`. Les skins existants changent de modèle, pas d'ItemId. COS-003 fait par Hugo (`skin_katana_or`, 2000 pièces). Le jeu doit être republié pour que tout passe en ligne.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 48.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
 ## Ce qui existe dans Studio (côté Hugo)
@@ -55,7 +55,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 ## Prochaines tâches
 | Qui | Tâche |
 |---|---|
-| Hugo | SOC-003 (invitations entre serveurs), vérif. mobile des menus ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
+| Hugo | INT-001 et TEST-002 avec Colin sur le jeu publié (valident MM-003, MATCH-001/002, SOC-002/003) ; TEST-003 ; vérif. console / manette des menus (UI-02) |
 | Colin | ANIM-001 (course + 9 anims de combat publiées, branchées, testées ; reste à voir en vrai combat et à republier le jeu), BAL-001 après INT-001 ; MAP-003 à vérifier sur téléphone ; TEST-001 / TEST-002 avec Hugo |
 
 ## Points de vigilance
