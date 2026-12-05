@@ -6,9 +6,9 @@
 ## Où en est le projet
 - **Phase 1 terminée** (organisation validée par Hugo). Contrats en **v1.2**.
 - **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;
-  reste MatchService (MATCH-001 / MATCH-002), qui attend RoundService de Colin (ROUND-001).
+  MatchService fait (MATCH-001 / 002 en vérification). **Le jeu est jouable de bout en bout en théorie** : prochaine étape INT-001 sur le jeu publié avec 2 comptes.
 - Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 fait : RoundService prêt pour MATCH-001 (Hugo). Test Studio : attribut `KS_StudioTestMatch` sur ServerScriptService + Server and Clients à 2 joueurs.
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 16.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 21.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
 ## Ce qui existe dans Studio (côté Hugo)
@@ -21,6 +21,7 @@
 | `ServerScriptService/Social/PartyService` | groupes (toujours un groupe par joueur), invitations, chef, mode et format ; Remotes `Social/*` (D-014) |
 | `ServerScriptService/Competitive/UnrankedMMRService` | MMR caché Unranked (Glicko pour équipes), jamais envoyé au client |
 | `ServerScriptService/Competitive/RankedService` | MMR Ranked (Elo), rangs Fer → God (`Shared/Config/RankConfig`), déblocage à 10 victoires (D-009) |
+| `ServerScriptService/Competitive/MatchService` | serveur de match : fiche, accueil, lancement de RoundService, résultats (stats, MMR, Ranked, déblocage, XP, pièces), `MatchSummary`, retour au lobby |
 | `ServerScriptService/Competitive/MatchmakingService` | files MemoryStore, serveur élu, appariement, réservation, téléportation ; Remotes `Competitive/*` (D-015) |
 | `StarterPlayerScripts/UI/*` | menus (D-017) : `UIKit`, `NotificationController`, `PlayerStateController`, `MainMenuController`, `LobbyController`, `PartyController`, `MatchmakingController` |
 | `ReplicatedFirst/LoadingScreen` | écran de chargement |

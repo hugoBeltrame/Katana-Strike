@@ -53,17 +53,18 @@
 | MM-001 | Matchmaking : tickets et files MemoryStore | Hugo | critique | Terminé | P4 | SOC-002, CORE-006, CORE-007 |
 | MM-002 | Matchmaking : appariement, élargissement MMR, équipes | Hugo | haute | Terminé | P4 | MM-001, MMR-001 |
 | MM-003 | Matchmaking : réservation et téléportation | Hugo | critique | En vérification | P4 | MM-002 |
-| MATCH-001 | MatchService : accueil des joueurs et lancement | Hugo | critique | En cours | P4 | CORE-007, ROUND-001 |
-| MATCH-002 | MatchService : résultats et retour au lobby | Hugo | critique | En cours | P4 | MATCH-001, DATA-001 |
+| MATCH-001 | MatchService : accueil des joueurs et lancement | Hugo | critique | En vérification | P4 | CORE-007, ROUND-001 |
+| MATCH-002 | MatchService : résultats et retour au lobby | Hugo | critique | En vérification | P4 | MATCH-001, DATA-001 |
+| MATCH-003 | Résultats des joueurs partis avant la fin (écriture hors ligne) | Hugo | haute | À faire | P4 | MATCH-002 |
 | INT-001 | Intégration bout en bout lobby → match → lobby | Hugo | critique | À faire | P4 | MM-003, MATCH-002, KATANA-001, SHURI-001 |
 | PROG-001 | LevelConfig et ProgressionService | Hugo | haute | Terminé | P5 | DATA-001 |
-| PROG-002 | RewardService | Hugo | moyenne | En vérification | P5 | PROG-001, INV-001 |
+| PROG-002 | RewardService | Hugo | moyenne | Terminé | P5 | PROG-001, INV-001 |
 | INV-001 | ItemConfig et InventoryService | Hugo | moyenne | Terminé | P5 | DATA-001 |
 | SHOP-001 | ShopService | Hugo | moyenne | Terminé | P5 | INV-001 |
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | À faire | P5 | INV-001, COMBAT-006 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
-| RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | En vérification | P6 | MATCH-002 |
+| RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
 | RANK-003 | Saisons et récompenses de fin de saison | Hugo | moyenne | À faire | P6 | RANK-001, PROG-002 |
 | RANK-004 | Classements par format | Hugo | moyenne | À faire | P6 | RANK-001 |
 | UI-001 | Kit UI commun (styles, responsive, manette) | Hugo | haute | En vérification | P7 | CORE-002 |
@@ -402,7 +403,7 @@
 
 #### MATCH-001 — Accueil des joueurs et lancement
 - **Description** : lire la `MatchSpec` depuis MemoryStore, refuser les joueurs non attendus, attendre les joueurs (délai max), choisir la carte, appeler `RoundService.StartMatch`.
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En vérification — fiche retrouvée dans MemoryStore, joueur attendu / inconnu, annulation si une équipe est absente (testé en Studio avec une fiche de test) ; match complet à 2 vrais joueurs à faire en INT-001
 - **Dépendances** : CORE-007, ROUND-001
 - **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchService`
 - **Validation** : un joueur absent au délai max donne un forfait ou un match annulé selon `GameConfig`.
@@ -410,10 +411,18 @@
 
 #### MATCH-002 — Résultats et retour au lobby
 - **Description** : à `MatchEnded`, appliquer une seule fois (par `matchId`) MMR, stats, victoires de déblocage, XP, pièces, puis renvoyer au lobby ; envoyer `MatchSummary`.
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En vérification — stats, MMR caché, victoire de déblocage, XP / pièces, Ranked, résumé, idempotence, match annulé (testé) ; retour au lobby réel à tester sur le jeu publié (INT-001)
 - **Dépendances** : MATCH-001, DATA-001
 - **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchService`
 - **Validation** : rejouer `MatchEnded` deux fois ne double rien ; tout le monde revient au lobby.
+- **Date** : 2026-12-05
+
+#### MATCH-003 — Résultats des joueurs partis avant la fin
+- **Description** : aujourd'hui un joueur qui quitte avant la fin n'est ni pénalisé (MMR, défaite) ni récompensé, ce qui permet d'éviter une défaite Ranked en partant. Ajouter à DataService une écriture « hors ligne » sûre (UpdateAsync qui respecte le verrou ; si le joueur est déjà chargé sur un autre serveur, transmettre la mise à jour par MessagingService) et l'appeler depuis MatchService pour les absents.
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Dépendances** : MATCH-002
+- **Dossiers / fichiers** : `ServerScriptService/Core/DataService`, `ServerScriptService/Competitive/MatchService`, `RankedService`, `UnrankedMMRService`
+- **Validation** : un joueur qui quitte un match Ranked perd son MMR et une défaite est comptée, sans écraser un profil ouvert ailleurs.
 - **Date** : 2026-12-05
 
 #### INT-001 — Intégration bout en bout
@@ -436,7 +445,7 @@
 
 #### PROG-002 — RewardService
 - **Description** : récompenses de match (pièces), de niveau et de paliers ; jamais d'avantage compétitif.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En vérification — gains de match (victoire, défaite, nul, manches, bonus Ranked), idempotent, rien si match annulé (testé) ; reste l'appel par MatchService (MATCH-002)
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : Terminé — gains testés et appel par MatchService en place
 - **Dépendances** : PROG-001, INV-001
 - **Dossiers / fichiers** : `ServerScriptService/Progression/RewardService`
 - **Validation** : une récompense de niveau n'est donnée qu'une fois.
@@ -486,7 +495,7 @@
 
 #### RANK-002 — Déblocage du Ranked
 - **Description** : compteur de victoires (règles D-009), déblocage définitif à 10, refus du Ranked avant, progression envoyée au client.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En vérification — 9 règles D-009 testées (victoire valide, doublon, défaite, trop court, annulé, forfait sans manche, Ranked, plafond par adversaire, déblocage à 10 + amorçage) ; reste l'appel depuis MatchService (MATCH-002)
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : Terminé — règles D-009 testées et appel par MatchService en place
 - **Dépendances** : MATCH-002
 - **Dossiers / fichiers** : `ServerScriptService/Competitive/RankedService`
 - **Validation** : 9 → 10 victoires débloque ; une défaite ne retire rien ; un match annulé ne compte pas.

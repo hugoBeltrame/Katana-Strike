@@ -142,4 +142,6 @@
 | 2026-12-05 | MM-04 : recherche Ranked refusée sans déblocage | Hugo (IA) | OK | playtest |
 | 2026-12-05 | Verrou laissé par une ancienne session Studio (signalé par Colin) | Hugo (IA) | OK | profil chargé en 1,1 s au lieu d'un kick |
 | 2026-12-05 | PRG-01, PRG-02, SHP-01 à SHP-03, INV-01 : XP et niveaux, récompenses de niveau, équipement, achats, double clic, gains de match | Hugo (IA) | OK 20/21 | 1 échec = erreur dans l'attendu du test (courbe 10→11 = 3162, pas 1000) ; commentaire de LevelConfig corrigé ; profil restauré |
+| 2026-12-05 | MM-09, RND / MATCH : fiche retrouvée, joueur attendu / inconnu, équipe absente = annulation, application des résultats Unranked et Ranked, idempotence, match annulé | Hugo (IA) | OK 12/12 | Studio, fiche de test (`KS_TestMatchId`) ; profil restauré |
+| — | INT-01 à INT-05 (match complet à 2 vrais joueurs, téléportations aller et retour) | — | Non exécuté | jeu publié + 2 comptes |
 | — | DATA-03 (deux serveurs, même profil), DATA-05 (erreur DataStore simulée) | — | Non exécuté | nécessite le jeu publié / un outil de simulation : prévu en TEST-003 |

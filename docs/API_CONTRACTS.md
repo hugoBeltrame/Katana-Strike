@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.5** (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.6** (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -117,6 +117,7 @@ Précisions v1.0 (D-012) :
 |---|---|
 | `GetCurrentSpec(): MatchSpec?` | fiche du match en cours sur ce serveur |
 | `IsExpectedPlayer(userId): boolean` | |
+| Test Studio | attribut `KS_TestMatchId` sur ServerScriptService = un `matchId` présent dans `mm_matches` : MatchService joue le rôle de serveur de match |
 | `PlayerReady: Signal(player)` | joueur arrivé, profil chargé, classe connue |
 
 Séquence : `MatchService` attend les joueurs → `RoundService.StartMatch(spec)` → … → `RoundService.MatchEnded(result)`
@@ -213,7 +214,7 @@ Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Pa
 | `CancelSearch` | RemoteEvent | C→S | — | 1/s |
 | `SearchState` | RemoteEvent | S→C | `{ status: "Idle" \| "Searching" \| "Found" \| "Teleporting" \| "Error", mode?, format?, startedAt?: number (os.time, le client calcule le temps écoulé), reason: string? }` | — |
 | `GetLeaderboard` | RemoteFunction | C→S | `format: Format` | 1/5 s |
-| `MatchSummary` | RemoteEvent | S→C | `{ result, xpGained, coinsGained, mmrDelta?, rankBefore?, rankAfter? }` | — |
+| `MatchSummary` | RemoteEvent | S→C | `{ matchId, mode, format, yourTeam, winnerTeam?, score, reason, xpGained, coinsGained, levelsGained, itemsGained, mmrDelta?, rankBefore?, rankAfter?, rankedUnlock, justUnlockedRanked }` (`rank*` = `{ rankId, division }`, Ranked seulement) | — |
 
 ### `Remotes/Progression` (Hugo)
 | Nom | Type | Sens | Arguments | Limite |
