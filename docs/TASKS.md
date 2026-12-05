@@ -44,7 +44,7 @@
 | ANTI-001 | Contrôle serveur des déplacements spéciaux | Colin | haute | Terminé | P3 | COMBAT-005 |
 | ROUND-001 | RoundService BO3 / BO5 + mode test Studio | Colin | critique | Terminé | P3 | COMBAT-005, CORE-005 |
 | ANIM-001 | Animations des deux classes | Colin | moyenne | À faire | P3 | COMBAT-006 |
-| VFX-001 | Contrôleurs client combat (entrées, animations, effets) | Colin | haute | À faire | P3 | COMBAT-005, CORE-002 |
+| VFX-001 | Contrôleurs client combat (entrées, animations, effets) | Colin | haute | En cours | P3 | COMBAT-005, CORE-002 |
 | MAP-001 | Arène de match (1v1 à 3v3) | Colin | haute | À faire | P3 | CORE-001 |
 | MAP-002 | Arène d'entraînement (tests de combat) | Colin | moyenne | À faire | P3 | CORE-001 |
 | SOC-001 | LobbyService | Hugo | moyenne | Terminé | P4 | DATA-001 |
@@ -329,7 +329,7 @@
 
 #### VFX-001 — Contrôleurs client combat
 - **Description** : `InputController` (clavier, souris, tactile, manette), `AnimationController`, `VFXController` ; prédiction locale des animations, aucune décision de gameplay côté client.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : COMBAT-005, CORE-002
 - **Dossiers / fichiers** : `StarterPlayerScripts/Combat`, `ReplicatedStorage/Assets/VFX`
 - **Validation** : jouable au clavier / souris, mobile et manette (émulateur Studio).
