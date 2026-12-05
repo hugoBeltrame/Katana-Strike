@@ -41,7 +41,7 @@ Exemple complet dans `API_CONTRACTS.md` §6.
 | Qui | Tâche |
 |---|---|
 | Hugo | MMR-001, puis MM-001 → MM-002 → MM-003 (matchmaking) ; en parallèle UI-001 → UI-003 (qui permettra de finir la vérification de SOC-002) |
-| Colin | ~~COMBAT-001~~ (fait : `CombatConfig`, `Shared/Classes/*`, `ClassRegistry`) → COMBAT-002 → COMBAT-003 → COMBAT-004 → COMBAT-005 → COMBAT-006 → ROUND-001 ; MAP-002 |
+| Colin | ~~COMBAT-001~~ (fait : `CombatConfig`, `Shared/Classes/*`, `ClassRegistry`) → ~~COMBAT-002~~ (fait : `StateService`) → COMBAT-003 → COMBAT-004 → COMBAT-005 → COMBAT-006 → ROUND-001 ; MAP-002 |
 
 ## Points de vigilance
 - Les tests interserveurs (MemoryStore, MessagingService, téléportation) exigent le jeu publié et plusieurs comptes.

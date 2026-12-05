@@ -28,7 +28,7 @@
 | DATA-001 | DataService : chargement, sauvegarde, session lock | Hugo | critique | Terminé | P2 | CORE-002, CORE-005, ORG-002 |
 | DATA-002 | DataService : versions, migration, tests de perte | Hugo | haute | Terminé | P2 | DATA-001 |
 | COMBAT-001 | CombatConfig, ClassRegistry, configs Katana / Shuriken | Colin | critique | Terminé | P2 | CORE-001 |
-| COMBAT-002 | StateService (machine à états) | Colin | critique | En cours | P3 | CORE-002, COMBAT-001 |
+| COMBAT-002 | StateService (machine à états) | Colin | critique | Terminé | P3 | CORE-002, COMBAT-001 |
 | COMBAT-003 | CooldownService | Colin | critique | À faire | P3 | CORE-002, COMBAT-001 |
 | COMBAT-004 | DamageService (PV, blocage, mort) | Colin | critique | À faire | P3 | COMBAT-002 |
 | COMBAT-005 | CombatService et Remotes/Combat | Colin | critique | À faire | P3 | CORE-004, COMBAT-002, COMBAT-003 |
@@ -200,7 +200,7 @@
 
 #### COMBAT-002 — StateService
 - **Description** : un état par joueur, table de transitions autorisées, `Dashing` réservé au Katana et `Reloading` au Shuriken, durées d'état depuis la config, signal `StateChanged`.
-- **Responsable** : Colin · **Priorité** : critique · **Statut** : En cours
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : Terminé — `ServerScriptService/Combat/StateService` : `Register`, `Unregister`, `GetState`, `CanTransition`, `SetState(player, state, duration?)` (retour auto à Idle), `Reset`, signal `StateChanged`. 20 tests OK + chargé par ServerMain en playtest. **Demande à Hugo (En attente)** : ajouter `export type PlayerState = "Idle" | "Attacking" | "Blocking" | "Dodging" | "Dashing" | "Reloading" | "Stunned" | "Dead"` dans `Shared/Types/GameTypes` ; il est provisoirement exporté par StateService
 - **Dépendances** : CORE-002, COMBAT-001
 - **Dossiers / fichiers** : `ServerScriptService/Combat/StateService`
 - **Validation** : impossible de bloquer, attaquer et esquiver en même temps ; un Shuriken ne peut jamais entrer en `Dashing`.

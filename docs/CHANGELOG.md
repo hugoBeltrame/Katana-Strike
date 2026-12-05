@@ -3,6 +3,7 @@
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
 ## 2026-12-05
+- **Colin (IA)** · COMBAT-002 · `StateService` : machine à états serveur (8 états, table de transitions, règles de classe via ClassRegistry, retour auto à Idle, `Reset`, `StateChanged`).
 - **Hugo (IA)** · SOC-001, SOC-002 · `Social/LobbyService` (disponibilité, attribut `KS_Status`) et `Social/PartyService`
   (groupes, invitations, chef, mode et format) + Remotes `Social/PartyAction`, `GetPartyState`, `PartyState`, `PartyInvite`, `Core/Notify`.
   `GameConfig.Party` ajouté, champ `Party.searching` dans GameTypes. Règles dans D-014, contrat mis à jour (§5, §6). Place sauvegardée v7.
