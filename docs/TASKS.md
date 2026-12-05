@@ -86,15 +86,15 @@
 | TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En attente | P8 | INT-001 |
 | TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
 | TEST-003 | Tests de sauvegarde et de déconnexion | Hugo | haute | À faire | P8 | DATA-002, INT-001 |
-| FPS-001 | Vue à la première personne : caméra, bras et arme (viewmodel) | Hugo | critique | En vérification | P3 | COMBAT-006 |
-| FPS-002 | Inspection de l'arme (Katana / Shuriken) | Hugo | basse | En vérification | P3 | FPS-001 |
+| FPS-001 | Vue à la première personne : caméra, bras et arme (viewmodel) | Hugo | critique | Terminé | P3 | COMBAT-006 |
+| FPS-002 | Inspection de l'arme (Katana / Shuriken) | Hugo | basse | Terminé | P3 | FPS-001 |
 | FPS-003 | Course (touche dédiée) + effets de caméra | Hugo | haute | Terminé | P3 | ANTI-001 |
 | FPS-004 | Saut (montée, descente, atterrissage), double saut, wall jump + contrôles serveur | Hugo | haute | En vérification | P3 | FPS-003 |
 | FPS-005 | Katana : dash plus long, traînée, effets de vitesse | Hugo | haute | En vérification | P3 | KATANA-004 |
 | FPS-006 | Esquive transparente (deux classes) | Hugo | moyenne | En vérification | P3 | KATANA-003 |
 | FPS-007 | Katana : parade 0,5 s, étourdissement 1 s de l'attaquant, oiseaux, effet de réussite | Hugo | critique | En vérification | P3 | KATANA-002 |
 | FPS-008 | Shuriken : tir simple / triple tir, chargeur 12, recharge automatique | Hugo | critique | Terminé | P3 | SHURI-003 |
-| FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | En vérification | P3 | FPS-008 |
+| FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 
 ---
@@ -647,6 +647,7 @@
 #### MAP-004 — Map principale japonaise (île-lobby)
 - **Description** : remplacer le décor du lobby par une île japonaise : place centrale + spawn intégré, zones de matchmaking 1v1 (dojo), 2v2 (dojo d'entraînement), 3v3 (grand temple surélevé), grand temple, jardin sakura, jardin zen, cascade et rivière, village, bambouseraie, montagnes. Modèles faits dans Blender. Les zones ne contiennent aucune logique de matchmaking : elles utilisent les Remotes existants de Hugo (`Social/PartyAction` SetMode / SetFormat, puis `Competitive/StartSearch`), aucun nouveau contrat. L'arène d'entraînement (MAP-002) est conservée.
 - **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
+- **Problème relevé par Hugo (IA), place v62** : le grand escalier de `Island/E_GrandTemple` (paliers, marches, dalles, x -13 à 13, z -88 à -151, jusqu'à 33 studs de haut) traverse `TrainingArena` en plein milieu ; les deux socles (±10, -98) sont **dans** le `Palier` (0, 10, -94), donc impossibles à atteindre à pied. À corriger par Colin : déplacer l'arène d'entraînement (dossier entier ; `TrainingService` lit les positions des pièces) ou l'escalier. Hugo (IA) n'a rien déplacé.
 - **Dépendances** : MAP-003, UI-004
 - **Dossiers / fichiers** : `Workspace`, `Lighting`, `StarterPlayerScripts/Combat/LobbyZoneController` (client, Colin)
 - **Validation** : spawn sur la place, chaque zone lance la bonne recherche (groupe trop grand refusé par PartyService), perf mobile correcte (StreamingEnabled).
@@ -692,12 +693,12 @@ Date de toutes les tâches : 2026-12-05.
 
 #### FPS-001 — Vue à la première personne
 - **Description** : caméra verrouillée en première personne en combat et à l'entraînement (troisième personne au lobby) ; bras, mains et arme visibles par le joueur local, arme = skin équipé ; balancement à la marche / course, recul aux attaques.
-- **Statut** : En vérification (FirstPersonController + FirstPersonConfig ; Katana vérifié en image ; Shuriken à revoir en image, Studio ne rendait plus la 3D) · **Dossiers** : `StarterPlayerScripts/Combat` (nouveau `FirstPersonController`), `Assets/Viewmodels`
+- **Statut** : Terminé (FirstPersonController + FirstPersonConfig ; Katana et Shuriken vérifiés en images ; shuriken en main réduit et tenu entre les doigts, pose de parade réglée) · **Dossiers** : `StarterPlayerScripts/Combat` (nouveau `FirstPersonController`), `Assets/Viewmodels`
 - **Validation** : en combat, la vue est à la première personne et l'arme est bien tenue ; les autres joueurs voient toujours le corps entier.
 
 #### FPS-002 — Inspection de l'arme
 - **Description** : touche V (manette : croix haut), animation différente selon la classe, annulée par toute action. Aucun effet de jeu.
-- **Statut** : En vérification (touche V / croix haut, animation provisoire par classe) · **Validation** : l'inspection se joue et s'interrompt proprement.
+- **Statut** : Terminé (touche V / croix haut, vérifié en images : Katana = lame présentée puis retournée, Shuriken = présenté puis tourné sur lui-même ; animations provisoires, définitives dans FPS-010) · **Validation** : l'inspection se joue et s'interrompt proprement.
 
 #### FPS-003 — Course
 - **Description** : Maj gauche / L3, vitesse dans la config, FOV élargi et balancement de caméra ; le serveur accepte la vitesse de course.
@@ -710,7 +711,7 @@ Date de toutes les tâches : 2026-12-05.
 
 #### FPS-005 — Dash du Katana
 - **Description** : distance augmentée (config), effets de vitesse (FOV, lignes), traînée lumineuse.
-- **Statut** : En vérification (42 studs, traînée, silhouettes, lignes de vitesse, coup de FOV ; rendu à voir) · **Validation** : distance conforme, arrêt avant les murs, cooldown respecté.
+- **Statut** : En vérification (42 studs, traînée, silhouettes, lignes de vitesse, coup de FOV ; dash et cooldown testés sans erreur, effets à regarder en vrai jeu) · **Validation** : distance conforme, arrêt avant les murs, cooldown respecté.
 
 #### FPS-006 — Esquive transparente
 - **Description** : transparence partielle avec fondu d'entrée et de sortie, vue par tous ; effet de vitesse discret.
@@ -718,7 +719,7 @@ Date de toutes les tâches : 2026-12-05.
 
 #### FPS-007 — Parade
 - **Description** : action `Parry` (0,5 s, immobile, katana gris) ; coup reçu = 0 dégât et attaquant `Stunned` 1 s, oiseaux au-dessus de sa tête, effet de réussite ; cooldown même sans coup. Remplace `SetBlocking`.
-- **Statut** : En vérification (serveur fait : 0 dégât, attaquant étourdi 1 s, cooldown ; effets faits ; test à 2 joueurs à faire) · **Dossiers** : `Shared/Classes/Katana`, `Combat/Abilities/Katana`, `DamageService`, `StateService`, `CombatService`, effets client
+- **Statut** : En vérification (testé en Studio : parade = 0 dégât + signal Parried, coup hors parade = dégâts normaux, katana gris en garde horizontale ; reste l'étourdissement de l'attaquant et les oiseaux, à voir à 2 joueurs) · **Dossiers** : `Shared/Classes/Katana`, `Combat/Abilities/Katana`, `DamageService`, `StateService`, `CombatService`, effets client
 - **Validation** : tests serveur (dégât annulé, étourdissement 1 s, cooldown) + rendu visuel.
 
 #### FPS-008 — Tirs du Shuriken
@@ -727,7 +728,7 @@ Date de toutes les tâches : 2026-12-05.
 
 #### FPS-009 — Projectiles 3D
 - **Description** : modèle 3D de shuriken (Blender), rotation, traînée, vitesse augmentée, impact ; plus de boules.
-- **Statut** : En vérification (modèle détaillé en pièces Roblox dans Assets/VFX/Shuriken et _DefaultShuriken, rotation, traînée, arrêt à l'impact serveur ; rendu à voir) · **Validation** : les projectiles suivent la trajectoire serveur et s'arrêtent sur murs et ennemis.
+- **Statut** : Terminé (modèle détaillé en pièces Roblox dans Assets/VFX/Shuriken et _DefaultShuriken, rotation, traînée, arrêt à l'impact serveur ; triple tir et impacts vérifiés en images) · **Validation** : les projectiles suivent la trajectoire serveur et s'arrêtent sur murs et ennemis.
 
 #### FPS-010 — Animations définitives
 - **Description** : animations FPS et troisième personne définitives (repos, marche, course, sauts, attaques, parade, dash, esquive, tirs, recharge, inspection) d'après les vidéos de référence de Hugo ; publication depuis le compte de Colin.
