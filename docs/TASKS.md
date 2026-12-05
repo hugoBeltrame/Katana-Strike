@@ -49,7 +49,7 @@
 | MAP-002 | Arène d'entraînement (tests de combat) | Colin | moyenne | Terminé | P3 | CORE-001 |
 | SOC-001 | LobbyService | Hugo | moyenne | Terminé | P4 | DATA-001 |
 | SOC-002 | PartyService (groupes locaux) | Hugo | haute | En vérification | P4 | CORE-004, SOC-001 |
-| SOC-003 | Invitations interserveurs | Hugo | moyenne | En cours | P4 | SOC-002 |
+| SOC-003 | Invitations interserveurs | Hugo | moyenne | En vérification | P4 | SOC-002 |
 | MM-001 | Matchmaking : tickets et files MemoryStore | Hugo | critique | Terminé | P4 | SOC-002, CORE-006, CORE-007 |
 | MM-002 | Matchmaking : appariement, élargissement MMR, équipes | Hugo | haute | Terminé | P4 | MM-001, MMR-001 |
 | MM-003 | Matchmaking : réservation et téléportation | Hugo | critique | En vérification | P4 | MM-002 |
@@ -63,7 +63,7 @@
 | SHOP-001 | ShopService | Hugo | moyenne | Terminé | P5 | INV-001 |
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | Terminé | P5 | INV-001, COMBAT-006 |
 | COS-002 | Katanas 3D (Blender) pour les skins | Colin | basse | Terminé | P5 | COS-001 |
-| COS-003 | Ajouter `skin_katana_or` dans `ItemConfig` | Hugo | basse | En attente | P5 | COS-002 |
+| COS-003 | Ajouter `skin_katana_or` dans `ItemConfig` | Hugo | basse | Terminé | P5 | COS-002 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
@@ -82,7 +82,7 @@
 | HUD-001 | HUD de combat | Colin | haute | Terminé | P7 | COMBAT-005, ROUND-001 |
 | MAP-003 | Lobby visuel | Colin | moyenne | En vérification | P7 | CORE-001 |
 | BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
-| TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En cours | P8 | INT-001 |
+| TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En attente | P8 | INT-001 |
 | TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
 | TEST-003 | Tests de sauvegarde et de déconnexion | Hugo | haute | À faire | P8 | DATA-002, INT-001 |
 
@@ -373,7 +373,7 @@
 
 #### SOC-003 — Invitations interserveurs
 - **Description** : inviter un ami présent sur un autre serveur lobby via MessagingService ; à l'acceptation, téléportation sur le serveur du chef.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En vérification — logique testée (9 cas : invitation d'un ami publiée, non-ami refusé, réception, message mal formé ou du même serveur ignoré, accepter = téléportation, arrivée = ajout au groupe, attente expirée) ; la vraie téléportation entre serveurs se teste sur le jeu publié avec 2 comptes
 - **Dépendances** : SOC-002
 - **Dossiers / fichiers** : `ServerScriptService/Social/PartyService`
 - **Validation** : testé sur le jeu publié avec deux comptes sur deux serveurs.
@@ -487,7 +487,7 @@
 
 #### COS-003 — Ajouter `skin_katana_or` dans `ItemConfig`
 - **Description** : le modèle `Assets/Cosmetics/skin_katana_or` (katana doré) existe ; il faut l'ItemId `skin_katana_or` (type `KatanaSkin`, `classId = "Katana"`, prix et rareté au choix de Hugo) dans `ItemConfig` pour qu'il soit achetable et équipable.
-- **Responsable** : Hugo · **Priorité** : basse · **Statut** : En attente (demande de Colin ; `ItemConfig` appartient à Hugo)
+- **Responsable** : Hugo · **Priorité** : basse · **Statut** : Terminé — `skin_katana_or` « Lame d'or », Légendaire, 2000 pièces ; visible en boutique, acheté et équipé en test (profil restauré)
 - **Dépendances** : COS-002
 - **Dossiers / fichiers** : `ReplicatedStorage/Shared/Config/ItemConfig`
 - **Validation** : le katana Or apparaît dans la boutique et s'équipe.
@@ -539,7 +539,7 @@
 
 #### UI-001 — Kit UI commun
 - **Description** : styles, couleurs, composants (bouton, panneau, liste, modal), mise à l'échelle PC / mobile / console, navigation à la manette. Colin peut s'en servir pour le HUD (lecture seule).
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En vérification — kit fait (thème, composants, UIScale, sélection manette) ; reste UI-01 / UI-02 : contrôle sur téléphone, tablette et console avec l'émulateur
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En vérification — version compacte téléphone (référence 900×500, navigation qui défile, page Jouer resserrée) vérifiée sur Galaxy A06 et iPad 10 ; reste console / manette
 - **Dépendances** : CORE-002
 - **Dossiers / fichiers** : `StarterPlayerScripts/UI`, `StarterGui/Menus`
 - **Validation** : rendu correct dans l'émulateur Studio (téléphone, tablette, 1080p, console).
@@ -645,7 +645,7 @@
 
 #### TEST-001 — Tests de sécurité des Remotes
 - **Description** : envoyer des arguments invalides, des fréquences abusives et des capacités interdites sur chaque remote.
-- **Responsable** : Hugo + Colin (chacun ses remotes) · **Priorité** : haute · **Statut** : En cours (partie Colin faite : remotes de combat 9/9 en Studio ; reste le test sur le jeu publié)
+- **Responsable** : Hugo + Colin (chacun ses remotes) · **Priorité** : haute · **Statut** : En attente — partie Hugo faite (tous les Remotes Core / Social / Competitive / Progression : mauvais types, chaînes trop longues, NaN, arguments en trop, rafales, objets non possédés : tout refusé, profil inchangé) ; reste la partie Remotes/Combat (Colin)
 - **Dépendances** : INT-001
 - **Dossiers / fichiers** : —
 - **Validation** : scénarios SEC de `TEST_PLAN.md` réussis.

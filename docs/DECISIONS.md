@@ -3,6 +3,11 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-020 — Jeu en paysage uniquement, version compacte sur téléphone
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05) · Colin : à confirmer pour le HUD de combat
+- **Décision** : `StarterGui.ScreenOrientation = LandscapeSensor` (le mode portrait n'est pas proposé sur mobile : jeu de combat). Menus : sous 500 px de hauteur, `UIKit` prend une référence 900×500 (tout est plus grand), la navigation défile et la page Jouer est resserrée.
+- **Conséquences** : le HUD de combat (Colin) n'a pas à gérer le portrait. Si Colin préfère autoriser le portrait, repasser à `Sensor` et adapter les deux interfaces.
+
 ## D-019 — Animations de combat et skins de katana (Colin)
 - **Date** : 2026-12-05 · **Statut** : Acceptée (Colin, 2026-12-05) — dossiers de Colin seulement, aucun contrat changé
 - **Contexte** : ANIM-001 et COS-002. Les joueurs sont en R15.

@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.9** (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.10** (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -201,10 +201,10 @@ Aussi : `Net.Function`, `Net.UnreliableEvent`, `Net.OnServerInvoke` (renvoie `ni
 ### `Remotes/Social` (Hugo)
 | Nom | Type | Sens | Arguments | Limite |
 |---|---|---|---|---|
-| `PartyAction` | RemoteEvent | C→S | `action: "Invite" \| "Accept" \| "Decline" \| "Leave" \| "Kick" \| "Promote" \| "SetMode" \| "SetFormat"`, `target: number?` (userId pour Invite / Kick / Promote), `value: string?` (partyId pour Accept / Decline, mode ou format) | 5/s |
+| `PartyAction` | RemoteEvent | C→S | `action: "Invite" \| "InviteFriend" \| "Accept" \| "Decline" \| "Leave" \| "Kick" \| "Promote" \| "SetMode" \| "SetFormat"`, `target: number?` (userId pour Invite / Kick / Promote), `value: string?` (partyId pour Accept / Decline, mode ou format) | 5/s |
 | `GetPartyState` | RemoteFunction | C→S | — ; renvoie `{ party: Party, invites: { { fromUserId, fromName, partyId, expiresAt } } }` | 3/s |
 | `PartyState` | RemoteEvent | S→C | `Party` (envoyé à chaque membre à chaque changement) | — |
-| `PartyInvite` | RemoteEvent | S→C | `{ fromUserId, fromName, partyId, expiresAt }` | — |
+| `PartyInvite` | RemoteEvent | S→C | `{ fromUserId, fromName, partyId, expiresAt, remote? }` (`remote = true` : ami sur un autre serveur, « Accept » le téléporte) | — |
 
 Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Party"`). Pas d'action `Create` : chaque joueur a toujours un groupe (D-014).
 
