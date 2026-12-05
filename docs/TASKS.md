@@ -81,7 +81,7 @@
 | UI-010 | Écran de fin de match et progression | Hugo | moyenne | Terminé | P7 | UI-001, MATCH-002, PROG-001 |
 | HUD-001 | HUD de combat | Colin | haute | Terminé | P7 | COMBAT-005, ROUND-001 |
 | MAP-003 | Lobby visuel | Colin | moyenne | En vérification | P7 | CORE-001 |
-| MAP-004 | Map principale japonaise (île-lobby, zones 1v1/2v2/3v3) | Colin | haute | En cours | P7 | MAP-003, UI-004 |
+| MAP-004 | Map principale japonaise (île-lobby, zones 1v1/2v2/3v3) | Colin | haute | En vérification | P7 | MAP-003, UI-004 |
 | BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
 | TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En attente | P8 | INT-001 |
 | TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
@@ -646,8 +646,10 @@
 
 #### MAP-004 — Map principale japonaise (île-lobby)
 - **Description** : remplacer le décor du lobby par une île japonaise : place centrale + spawn intégré, zones de matchmaking 1v1 (dojo), 2v2 (dojo d'entraînement), 3v3 (grand temple surélevé), grand temple, jardin sakura, jardin zen, cascade et rivière, village, bambouseraie, montagnes. Modèles faits dans Blender. Les zones ne contiennent aucune logique de matchmaking : elles utilisent les Remotes existants de Hugo (`Social/PartyAction` SetMode / SetFormat, puis `Competitive/StartSearch`), aucun nouveau contrat. L'arène d'entraînement (MAP-002) est conservée.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
-- **Problème relevé par Hugo (IA), place v62** : le grand escalier de `Island/E_GrandTemple` (paliers, marches, dalles, x -13 à 13, z -88 à -151, jusqu'à 33 studs de haut) traverse `TrainingArena` en plein milieu ; les deux socles (±10, -98) sont **dans** le `Palier` (0, 10, -94), donc impossibles à atteindre à pied. À corriger par Colin : déplacer l'arène d'entraînement (dossier entier ; `TrainingService` lit les positions des pièces) ou l'escalier. Hugo (IA) n'a rien déplacé. **Mise à jour place v66** : l'arène a été déplacée (sol vers x 278, z 12), socles accessibles.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En vérification (perf mobile et test à plusieurs sur le jeu publié)
+- **Problème relevé par Hugo (IA), place v62 : réglé.** `TrainingArena` a été déplacée en entier dans la cour de `Island/C_Dojo2v2` (sol vers (278, 9, 12)), plus rien ne la recouvre. Testé en jeu : marcher sur `PadShuriken` donne `ClassId = Shuriken` et le HUD.
+- **Fait** : 10 zones dans `workspace.Island` (A place centrale + `PorteArrivee`, B dojo 1v1, C dojo 2v2 + entraînement, D temple 3v3, E grand temple, F jardin sakura, G jardin zen, H cascade, I village, J bambouseraie) + `K_Nature` (76 arbres, 60 rochers), montagnes en terrain. Bornes `BorneMatchmaking_<format>` (tag `MatchKiosk`, attributs `Format` et `Mode`, 2 ProximityPrompts : E = Classé, R = Non classé). `Combat/LobbyZoneController` appelle `PartyController.Action("SetMode")` puis `("SetFormat")` et ouvre la page Jouer : c'est toujours PartyService qui accepte ou refuse (taille du groupe, déblocage Ranked). `Combat/LobbyAmbienceController` (client) : koï et pétales locaux dans `workspace.AmbianceLocale`. Outils : `ServerStorage/MapTools/IslandKit`, modèles Blender dans `ServerStorage/MapKit`, ancien décor dans `ServerStorage/Backup_MAP003`. Scripts de construction dans les fichiers du projet `combat/map/luau/`.
+- **Testé (playtest Studio)** : apparition sur la place ; borne 2v2 Non classé → `SetMode Unranked` + `SetFormat 2v2` acceptés et menu sur 2v2 ; borne 3v3 Classé → `SetMode Ranked` + `SetFormat 3v3` ; 15 koï et 24 sources de pétales créés ; aucune erreur dans l'Output.
 - **Dépendances** : MAP-003, UI-004
 - **Dossiers / fichiers** : `Workspace`, `Lighting`, `StarterPlayerScripts/Combat/LobbyZoneController` (client, Colin)
 - **Validation** : spawn sur la place, chaque zone lance la bonne recherche (groupe trop grand refusé par PartyService), perf mobile correcte (StreamingEnabled).
