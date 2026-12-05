@@ -54,7 +54,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 | Qui | Tâche |
 |---|---|
 | Hugo | MATCH-003 (joueurs partis), RANK-003 / RANK-004, SOC-003 ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
-| Colin | SHURI-001..003 → VFX-001, ANIM-001 → MAP-002 |
+| Colin | VFX-001, ANIM-001 → MAP-002 |
 
 ## Points de vigilance
 - Les tests interserveurs (MemoryStore, MessagingService, téléportation) exigent le jeu publié et plusieurs comptes.
