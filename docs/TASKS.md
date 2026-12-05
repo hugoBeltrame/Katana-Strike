@@ -46,7 +46,7 @@
 | ANIM-001 | Animations des deux classes | Colin | moyenne | À faire | P3 | COMBAT-006 |
 | VFX-001 | Contrôleurs client combat (entrées, animations, effets) | Colin | haute | Terminé | P3 | COMBAT-005, CORE-002 |
 | MAP-001 | Arène de match (1v1 à 3v3) | Colin | haute | Terminé | P3 | CORE-001 |
-| MAP-002 | Arène d'entraînement (tests de combat) | Colin | moyenne | En cours | P3 | CORE-001 |
+| MAP-002 | Arène d'entraînement (tests de combat) | Colin | moyenne | Terminé | P3 | CORE-001 |
 | SOC-001 | LobbyService | Hugo | moyenne | Terminé | P4 | DATA-001 |
 | SOC-002 | PartyService (groupes locaux) | Hugo | haute | En vérification | P4 | CORE-004, SOC-001 |
 | SOC-003 | Invitations interserveurs | Hugo | moyenne | En cours | P4 | SOC-002 |
@@ -345,7 +345,7 @@
 
 #### MAP-002 — Arène d'entraînement
 - **Description** : zone dans le lobby (ou place de test) avec mannequins pour tester le combat sans match.
-- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : Terminé
 - **Dépendances** : CORE-001
 - **Dossiers / fichiers** : `Workspace`
 - **Validation** : chaque capacité testable sur un mannequin.
