@@ -61,7 +61,7 @@
 | PROG-002 | RewardService | Hugo | moyenne | Terminé | P5 | PROG-001, INV-001 |
 | INV-001 | ItemConfig et InventoryService | Hugo | moyenne | Terminé | P5 | DATA-001 |
 | SHOP-001 | ShopService | Hugo | moyenne | Terminé | P5 | INV-001 |
-| COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | En cours | P5 | INV-001, COMBAT-006 |
+| COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | Terminé | P5 | INV-001, COMBAT-006 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
@@ -469,7 +469,7 @@
 
 #### COS-001 — Modèles des cosmétiques et application au spawn
 - **Description** : modèles de skins Katana / Shuriken et effets, rangés par `ItemId`, appliqués au spawn d'après `InventoryService.GetEquipped`, sans impact sur la hitbox.
-- **Responsable** : Colin · **Priorité** : basse · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : basse · **Statut** : Terminé
 - **Dépendances** : INV-001, COMBAT-006
 - **Dossiers / fichiers** : `ReplicatedStorage/Assets/Cosmetics` (proposé), `ServerScriptService/Combat`
 - **Validation** : skin visible par tous, valeurs de combat inchangées.

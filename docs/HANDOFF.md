@@ -7,7 +7,7 @@
 - **Phase 1 terminée** (organisation validée par Hugo). Contrats en **v1.2**.
 - **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;
   MatchService fait (MATCH-001 / 002 en vérification). **Le jeu est jouable de bout en bout en théorie** : prochaine étape INT-001 sur le jeu publié avec 2 comptes.
-- Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 fait : RoundService prêt pour MATCH-001 (Hugo). Test Studio : attribut `KS_StudioTestMatch` sur ServerScriptService + Server and Clients à 2 joueurs. KATANA-001..004, SHURI-001..004, ANTI-001, VFX-001 faits (contrôleurs client : `InputController.Fire` utilisable par le HUD). HUD-001 fait : le HUD s'affiche quand le personnage a `ClassId`. **Pour Hugo** : le menu principal doit être masqué sur le serveur de match, sinon il couvre le HUD. MAP-001 (arène `Dojo`) et MAP-002 (entraînement dans le lobby, `TrainingService` active le combat sur le serveur lobby pour les joueurs sur les socles) faits. MAP-003 : décor du lobby + **StreamingEnabled activé** (Hugo : côté client, utiliser WaitForChild pour les objets du Workspace).
+- Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 fait : RoundService prêt pour MATCH-001 (Hugo). Test Studio : attribut `KS_StudioTestMatch` sur ServerScriptService + Server and Clients à 2 joueurs. KATANA-001..004, SHURI-001..004, ANTI-001, VFX-001 faits (contrôleurs client : `InputController.Fire` utilisable par le HUD). HUD-001 fait : le HUD s'affiche quand le personnage a `ClassId`. **Pour Hugo** : le menu principal doit être masqué sur le serveur de match, sinon il couvre le HUD. MAP-001 (arène `Dojo`) et MAP-002 (entraînement dans le lobby, `TrainingService` active le combat sur le serveur lobby pour les joueurs sur les socles) faits. MAP-003 : décor du lobby + **StreamingEnabled activé** (Hugo : côté client, utiliser WaitForChild pour les objets du Workspace). COS-001 fait : les modèles sont dans `Assets/Cosmetics/<ItemId>` (pas besoin de `assetPath` dans ItemConfig) ; tout nouvel objet KatanaSkin / ShurikenSkin / Effect doit avoir son modèle à ce nom (sinon arme par défaut).
 - Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 26.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
@@ -55,7 +55,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 | Qui | Tâche |
 |---|---|
 | Hugo | SOC-003 (invitations entre serveurs), vérif. mobile des menus ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
-| Colin | ANIM-001 (animations : à faire par Colin dans l'Animation Editor), BAL-001 après INT-001 ; MAP-003 à vérifier sur téléphone |
+| Colin | ANIM-001 (animations : à faire par Colin dans l'Animation Editor), BAL-001 après INT-001 ; MAP-003 à vérifier sur téléphone ; TEST-001 / TEST-002 avec Hugo |
 
 ## Points de vigilance
 - Les tests interserveurs (MemoryStore, MessagingService, téléportation) exigent le jeu publié et plusieurs comptes.
