@@ -36,6 +36,7 @@
 - **Décision proposée** : une seule place ; les matchs tournent sur des serveurs réservés de cette même place ; `ServerService` détecte le rôle au démarrage et `ServerMain` ne démarre que les services utiles (`RunOn`).
 - **Alternatives** : deux places + Packages Roblox pour partager le code (plus de complexité, mises à jour de packages à publier).
 - **Conséquences** : la place contient à la fois le lobby et les arènes (arènes rangées dans `ServerStorage/Maps`, clonées sur les serveurs de match).
+- **Avis de Colin (2026-12-05)** : favorable. Les services de combat démarrent aussi sur un serveur lobby (`RunOn = "Any"`) pour l'arène d'entraînement ; RoundService en `RunOn = "Match"`, sauf en Studio (mode test `"studio-test"`).
 
 ## D-007 — Propriétaire de l'expérience
 - **Date** : 2026-12-05 · **Statut** : Proposée
@@ -52,6 +53,7 @@
   - `ReplicatedStorage/Assets/Cosmetics` (modèles de skins) → Colin ; catalogue `ItemConfig` → Hugo
   - `Lighting` → Colin (avec Workspace)
 - **Conséquences** : une fois acceptée, ajouter ces lignes au tableau de `CLAUDE.md` §4.
+- **Avis de Colin (2026-12-05)** : favorable pour `ServerStorage/Maps`, `Assets/Cosmetics` et `Lighting`.
 
 ## D-009 — Règles anti-abus du déblocage Ranked
 - **Date** : 2026-12-05 · **Statut** : Proposée
@@ -64,5 +66,20 @@
 - **Conséquences** : tous les coefficients dans `GameConfig` / `RankConfig`.
 
 ## D-011 — Contrat MatchService ↔ RoundService
-- **Date** : 2026-12-05 · **Statut** : Proposée (Colin doit valider)
+- **Date** : 2026-12-05 · **Statut** : Proposée · **validée par Colin le 2026-12-05**, en attente de Hugo avec les précisions de D-012
 - **Décision proposée** : `MatchService` fournit une `MatchSpec` et appelle `RoundService.StartMatch` ; `RoundService` gère toutes les manches et émet `MatchEnded(MatchResult)` une seule fois ; `MatchService` applique les résultats de façon idempotente. Détails : `API_CONTRACTS.md` §3.
+
+## D-012 — Précisions de Colin sur le contrat MatchService ↔ RoundService (relecture ORG-003)
+- **Date** : 2026-12-05 · **Statut** : Proposée (par Colin, à valider par Hugo puis à reporter dans `API_CONTRACTS.md` v1.0)
+- **Contexte** : relecture de `API_CONTRACTS.md` v0.1 §3, §4, §6 par Colin. Points non définis dans le contrat.
+- **Décision proposée** :
+  1. **Fin de manche au temps** (`reason = "Timeout"`) : l'équipe avec le plus de PV restants au total gagne la manche. Égalité parfaite = manche nulle (`winnerTeam = nil`), non comptée, rejouée. Au-delà de `CombatConfig.MaxDrawRounds` manches nulles, match nul (`MatchResult.winnerTeam = nil`, `reason = "Completed"`).
+  2. **Carte** : RoundService clone `ServerStorage/Maps/<mapId>` au `StartMatch`, lit les points d'apparition (attributs `TeamId`, `Slot`) et appelle `CombatService.SpawnFighter`. `mapId` nil ou inconnu → carte par défaut de `CombatConfig`. Nouvelle méthode `RoundService.GetAvailableMaps(): { string }` pour que MatchService choisisse.
+  3. **Classe** : MatchService remplit `MatchPlayer.classId` avec `lastClassId` ; si `nil`, RoundService prend `ClassService.GetClass(player)`, sinon `CombatConfig.DefaultClass`. Changement de classe autorisé seulement pendant la phase `RoundEnd`.
+  4. **Statistiques** : DamageService compte `damageDealt` (dégâts réellement infligés, hors part bloquée), `kills`, `deaths` ; RoundService les recopie dans `MatchResult.playerStats`.
+  5. **Reconnexion** : un joueur attendu (`IsExpectedPlayer`) qui revient pendant le match réintègre son équipe à la manche suivante. Alternative si Hugo préfère : renvoi au lobby.
+  6. **`AbortMatch`** n'émet `MatchEnded` que si le match n'est pas déjà terminé.
+  7. **`GetMatchState`** renvoie en plus `countdown: number?`.
+  8. **`SetBlocking`** sans effet (ignoré, journalisé) pour une classe qui ne bloque pas.
+- **Ordre des tâches (demande de Colin)** : avancer ROUND-001 juste après COMBAT-006 dans `TEAM_ASSIGNMENTS.md` (critique, bloque MATCH-001).
+- **Conséquences** : contrats v1.0 = v0.1 + ces précisions. D-005, D-007, D-009, D-010 : hors combat, Colin laisse Hugo trancher.

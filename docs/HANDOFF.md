@@ -22,7 +22,7 @@
 - D-008 dossiers non listés dans CLAUDE.md (ClientMain, ReplicatedFirst, ServerStorage/Maps, Assets/Cosmetics, Lighting)
 - D-009 règles anti-abus du déblocage Ranked
 - D-010 algorithme MMR
-- D-011 contrat MatchService ↔ RoundService (validation de Colin)
+- D-011 contrat MatchService ↔ RoundService : **validé par Colin**, avec les précisions de **D-012** à valider par Hugo
 
 ## Prochaines tâches
 | Qui | Tâche |
