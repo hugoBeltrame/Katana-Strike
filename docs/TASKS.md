@@ -694,7 +694,8 @@
   - Salle d'entraînement `D_Temple3v3/SalleEntrainement` (tag `KS_TrainingArena`, lu par `TrainingService`) : 4 postes Katana / Shuriken / Sarbacane / Éventail, socles copiés de `TrainingArena`, mannequins ragdoll.
   - 12 maisons ouvertes : porte coulissante (client `Combat/DoorController` + `Shared/Config/DoorConfig`, visuelle seulement), marche, intérieur différent par maison (thé, soba, forge avec feu, douceurs, auberge, guerriers, tissus, herboriste avec sarbacanes, boutique, archerie, artisan, grenier), 2 cachettes.
   - Lumières d'intérieur (attribut `KS_Interior`) allumées jour et nuit (`EnvironmentController`).
-- **Reste** : importer `KatanaMobilier.fbx` (Colin) puis remplacer les meubles provisoires (`KS_Provisoire`) ; sons forge / temple ; tests à plusieurs clients ; passe mobile.
+  - Kit Blender importé : 43 modèles dans `ServerStorage/MapKit3` (script `K_kit3_preparer.luau`), 92 meubles provisoires remplacés, hub et salle refaits avec le kit. Mannequins du kit testés avec les 4 classes (Éventail pousse le plus, poison de la Sarbacane visible, mort → chute de 4,5 studs → retour exact). Captures `docs/screenshots/map006-*.jpg`.
+- **Reste** : vrai son de porte coulissante, sons forge / temple ; test à 2 clients ; passe mobile ; republier la place.
 - **Dossiers / fichiers** : `Workspace`, `ServerScriptService/Combat/TrainingService` (+ module enfant `DummyRagdoll`), `Shared/Config/TrainingDummyConfig`, `Shared/Config/DoorConfig`, `StarterPlayerScripts/Combat/DoorController`, `Combat/EnvironmentController`, `ServerStorage/MapKit3` (mobilier Blender). Scripts : fichiers du projet `combat/map/luau/L_*.luau`, `combat/map/client/`, `combat/training/`. Rien dans les dossiers de Hugo.
 - **Dépendances** : MAP-005
 - **Date** : 2026-12-05
