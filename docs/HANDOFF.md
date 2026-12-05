@@ -55,7 +55,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 | Qui | Tâche |
 |---|---|
 | Hugo | SOC-003 (invitations entre serveurs), vérif. mobile des menus ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
-| Colin | ANIM-001 (course `Assets/Animations/Common/Run` prête : clic droit > Save to Roblox depuis le compte de Colin, puis mettre l'ID ; autres animations à faire), BAL-001 après INT-001 ; MAP-003 à vérifier sur téléphone ; TEST-001 / TEST-002 avec Hugo |
+| Colin | ANIM-001 (course R15 `Common/Run_R15` à publier par Colin, puis mettre l'ID dans `Common/Run` ; `MovementController` déjà branché ; autres animations à faire), BAL-001 après INT-001 ; MAP-003 à vérifier sur téléphone ; TEST-001 / TEST-002 avec Hugo |
 
 ## Points de vigilance
 - Les tests interserveurs (MemoryStore, MessagingService, téléportation) exigent le jeu publié et plusieurs comptes.
