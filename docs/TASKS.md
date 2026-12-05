@@ -78,7 +78,7 @@
 | UI-009 | Boutique | Hugo | moyenne | Terminé | P7 | UI-008, SHOP-001 |
 | UI-010 | Écran de fin de match et progression | Hugo | moyenne | Terminé | P7 | UI-001, MATCH-002, PROG-001 |
 | HUD-001 | HUD de combat | Colin | haute | Terminé | P7 | COMBAT-005, ROUND-001 |
-| MAP-003 | Lobby visuel | Colin | moyenne | En cours | P7 | CORE-001 |
+| MAP-003 | Lobby visuel | Colin | moyenne | En vérification | P7 | CORE-001 |
 | BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
 | TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En cours | P8 | INT-001 |
 | TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
@@ -609,7 +609,7 @@
 
 #### MAP-003 — Lobby visuel
 - **Description** : décor du lobby, éclairage, emplacement de l'arène d'entraînement.
-- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : En vérification (perf mobile réelle à vérifier sur le jeu publié)
 - **Dépendances** : CORE-001
 - **Dossiers / fichiers** : `Workspace`, `Lighting`
 - **Validation** : performances correctes sur mobile (StreamingEnabled activé).
