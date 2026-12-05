@@ -53,8 +53,8 @@
 | MM-001 | Matchmaking : tickets et files MemoryStore | Hugo | critique | Terminé | P4 | SOC-002, CORE-006, CORE-007 |
 | MM-002 | Matchmaking : appariement, élargissement MMR, équipes | Hugo | haute | Terminé | P4 | MM-001, MMR-001 |
 | MM-003 | Matchmaking : réservation et téléportation | Hugo | critique | En vérification | P4 | MM-002 |
-| MATCH-001 | MatchService : accueil des joueurs et lancement | Hugo | critique | À faire | P4 | CORE-007, ROUND-001 |
-| MATCH-002 | MatchService : résultats et retour au lobby | Hugo | critique | À faire | P4 | MATCH-001, DATA-001 |
+| MATCH-001 | MatchService : accueil des joueurs et lancement | Hugo | critique | En cours | P4 | CORE-007, ROUND-001 |
+| MATCH-002 | MatchService : résultats et retour au lobby | Hugo | critique | En cours | P4 | MATCH-001, DATA-001 |
 | INT-001 | Intégration bout en bout lobby → match → lobby | Hugo | critique | À faire | P4 | MM-003, MATCH-002, KATANA-001, SHURI-001 |
 | PROG-001 | LevelConfig et ProgressionService | Hugo | haute | Terminé | P5 | DATA-001 |
 | PROG-002 | RewardService | Hugo | moyenne | En vérification | P5 | PROG-001, INV-001 |
@@ -402,7 +402,7 @@
 
 #### MATCH-001 — Accueil des joueurs et lancement
 - **Description** : lire la `MatchSpec` depuis MemoryStore, refuser les joueurs non attendus, attendre les joueurs (délai max), choisir la carte, appeler `RoundService.StartMatch`.
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En cours
 - **Dépendances** : CORE-007, ROUND-001
 - **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchService`
 - **Validation** : un joueur absent au délai max donne un forfait ou un match annulé selon `GameConfig`.
@@ -410,7 +410,7 @@
 
 #### MATCH-002 — Résultats et retour au lobby
 - **Description** : à `MatchEnded`, appliquer une seule fois (par `matchId`) MMR, stats, victoires de déblocage, XP, pièces, puis renvoyer au lobby ; envoyer `MatchSummary`.
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En cours
 - **Dépendances** : MATCH-001, DATA-001
 - **Dossiers / fichiers** : `ServerScriptService/Competitive/MatchService`
 - **Validation** : rejouer `MatchEnded` deux fois ne double rien ; tout le monde revient au lobby.
