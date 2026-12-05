@@ -37,9 +37,9 @@
 | KATANA-002 | Katana : blocage | Colin | haute | Terminé | P3 | KATANA-001 |
 | KATANA-003 | Katana : esquive courte | Colin | haute | Terminé | P3 | COMBAT-006 |
 | KATANA-004 | Katana : projection vers l'avant (dash) | Colin | haute | Terminé | P3 | KATANA-003, ANTI-001 |
-| SHURI-001 | Shuriken : tir individuel | Colin | haute | À faire | P3 | COMBAT-006, COMBAT-004 |
-| SHURI-002 | Shuriken : tir triple et choix selon distance | Colin | haute | À faire | P3 | SHURI-001 |
-| SHURI-003 | Shuriken : munitions et rechargement | Colin | haute | À faire | P3 | SHURI-001 |
+| SHURI-001 | Shuriken : tir individuel | Colin | haute | En cours | P3 | COMBAT-006, COMBAT-004 |
+| SHURI-002 | Shuriken : tir triple et choix selon distance | Colin | haute | En cours | P3 | SHURI-001 |
+| SHURI-003 | Shuriken : munitions et rechargement | Colin | haute | En cours | P3 | SHURI-001 |
 | SHURI-004 | Shuriken : esquive courte | Colin | haute | Terminé | P3 | KATANA-003 |
 | ANTI-001 | Contrôle serveur des déplacements spéciaux | Colin | haute | Terminé | P3 | COMBAT-005 |
 | ROUND-001 | RoundService BO3 / BO5 + mode test Studio | Colin | critique | Terminé | P3 | COMBAT-005, CORE-005 |
@@ -273,7 +273,7 @@
 
 #### SHURI-001 — Tir individuel
 - **Description** : projectile simulé côté serveur (vitesse, portée, dégâts depuis la config), effet visuel côté client.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : COMBAT-006, COMBAT-004
 - **Dossiers / fichiers** : `Combat/Abilities/Shuriken`, `Shared/Classes/Shuriken`
 - **Validation** : touche à distance, consomme une munition, dégâts serveur uniquement.
@@ -281,7 +281,7 @@
 
 #### SHURI-002 — Tir triple et choix selon la distance
 - **Description** : trois shurikens en éventail à courte distance ; le serveur choisit simple ou triple selon la distance de la cible la plus proche dans la direction visée et le seuil de la config.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : SHURI-001
 - **Dossiers / fichiers** : `Combat/Abilities/Shuriken`
 - **Validation** : sous le seuil → triple, au-dessus → simple ; consommation de munitions conforme à la config.
@@ -289,7 +289,7 @@
 
 #### SHURI-003 — Munitions et rechargement
 - **Description** : munitions max, consommation, blocage à 0, état `Reloading` d'une durée configurable, rechargement interrompu par la mort.
-- **Responsable** : Colin · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En cours
 - **Dépendances** : SHURI-001
 - **Dossiers / fichiers** : `Combat/Abilities/Shuriken`, `Shared/Classes/Shuriken`
 - **Validation** : impossible de tirer à 0 munition ou pendant le rechargement ; le client ne peut pas modifier son nombre de munitions.
