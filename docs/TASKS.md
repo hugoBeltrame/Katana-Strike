@@ -62,6 +62,8 @@
 | INV-001 | ItemConfig et InventoryService | Hugo | moyenne | Terminé | P5 | DATA-001 |
 | SHOP-001 | ShopService | Hugo | moyenne | Terminé | P5 | INV-001 |
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | Terminé | P5 | INV-001, COMBAT-006 |
+| COS-002 | Katanas 3D (Blender) pour les skins | Colin | basse | Terminé | P5 | COS-001 |
+| COS-003 | Ajouter `skin_katana_or` dans `ItemConfig` | Hugo | basse | En attente | P5 | COS-002 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
@@ -473,6 +475,22 @@
 - **Dépendances** : INV-001, COMBAT-006
 - **Dossiers / fichiers** : `ReplicatedStorage/Assets/Cosmetics` (proposé), `ServerScriptService/Combat`
 - **Validation** : skin visible par tous, valeurs de combat inchangées.
+- **Date** : 2026-12-05
+
+#### COS-002 — Katanas 3D (Blender) pour les skins
+- **Description** : 5 katanas modélisés dans Blender d'après les photos de Colin, importés et rangés dans `Assets/Cosmetics` : Classique → `_DefaultKatana`, Pourpre → `skin_katana_crimson`, Damas → `skin_katana_obsidian`, Ronin → `skin_katana_moonlight`, Or → `skin_katana_or` (nouveau). Anciens modèles gardés dans `ServerStorage/_KS_OldKatanas`.
+- **Responsable** : Colin · **Priorité** : basse · **Statut** : Terminé
+- **Dépendances** : COS-001
+- **Dossiers / fichiers** : `ReplicatedStorage/Assets/Cosmetics` ; sources (FBX, .blend, scripts) dans les fichiers du projet `combat/katanas3d/`
+- **Validation** : katana tenu en main droite, lame vers l'avant, 4,4 studs, sans collision (testé en Studio).
+- **Date** : 2026-12-05
+
+#### COS-003 — Ajouter `skin_katana_or` dans `ItemConfig`
+- **Description** : le modèle `Assets/Cosmetics/skin_katana_or` (katana doré) existe ; il faut l'ItemId `skin_katana_or` (type `KatanaSkin`, `classId = "Katana"`, prix et rareté au choix de Hugo) dans `ItemConfig` pour qu'il soit achetable et équipable.
+- **Responsable** : Hugo · **Priorité** : basse · **Statut** : En attente (demande de Colin ; `ItemConfig` appartient à Hugo)
+- **Dépendances** : COS-002
+- **Dossiers / fichiers** : `ReplicatedStorage/Shared/Config/ItemConfig`
+- **Validation** : le katana Or apparaît dans la boutique et s'équipe.
 - **Date** : 2026-12-05
 
 ### P6 — Compétition (Hugo)

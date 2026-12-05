@@ -85,7 +85,7 @@ ReplicatedStorage
 │   ├── Core / Social / Competitive / Progression   [H]
 │   └── Combat                   [C]
 └── Assets
-    ├── Animations               [C]
+    ├── Animations               [C]  Katana/, Shuriken/, Common/ : Animation <Nom> (ID publié) + KeyframeSequence <Nom>_R15 (D-019)
     ├── VFX                      [C]
     └── Cosmetics                [C] (proposé)  modèles des skins, rangés par ItemId
 
@@ -94,7 +94,7 @@ ReplicatedFirst                  [H] (proposé)  écran de chargement
 StarterPlayer/StarterPlayerScripts
 ├── ClientMain (LocalScript)     [H] (proposé)  bootstrap client : charge les contrôleurs UI et Combat
 ├── UI                           [H]  MainMenu, Lobby, Party, Matchmaking, Ranked, Profile, Inventory, Shop, Progression Controllers
-└── Combat                       [C]  InputController, AnimationController, VFXController, CombatUIController
+└── Combat                       [C]  InputController, AnimationController, VFXController, CombatUIController, MovementController
 
 StarterGui
 ├── Menus                        [H]

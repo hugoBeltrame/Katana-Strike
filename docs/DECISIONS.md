@@ -3,6 +3,16 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-019 — Animations de combat et skins de katana (Colin)
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Colin, 2026-12-05) — dossiers de Colin seulement, aucun contrat changé
+- **Contexte** : ANIM-001 et COS-002. Les joueurs sont en R15.
+- **Décision** :
+  1. Animations rangées dans `Assets/Animations/<Katana|Shuriken|Common>/<Nom>` (objet Animation avec l'ID publié) ; la source éditable est à côté, en KeyframeSequence `<Nom>_R15`. Noms lus par `AnimationController` : `Attack`, `Block`, `Dash` (Katana) ; `Throw`, `ThrowTriple`, `Reload` (Shuriken) ; `Dodge`, `Stunned`, `Death`, `Run`, `RunR6` (Common).
+  2. `AnimationController` ignore une Animation sans ID, et garde `Death` figée sur la dernière pose.
+  3. Nouveau `StarterPlayerScripts/Combat/MovementController` (client, visuel seulement) : remplace la marche / course du script `Animate` par `Common/Run`, et ajoute des traînées de flou (`Assets/VFX/RunBlur`) sur bras et jambes au-dessus de 10 studs/s.
+  4. Les skins de katana existants gardent leur ItemId mais changent de modèle (voir COS-002). Les anciens modèles sont dans `ServerStorage/_KS_OldKatanas`.
+- **Conséquences** : rien à changer côté Hugo, sauf COS-003 (`skin_katana_or` dans `ItemConfig`). Les animations sont publiées sur le compte de Colin : si le jeu passe sous un groupe, il faudra les republier sous ce groupe.
+
 ## D-001 — Deux développeurs, répartition de CLAUDE.md
 - **Date** : 2026-12-05 · **Statut** : Acceptée
 - **Contexte** : le prompt initial prévoyait 3 développeurs (IA principale + 2 collaborateurs).
