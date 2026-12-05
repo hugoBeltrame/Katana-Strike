@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|---|
 | ORG-001 | Organisation et documentation Phase 1 | Hugo | critique | En vérification | P1 | — |
 | ORG-002 | Team Create, accès Colin, API Services | Hugo | critique | À faire | P1 | — |
-| ORG-003 | Validation des contrats v0.1 et des décisions ouvertes | Hugo + Colin | critique | À faire | P1 | ORG-001 |
+| ORG-003 | Validation des contrats v0.1 et des décisions ouvertes | Hugo + Colin | critique | En cours | P1 | ORG-001 |
 | CORE-001 | Arborescence des dossiers dans Studio | Hugo | critique | À faire | P2 | ORG-003 |
 | CORE-002 | Scripts de démarrage ServerMain et ClientMain | Hugo | critique | À faire | P2 | CORE-001 |
 | CORE-003 | Utilitaires Signal, Trove, Log | Hugo | critique | À faire | P2 | CORE-001 |
@@ -108,7 +108,7 @@
 
 #### ORG-003 — Validation des contrats v0.1 et des décisions ouvertes
 - **Description** : relire ensemble `API_CONTRACTS.md` (surtout MatchService ↔ RoundService) et trancher les décisions « Proposée » de `DECISIONS.md`.
-- **Responsable** : Hugo + Colin · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Hugo + Colin · **Priorité** : critique · **Statut** : En cours (relecture côté Colin commencée)
 - **Dépendances** : ORG-001
 - **Dossiers / fichiers** : `docs/API_CONTRACTS.md`, `docs/DECISIONS.md`
 - **Validation** : contrats passés en v1.0, décisions D-005 à D-010 au statut « Acceptée » ou « Refusée ».
