@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.0** (v0.1 + D-012 + D-013, validée par Hugo et Colin)
+> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.1** (v1.0 + groupes et lobby détaillés, D-014). v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -149,8 +149,8 @@ sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de class
 | Service | API publique |
 |---|---|
 | `ServerService` | `GetRole(): "Lobby" \| "Match" \| "Studio"`, `GetPrivateServerId(): string?`, `IsStudio(): boolean`, `ShouldRun(runOn): boolean`, `OnShutdown(fn)` (appelé dans l'unique `BindToClose`), `IsShuttingDown(): boolean`. En Studio, l'attribut `KS_ForceRole` (`"Lobby"`/`"Match"`) sur ServerScriptService force un rôle. |
-| `PartyService` | `GetParty(player): Party?`, `IsLeader(player): boolean`, `PartyChanged: Signal(partyId)` |
-| `LobbyService` | `IsAvailable(player): boolean`, `SetBusy(player, reason?)` |
+| `PartyService` | `GetParty(player): Party?`, `GetPartyByUserId(userId): Party?`, `GetPartyById(partyId): Party?`, `IsLeader(player): boolean`, `SetSearching(partyId, boolean)` (réservé à MatchmakingService), `PartyChanged: Signal(partyId, party)`, `PartyDisbanded: Signal(partyId)`. Toutes les valeurs renvoyées sont des copies. |
+| `LobbyService` | `IsAvailable(player): boolean`, `GetStatus(player): string`, `SetBusy(player, reason?)` (`"Searching"`, `"Teleporting"` ; `nil` = disponible), `AvailabilityChanged: Signal(player, available, status)`. Attribut `KS_Status` sur le joueur (`"Loading"`, `"Available"` ou la raison) lisible par l'UI. |
 | `MatchmakingService` | `IsSearching(player): boolean`, `CancelSearch(player)` |
 | `UnrankedMMRService` | `GetRating(userId, format): (rating, deviation)`, `ApplyResult(result: MatchResult, spec: MatchSpec)` |
 | `RankedService` | `IsUnlocked(player): boolean`, `GetRank(player, format)`, `ApplyResult(result, spec)`, `RegisterWin(player)` |
@@ -195,9 +195,12 @@ Aussi : `Net.Function`, `Net.UnreliableEvent`, `Net.OnServerInvoke` (renvoie `ni
 ### `Remotes/Social` (Hugo)
 | Nom | Type | Sens | Arguments | Limite |
 |---|---|---|---|---|
-| `PartyAction` | RemoteEvent | C→S | `action: "Create" \| "Leave" \| "Invite" \| "Accept" \| "Decline" \| "Kick" \| "SetFormat" \| "SetMode"`, `target: number?`, `value: string?` | 5/s |
-| `PartyState` | RemoteEvent | S→C | `Party?` | — |
-| `PartyInvite` | RemoteEvent | S→C | `{ fromUserId, partyId, expiresAt }` | — |
+| `PartyAction` | RemoteEvent | C→S | `action: "Invite" \| "Accept" \| "Decline" \| "Leave" \| "Kick" \| "Promote" \| "SetMode" \| "SetFormat"`, `target: number?` (userId pour Invite / Kick / Promote), `value: string?` (partyId pour Accept / Decline, mode ou format) | 5/s |
+| `GetPartyState` | RemoteFunction | C→S | — ; renvoie `{ party: Party, invites: { { fromUserId, fromName, partyId, expiresAt } } }` | 3/s |
+| `PartyState` | RemoteEvent | S→C | `Party` (envoyé à chaque membre à chaque changement) | — |
+| `PartyInvite` | RemoteEvent | S→C | `{ fromUserId, fromName, partyId, expiresAt }` | — |
+
+Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Party"`). Pas d'action `Create` : chaque joueur a toujours un groupe (D-014).
 
 ### `Remotes/Competitive` (Hugo)
 | Nom | Type | Sens | Arguments | Limite |

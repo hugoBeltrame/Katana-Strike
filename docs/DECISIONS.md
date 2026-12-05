@@ -89,6 +89,17 @@
 - **Ordre des tâches (demande de Colin)** : avancer ROUND-001 juste après COMBAT-006 dans `TEAM_ASSIGNMENTS.md` (critique, bloque MATCH-001).
 - **Conséquences** : contrats v1.0 = v0.1 + ces précisions. D-005, D-007, D-009, D-010 : hors combat, Colin laisse Hugo trancher.
 
+## D-014 — Règles des groupes (SOC-002)
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
+- **Décision** :
+  1. Chaque joueur présent a **toujours** un groupe (seul au départ, il en est le chef) : un joueur solo et un groupe passent par le même chemin dans le matchmaking.
+  2. Seul le chef invite, expulse, nomme un autre chef (`Promote`), choisit le mode et le format.
+  3. Taille max 3 (`GameConfig.Party.MaxSize`) ; le format monte automatiquement à la taille du groupe (2 joueurs → 2v2) et ne peut pas être réglé en dessous.
+  4. Accepter une invitation fait quitter le groupe actuel ; le départ du chef nomme le premier membre restant.
+  5. Pendant une recherche, mode / format / invitations bloqués ; quitter ou expulser reste possible (le matchmaking annule la recherche).
+  6. V1 : on invite n'importe quel joueur **du même serveur** (pas seulement les amis) ; invitations d'amis sur un autre serveur en SOC-003. Invitations valables 60 s.
+  7. Le Ranked n'est pas vérifié par PartyService : c'est MatchmakingService qui refuse la recherche si un membre ne l'a pas débloqué (MM-001).
+
 ## D-013 — Détails d'implémentation des fondations (Phase 2)
 - **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
 - **Décision** :

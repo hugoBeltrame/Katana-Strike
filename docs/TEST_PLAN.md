@@ -122,4 +122,7 @@
 | 2026-12-05 | DATA-001 en mode mémoire : copie isolée, Update atomique, `version`/`meta` protégés, IncrementStat, DataChanged | Hugo (IA) | OK | vrai DataStore **non testé** : accès API désactivé en Studio |
 | 2026-12-05 | DATA-01 vrai DataStore : écriture + ForceSave, arrêt du playtest, nouveau playtest, valeur relue | Hugo (IA) | OK | accès API activé ; le verrou est bien libéré à l'arrêt (rechargement immédiat) |
 | 2026-12-05 | DATA-02 arrêt du serveur (fin de playtest = BindToClose) | Hugo (IA) | OK | sauvegarde finale + libération du verrou |
+| 2026-12-05 | SOC-001 : disponibilité, SetBusy, attribut KS_Status | Hugo (IA) | OK 4/4 | playtest |
+| 2026-12-05 | PTY-01 à PTY-03 (+ format auto, groupe complet, recherche bloquante, refus, départ du serveur) | Hugo (IA) | OK 25/25 | joueurs **simulés** (userIds factices via `PartyService._hooks`) ; test à 2-3 vrais joueurs (Local Server) à refaire avec l'UI (UI-003) |
+| 2026-12-05 | SEC-01 / SEC-02 sur `PartyAction` (action inconnue, chaîne trop longue, rafale de 12 appels) | Hugo (IA) | OK | refusés par Net, rate limit 5/s appliqué |
 | — | DATA-03 (deux serveurs, même profil), DATA-05 (erreur DataStore simulée) | — | Non exécuté | nécessite le jeu publié / un outil de simulation : prévu en TEST-003 |

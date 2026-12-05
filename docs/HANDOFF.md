@@ -6,7 +6,7 @@
 ## Où en est le projet
 - **Phase 1 terminée** (organisation validée par Hugo, contrats **v1.0**).
 - **Phase 2 (fondations) : socle de Hugo terminé.** Colin peut démarrer COMBAT-001 puis COMBAT-002 à COMBAT-006.
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 6.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 7.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
 ## Ce qui existe dans Studio
@@ -14,6 +14,8 @@
 |---|---|
 | `ServerScriptService/Core/ServerMain` | démarrage serveur : charge les ModuleScripts de premier niveau de Core, Social, Competitive, Progression, Combat ; `Init()` puis `Start()` |
 | `ServerScriptService/Core/ServerService` | rôle Lobby / Match / Studio, `ShouldRun`, `OnShutdown` (BindToClose unique) |
+| `ServerScriptService/Social/LobbyService` | disponibilité des joueurs (`IsAvailable`, `SetBusy`), attribut `KS_Status` |
+| `ServerScriptService/Social/PartyService` | groupes (toujours un groupe par joueur), invitations, chef, mode et format ; Remotes `Social/*` (D-014) |
 | `ServerScriptService/Core/DataService` | profils joueurs (UpdateAsync, verrou de session, autosave, migrations). **Mode mémoire en Studio** tant que l'accès API est désactivé |
 | `StarterPlayerScripts/ClientMain` | démarrage client : charge `UI/*` puis `Combat/*` |
 | `ReplicatedStorage/Shared/Util` | `Signal`, `Trove`, `Log`, `RateLimiter`, `Net` (Remotes + validation + rate limit) |
@@ -38,7 +40,7 @@ Exemple complet dans `API_CONTRACTS.md` §6.
 ## Prochaines tâches
 | Qui | Tâche |
 |---|---|
-| Hugo | ORG-002 (API Services), puis SOC-001, SOC-002, MMR-001, MM-001… ; en parallèle UI-001 |
+| Hugo | MMR-001, puis MM-001 → MM-002 → MM-003 (matchmaking) ; en parallèle UI-001 → UI-003 (qui permettra de finir la vérification de SOC-002) |
 | Colin | ~~COMBAT-001~~ (fait : `CombatConfig`, `Shared/Classes/*`, `ClassRegistry`) → COMBAT-002 → COMBAT-003 → COMBAT-004 → COMBAT-005 → COMBAT-006 → ROUND-001 ; MAP-002 |
 
 ## Points de vigilance
