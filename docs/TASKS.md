@@ -30,8 +30,8 @@
 | COMBAT-001 | CombatConfig, ClassRegistry, configs Katana / Shuriken | Colin | critique | Terminé | P2 | CORE-001 |
 | COMBAT-002 | StateService (machine à états) | Colin | critique | Terminé | P3 | CORE-002, COMBAT-001 |
 | COMBAT-003 | CooldownService | Colin | critique | Terminé | P3 | CORE-002, COMBAT-001 |
-| COMBAT-004 | DamageService (PV, blocage, mort) | Colin | critique | En cours | P3 | COMBAT-002 |
-| COMBAT-005 | CombatService et Remotes/Combat | Colin | critique | À faire | P3 | CORE-004, COMBAT-002, COMBAT-003 |
+| COMBAT-004 | DamageService (PV, blocage, mort) | Colin | critique | Terminé | P3 | COMBAT-002 |
+| COMBAT-005 | CombatService et Remotes/Combat | Colin | critique | En cours | P3 | CORE-004, COMBAT-002, COMBAT-003 |
 | COMBAT-006 | ClassService et AbilityService | Colin | critique | À faire | P3 | COMBAT-005 |
 | KATANA-001 | Katana : attaque au sabre | Colin | haute | À faire | P3 | COMBAT-006, COMBAT-004 |
 | KATANA-002 | Katana : blocage | Colin | haute | À faire | P3 | KATANA-001 |
@@ -216,7 +216,7 @@
 
 #### COMBAT-004 — DamageService
 - **Description** : PV, application des dégâts, réduction par blocage selon la config, mort (`Dead`), signal `FighterDied`, crédit du tueur.
-- **Responsable** : Colin · **Priorité** : critique · **Statut** : En cours
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : Terminé — `ServerScriptService/Combat/DamageService` : `SetupFighter(player, teamId?)`, `RemoveFighter`, `GetHealth`, `IsAlive`, `SetInvulnerable`, `ApplyDamage(target, amount, attacker?, info?) -> (infligé, bloqué)` (blocage de face, pas de tir ami, invulnérabilité, mort unique), `GetStats`/`ResetStats` (pour `MatchResult.playerStats`), signaux `HealthChanged`, `Damaged`, `Died`. 20 tests OK
 - **Dépendances** : COMBAT-002
 - **Dossiers / fichiers** : `ServerScriptService/Combat/DamageService`
 - **Validation** : seuls les appels serveur modifient les PV ; mort déclenchée une seule fois.
@@ -224,7 +224,7 @@
 
 #### COMBAT-005 — CombatService et Remotes/Combat
 - **Description** : `SpawnFighter`, `DespawnFighter`, `SetCombatEnabled`, remotes `UseAbility`, `SetBlocking`, `Reload`, `CombatEvent`, `RoundEvent` branchés sur `Net`.
-- **Responsable** : Colin · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : En cours
 - **Dépendances** : CORE-004, COMBAT-002, COMBAT-003
 - **Dossiers / fichiers** : `ServerScriptService/Combat/CombatService`, `ReplicatedStorage/Remotes/Combat`
 - **Validation** : contrat `API_CONTRACTS.md` §4 et §6 respecté ; remotes invalides ignorés.

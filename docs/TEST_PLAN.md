@@ -115,6 +115,7 @@
 ## Journal des exécutions
 | Date | Test | Qui | Résultat | Notes |
 |---|---|---|---|---|
+| 2026-12-05 | COMBAT-004 DamageService (CMB-03, CMB-14) | Colin (IA) | OK 20/20 | dégâts = valeur donnée ; blocage ×0,2 (20 → 4) ; tir ami, auto-dégâts, NaN et négatif refusés ; invulnérabilité ; mort → `Dead`, `Died` émis une seule fois ; stats dégâts/kills/morts |
 | 2026-12-05 | COMBAT-003 CooldownService (CMB-12) | Colin (IA) | OK 13/13 | durées lues dans la config ; 50 appels en rafale → 0 accepté ; cooldowns indépendants par capacité et par joueur ; `ResetPlayer` / `ResetAll` |
 | 2026-12-05 | COMBAT-002 StateService (CMB-13 + règles de classe) | Colin (IA) | OK 20/20 | Attaquer/bloquer/esquiver exclusifs ; Shuriken jamais `Dashing` ni `Blocking` ; Katana jamais `Reloading` ; `Dead` → seulement par `Reset` ; retour auto à Idle (durée, Stunned depuis la config) ; playtest Run : ServerMain 5/5 services démarrés sans erreur |
 | 2026-12-05 | COMBAT-001 (barre de commande Studio) | Colin (IA) | Réussi | `require` des 4 modules sans erreur ; `GetAll` = Katana,Shuriken ; `HasAbility("Shuriken","Dash")` = false ; `HasAbility("Katana","Dash")` = true ; `IsValid("Ninja")` = false ; configs gelées (écriture refusée). Avertissements `--!strict` (Script Analysis) non relus. |
