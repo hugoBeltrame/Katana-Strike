@@ -139,4 +139,5 @@
 | 2026-12-05 | CMP-01 à CMP-03, CMP-05 à CMP-07 : rangs et divisions, Elo, déblocage à 10 victoires et règles anti-abus | Hugo (IA) | OK 23/23 | profil remis dans son état initial |
 | 2026-12-05 | MM-04 : recherche Ranked refusée sans déblocage | Hugo (IA) | OK | playtest |
 | 2026-12-05 | Verrou laissé par une ancienne session Studio (signalé par Colin) | Hugo (IA) | OK | profil chargé en 1,1 s au lieu d'un kick |
+| 2026-12-05 | PRG-01, PRG-02, SHP-01 à SHP-03, INV-01 : XP et niveaux, récompenses de niveau, équipement, achats, double clic, gains de match | Hugo (IA) | OK 20/21 | 1 échec = erreur dans l'attendu du test (courbe 10→11 = 3162, pas 1000) ; commentaire de LevelConfig corrigé ; profil restauré |
 | — | DATA-03 (deux serveurs, même profil), DATA-05 (erreur DataStore simulée) | — | Non exécuté | nécessite le jeu publié / un outil de simulation : prévu en TEST-003 |

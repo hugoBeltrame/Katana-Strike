@@ -56,10 +56,10 @@
 | MATCH-001 | MatchService : accueil des joueurs et lancement | Hugo | critique | À faire | P4 | CORE-007, ROUND-001 |
 | MATCH-002 | MatchService : résultats et retour au lobby | Hugo | critique | À faire | P4 | MATCH-001, DATA-001 |
 | INT-001 | Intégration bout en bout lobby → match → lobby | Hugo | critique | À faire | P4 | MM-003, MATCH-002, KATANA-001, SHURI-001 |
-| PROG-001 | LevelConfig et ProgressionService | Hugo | haute | En cours | P5 | DATA-001 |
-| PROG-002 | RewardService | Hugo | moyenne | En cours | P5 | PROG-001, INV-001 |
-| INV-001 | ItemConfig et InventoryService | Hugo | moyenne | En cours | P5 | DATA-001 |
-| SHOP-001 | ShopService | Hugo | moyenne | En cours | P5 | INV-001 |
+| PROG-001 | LevelConfig et ProgressionService | Hugo | haute | Terminé | P5 | DATA-001 |
+| PROG-002 | RewardService | Hugo | moyenne | En vérification | P5 | PROG-001, INV-001 |
+| INV-001 | ItemConfig et InventoryService | Hugo | moyenne | Terminé | P5 | DATA-001 |
+| SHOP-001 | ShopService | Hugo | moyenne | Terminé | P5 | INV-001 |
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | À faire | P5 | INV-001, COMBAT-006 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
@@ -428,7 +428,7 @@
 
 #### PROG-001 — LevelConfig et ProgressionService
 - **Description** : courbe d'XP, XP par match (victoire, défaite, manches), montée de niveau, signal `LevelUp`.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : Terminé — courbe, montée de plusieurs niveaux d'un coup, récompenses de niveau atomiques, XP invalide refusée (testé)
 - **Dépendances** : DATA-001
 - **Dossiers / fichiers** : `Shared/Config/LevelConfig`, `ServerScriptService/Progression/ProgressionService`
 - **Validation** : passage de niveau correct sur plusieurs niveaux d'un coup ; XP accordée uniquement par le serveur.
@@ -436,7 +436,7 @@
 
 #### PROG-002 — RewardService
 - **Description** : récompenses de match (pièces), de niveau et de paliers ; jamais d'avantage compétitif.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En vérification — gains de match (victoire, défaite, nul, manches, bonus Ranked), idempotent, rien si match annulé (testé) ; reste l'appel par MatchService (MATCH-002)
 - **Dépendances** : PROG-001, INV-001
 - **Dossiers / fichiers** : `ServerScriptService/Progression/RewardService`
 - **Validation** : une récompense de niveau n'est donnée qu'une fois.
@@ -444,7 +444,7 @@
 
 #### INV-001 — ItemConfig et InventoryService
 - **Description** : catalogue (ID uniques, type, classe, prix, rareté, chemin d'asset), possession, équipement, `GetEquipped`.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : Terminé — catalogue de 10 objets, possession, équiper / déséquiper, refus objet non possédé ou inconnu (testé) ; Remotes Progression/Equip et Unequip
 - **Dépendances** : DATA-001
 - **Dossiers / fichiers** : `Shared/Config/ItemConfig`, `ServerScriptService/Progression/InventoryService`
 - **Validation** : impossible d'équiper un objet non possédé.
@@ -452,7 +452,7 @@
 
 #### SHOP-001 — ShopService
 - **Description** : achat en pièces : prix lu dans `ItemConfig`, solde, déjà possédé, débit + ajout dans une seule mise à jour.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : Terminé — solde insuffisant, objet hors vente, rachat refusé, double clic simultané = un seul achat (testé) ; Remotes Progression/Purchase et GetCatalog
 - **Dépendances** : INV-001
 - **Dossiers / fichiers** : `ServerScriptService/Progression/ShopService`, `ReplicatedStorage/Remotes/Progression`
 - **Validation** : double clic rapide = un seul achat ; solde insuffisant refusé.

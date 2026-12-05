@@ -8,7 +8,7 @@
 - **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;
   reste MatchService (MATCH-001 / MATCH-002), qui attend RoundService de Colin (ROUND-001).
 - Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 en cours.
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 15.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 16.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
 ## Ce qui existe dans Studio (côté Hugo)
@@ -25,6 +25,7 @@
 | `StarterPlayerScripts/UI/*` | menus (D-017) : `UIKit`, `NotificationController`, `PlayerStateController`, `MainMenuController`, `LobbyController`, `PartyController`, `MatchmakingController` |
 | `ReplicatedFirst/LoadingScreen` | écran de chargement |
 | `ServerScriptService/Core/ProfileSyncService` | profil public vers le client (`Core/GetInitialState`, `Core/ProfileUpdated`), jamais le MMR |
+| `ServerScriptService/Progression/*` | `ProgressionService` (XP, niveaux, récompenses de niveau), `InventoryService`, `RewardService` (gains de match), `ShopService` ; configs `LevelConfig` et `ItemConfig` |
 | `StarterPlayerScripts/ClientMain` | démarrage client : charge `UI/*` puis `Combat/*` |
 | `ReplicatedStorage/Shared/Util` | `Signal`, `Trove`, `Log`, `RateLimiter`, `Net` (Remotes + validation + rate limit) |
 | `ReplicatedStorage/Shared/Types` | `GameTypes`, `PlayerDataTypes` |
@@ -51,7 +52,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 ## Prochaines tâches
 | Qui | Tâche |
 |---|---|
-| Hugo | PROG-001, INV-001, PROG-002, SHOP-001 puis UI-006 à UI-010 ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
+| Hugo | UI-005 à UI-010 (sélection de classe, profil, Ranked, inventaire, boutique, fin de match) ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
 | Colin | ROUND-001 → ANTI-001 → KATANA-001..004 / SHURI-001..004 → VFX-001, ANIM-001 → MAP-002 |
 
 ## Points de vigilance

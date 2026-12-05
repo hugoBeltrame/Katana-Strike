@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.4** (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.5** (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -158,10 +158,10 @@ sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de class
 | `MatchmakingService` | `IsSearching(player): boolean`, `CancelSearch(player)`, `FindMatches(tickets, teamSize, now)` (calcul pur). Lobby uniquement. |
 | `UnrankedMMRService` | `GetRating(player, format): (rating, deviation)` (incertitude d'inactivité incluse), `GetTeamRating(players, format): number`, `ApplyResult(result: MatchResult, spec: MatchSpec): boolean` (Unranked seulement, idempotent par `matchId`), `Compute(teamA, teamB, scoreA)` (calcul pur). Jamais exposé au client. |
 | `RankedService` | `IsUnlocked(player): boolean`, `GetRank(player, format): (rankId, division, mmr)` (division 3 = la plus basse), `GetTeamMMR(players, format)`, `RegisterWin(player, result, spec): (counted, reason?)` (règles D-009, appelé par MatchService pour chaque gagnant Unranked), `ApplyResult(result, spec): { [userId]: Change }` (Ranked, idempotent ; `Change` = mmr et rang avant / après pour `MatchSummary`), `RankFromMMR(mmr)`. |
-| `ProgressionService` | `AddXP(player, amount, source)`, `GetLevel(player)`, `LevelUp: Signal(player, newLevel)` |
-| `RewardService` | `GrantMatchRewards(result, spec)`, `GrantLevelRewards(player, level)` |
-| `InventoryService` | `Owns(player, itemId)`, `Grant(player, itemId, source)`, `Equip(player, itemId)`, `GetEquipped(player): { katanaSkin, shurikenSkin, title, effect }` |
-| `ShopService` | `Purchase(player, itemId): (boolean, string?)` |
+| `ProgressionService` | `AddXP(player, amount, source): { levelsGained, coins, items }?` (récompenses de niveau données dans la même mise à jour), `GetLevel(player): (level, xp, xpToNext)`, `XPToNext(level)`, `GetLevelRewards(level)`, `LevelUp: Signal(player, newLevel, rewards)` |
+| `RewardService` | `GrantMatchRewards(result, spec): { [userId]: { xp, coins, levelsGained, items } }` (idempotent, rien si `Aborted`), `ComputeMatchRewards(result, spec, userId)`. Les récompenses de niveau sont dans ProgressionService. |
+| `InventoryService` | `Owns(player, itemId)`, `Grant(player, itemId, source)`, `Equip(player, itemId): (ok, reason?)`, `Unequip(player, slot)`, `GetOwned(player)`, `GetEquipped(player): { katanaSkin, shurikenSkin, title, effect }`, `EquippedChanged: Signal(player, equipped)` |
+| `ShopService` | `Purchase(player, itemId): (boolean, string?)`, `GetCatalog()` (lobby uniquement) |
 
 **Cosmétiques en combat** : Colin lit `InventoryService.GetEquipped(player)` au spawn pour appliquer le skin.
 Le skin ne change **aucune** valeur de gameplay (hitbox, portée, vitesse).
@@ -218,7 +218,9 @@ Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Pa
 ### `Remotes/Progression` (Hugo)
 | Nom | Type | Sens | Arguments | Limite |
 |---|---|---|---|---|
-| `Purchase` | RemoteFunction | C→S | `itemId: string` | 2/s |
+| `Purchase` | RemoteFunction | C→S | `itemId: string` ; renvoie `{ ok, reason? }` | 2/s |
+| `GetCatalog` | RemoteFunction | C→S | — ; renvoie `{ { id, name, type, price, rarity } }` | 2/s |
+| `Unequip` | RemoteEvent | C→S | `slot: "katanaSkin" \| "shurikenSkin" \| "effect" \| "title"` | 4/s |
 | `Equip` | RemoteEvent | C→S | `itemId: string` | 4/s |
 | `SelectClass` | RemoteEvent | C→S | `classId: ClassId` | 2/s (transmis à `ClassService.SetClass`) |
 
