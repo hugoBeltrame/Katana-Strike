@@ -3,6 +3,13 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-021 — Données de Studio séparées des données du vrai jeu
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
+- **Contexte** : bug signalé par Hugo et Colin en jouant dans le navigateur : « Impossible de charger tes données », expulsion. Cause vérifiée : le vrai profil de Hugo était encore verrouillé par une session de test Studio (`studio-…`, 288 s plus tôt). Le vrai jeu respecte ce verrou jusqu'à 330 s, donc il expulse le joueur.
+- **Décision** : en Studio, tous les noms de stockage et de messages reçoivent le suffixe `_Studio` (`PlayerData_v1_Studio`, `ProfilePatches_v1_Studio`, files `mm_*_Studio`, sujets MessagingService, classements `Ranked_Studio_…`). Un playtest ne lit, n'écrit ni ne verrouille plus jamais un vrai profil. `GameConfig.StudioSuffix` donne le suffixe.
+- **Aussi** : `MaxLoadAttempts` passe de 6 à 12 (~50 s) pour laisser au serveur précédent le temps de libérer le verrou après une téléportation (invitation entre serveurs, retour du match).
+- **Conséquences** : les profils de test Studio repartent de zéro, les vrais profils ne sont plus touchés par les tests. Pour tester avec un vrai profil, il faut le jeu publié.
+
 ## D-020 — Jeu en paysage uniquement, version compacte sur téléphone
 - **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05) · Colin : à confirmer pour le HUD de combat
 - **Décision** : `StarterGui.ScreenOrientation = LandscapeSensor` (le mode portrait n'est pas proposé sur mobile : jeu de combat). Menus : sous 500 px de hauteur, `UIKit` prend une référence 900×500 (tout est plus grand), la navigation défile et la page Jouer est resserrée.

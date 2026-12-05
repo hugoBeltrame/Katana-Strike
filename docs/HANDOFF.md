@@ -9,7 +9,7 @@
   MatchService fait (MATCH-001 / 002 en vérification). **Le jeu est jouable de bout en bout en théorie** : prochaine étape INT-001 sur le jeu publié avec 2 comptes.
 - Colin : COMBAT-001 à COMBAT-006 faits (configs, états, cooldowns, dégâts, CombatService + remotes, classes + capacités). ROUND-001 fait : RoundService prêt pour MATCH-001 (Hugo). Test Studio : attribut `KS_StudioTestMatch` sur ServerScriptService + Server and Clients à 2 joueurs. KATANA-001..004, SHURI-001..004, ANTI-001, VFX-001 faits (contrôleurs client : `InputController.Fire` utilisable par le HUD). HUD-001 fait : le HUD s'affiche quand le personnage a `ClassId`. **Pour Hugo** : le menu principal doit être masqué sur le serveur de match, sinon il couvre le HUD. MAP-001 (arène `Dojo`) et MAP-002 (entraînement dans le lobby, `TrainingService` active le combat sur le serveur lobby pour les joueurs sur les socles) faits. MAP-003 : décor du lobby + **StreamingEnabled activé** (Hugo : côté client, utiliser WaitForChild pour les objets du Workspace). COS-001 fait : les modèles sont dans `Assets/Cosmetics/<ItemId>` (pas besoin de `assetPath` dans ItemConfig) ; tout nouvel objet KatanaSkin / ShurikenSkin / Effect doit avoir son modèle à ce nom (sinon arme par défaut).
 - **Colin, 2026-12-05 (animations et katanas)** : ANIM-001 fait, en vérification. Course R15 avec flou (`MovementController`). 9 animations de combat publiées et branchées : sabre, blocage, dash, lancer, triple, recharge, esquive, étourdi, mort. Règles dans D-019. COS-002 : 5 nouveaux katanas 3D dans `Assets/Cosmetics`. Les skins existants changent de modèle, pas d'ItemId. COS-003 fait par Hugo (`skin_katana_or`, 2000 pièces). Le jeu doit être republié pour que tout passe en ligne.
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 48.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 50.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
 ## Ce qui existe dans Studio (côté Hugo)
@@ -49,6 +49,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 ## En attente
 - **D-007** : la place appartient au compte de **Colin** (« lebosseabab ») ; Hugo = « princesse_hugo ». Groupe Roblox commun à décider avant la publication.
 - **Nouvelle saison** : incrémenter `RankConfig.SeasonId` (+ entrée dans `Seasons`) puis publier ; les récompenses et la réinitialisation se font au prochain chargement de chaque profil.
+- **D-021** : en Studio, les données sont séparées du vrai jeu (`PlayerData_v1_Studio`, files `mm_*_Studio`…). Les playtests ne touchent plus les vrais profils.
 - Accès API Studio **activé** : les playtests écrivent dans les vrais profils et les vraies files MemoryStore.
 - **Vérifications sur le jeu publié** (2 comptes) : SOC-002 avec de vrais joueurs, MM-003 téléportation réelle.
 

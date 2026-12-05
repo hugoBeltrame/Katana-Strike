@@ -3,6 +3,7 @@
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
 ## 2026-12-05
+- **Hugo (IA)** · Correctif DATA-001 (bug signalé en jeu) · Expulsion « Impossible de charger tes données » : le vrai profil était verrouillé par une session de test Studio. En Studio, profils, files de patchs, matchmaking, messages et classements utilisent maintenant des noms `_Studio` (D-021) ; `MaxLoadAttempts` 6 → 12. Vérifié : le vrai profil de Hugo n'est plus verrouillé, Studio charge `PlayerData_v1_Studio`. Place v50 (à publier pour l'attente plus longue en jeu).
 - **Hugo (IA)** · COS-003 · `skin_katana_or` (« Lame d'or », Légendaire, 2000 pièces) ajouté à `ItemConfig` : en boutique, achat et équipement testés. Place v48.
 - **Hugo (IA)** · SOC-003 · Invitations d'amis sur un autre serveur : action `InviteFriend` (amis Roblox seulement), message `ks_party_invite`, invitation « autre serveur » côté invité, « Rejoindre » = téléportation vers le serveur du chef (`TeleportOptions.ServerInstanceId`), arrivée attendue par le serveur du chef (`pendingJoins`, 120 s) qui ajoute le joueur au groupe. Client : section « Amis sur d'autres serveurs » (`GetFriendsOnline`).
 - **Hugo (IA)** · UI-001 · Version compacte téléphone : référence 900×500 quand la hauteur est < 500 px, navigation du menu en liste défilante, page Jouer resserrée. `StarterGui.ScreenOrientation = LandscapeSensor` (jeu de combat en paysage, D-020).
