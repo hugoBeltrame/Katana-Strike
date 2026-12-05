@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.2** (v1.1 + matchmaking et MMR caché, D-015). v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.3** (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -139,6 +139,10 @@ tester le combat sans matchmaking. Dans ce cas `MatchService` n'applique aucun r
 | `ClassService.GetAvailableClasses(): { ClassId }` | lu par l'UI de sélection (Hugo) |
 | `StateService.GetState(player): PlayerState` | |
 | `DamageService.GetHealth(player): (number, number)` | PV actuels, PV max |
+| `CombatService.SpawnFighter(player, classId, spawnCFrame, teamId?)` | 4e argument optionnel : empêche le tir ami (D-016) |
+| `CombatService.IsCombatEnabled()`, `GetFighter(player)`, `SendEvent(payload, to?)`, `SendRoundEvent(payload)` | internes au combat (Colin) |
+| `DamageService.GetStats()` / `ResetStats()` | stats par userId, recopiées par RoundService dans `MatchResult.playerStats` |
+| Type `PlayerState` | dans `Shared/Types/GameTypes` |
 
 `CombatService` est appelé par **RoundService** uniquement (côté Hugo, personne n'appelle directement les services de combat,
 sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de classe dans le lobby).
@@ -188,8 +192,8 @@ Aussi : `Net.Function`, `Net.UnreliableEvent`, `Net.OnServerInvoke` (renvoie `ni
 ### `Remotes/Core` (Hugo)
 | Nom | Type | Sens | Arguments | Limite |
 |---|---|---|---|---|
-| `GetInitialState` | RemoteFunction | C→S | — | 2/10 s |
-| `ProfileUpdated` | RemoteEvent | S→C | `{ level, xp, coins, rankedUnlock, ranks }` | — |
+| `GetInitialState` | RemoteFunction | C→S | — ; renvoie le profil public (ci-dessous) ou `nil` si pas encore chargé | 2/s |
+| `ProfileUpdated` | RemoteEvent | S→C | profil public : `{ level, xp, coins, lastClassId, rankedUnlock = { wins, required, unlocked }, stats = { matchesPlayed, wins, losses }, ranked = { [format] = { rankId, division, games } } }` — **jamais de MMR** (ProfileSyncService) | — |
 | `Notify` | RemoteEvent | S→C | `{ kind: string, text: string }` | — |
 
 ### `Remotes/Social` (Hugo)

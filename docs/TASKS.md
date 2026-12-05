@@ -66,10 +66,10 @@
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | À faire | P6 | MATCH-002 |
 | RANK-003 | Saisons et récompenses de fin de saison | Hugo | moyenne | À faire | P6 | RANK-001, PROG-002 |
 | RANK-004 | Classements par format | Hugo | moyenne | À faire | P6 | RANK-001 |
-| UI-001 | Kit UI commun (styles, responsive, manette) | Hugo | haute | En cours | P7 | CORE-002 |
-| UI-002 | Écran de chargement et menu principal | Hugo | haute | En cours | P7 | UI-001 |
-| UI-003 | Interface lobby, groupe et invitations | Hugo | haute | En cours | P7 | UI-001, SOC-002 |
-| UI-004 | Interface de matchmaking | Hugo | haute | En cours | P7 | UI-003, MM-001 |
+| UI-001 | Kit UI commun (styles, responsive, manette) | Hugo | haute | En vérification | P7 | CORE-002 |
+| UI-002 | Écran de chargement et menu principal | Hugo | haute | Terminé | P7 | UI-001 |
+| UI-003 | Interface lobby, groupe et invitations | Hugo | haute | En vérification | P7 | UI-001, SOC-002 |
+| UI-004 | Interface de matchmaking | Hugo | haute | Terminé | P7 | UI-003, MM-001 |
 | UI-005 | Sélection de classe | Hugo | haute | À faire | P7 | UI-001, COMBAT-006 |
 | UI-006 | Profil et statistiques | Hugo | moyenne | À faire | P7 | UI-001, DATA-001 |
 | UI-007 | Interface Ranked (rang, progression, 7/10) | Hugo | moyenne | À faire | P7 | UI-001, RANK-001, RANK-002 |
@@ -224,7 +224,7 @@
 
 #### COMBAT-005 — CombatService et Remotes/Combat
 - **Description** : `SpawnFighter`, `DespawnFighter`, `SetCombatEnabled`, remotes `UseAbility`, `SetBlocking`, `Reload`, `CombatEvent`, `RoundEvent` branchés sur `Net`.
-- **Responsable** : Colin · **Priorité** : critique · **Statut** : Terminé — `ServerScriptService/Combat/CombatService` : `SpawnFighter(player, classId, spawnCFrame, teamId?)`, `DespawnFighter`, `SetCombatEnabled`, `IsCombatEnabled`, `GetFighter`, `SendEvent`, `SendRoundEvent`, signal `FighterDied`. Remotes `Combat/UseAbility` (20/s), `SetBlocking` (10/s), `Reload` (2/s), `CombatEvent`, `RoundEvent` créés via `Net`. Testé en playtest solo (voir journal). Extensions de contrat proposées en D-014
+- **Responsable** : Colin · **Priorité** : critique · **Statut** : Terminé — `ServerScriptService/Combat/CombatService` : `SpawnFighter(player, classId, spawnCFrame, teamId?)`, `DespawnFighter`, `SetCombatEnabled`, `IsCombatEnabled`, `GetFighter`, `SendEvent`, `SendRoundEvent`, signal `FighterDied`. Remotes `Combat/UseAbility` (20/s), `SetBlocking` (10/s), `Reload` (2/s), `CombatEvent`, `RoundEvent` créés via `Net`. Testé en playtest solo (voir journal). Extensions de contrat proposées en D-016 (ex-D-014, acceptée)
 - **Dépendances** : CORE-004, COMBAT-002, COMBAT-003
 - **Dossiers / fichiers** : `ServerScriptService/Combat/CombatService`, `ReplicatedStorage/Remotes/Combat`
 - **Validation** : contrat `API_CONTRACTS.md` §4 et §6 respecté ; remotes invalides ignorés.
@@ -512,7 +512,7 @@
 
 #### UI-001 — Kit UI commun
 - **Description** : styles, couleurs, composants (bouton, panneau, liste, modal), mise à l'échelle PC / mobile / console, navigation à la manette. Colin peut s'en servir pour le HUD (lecture seule).
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En vérification — kit fait (thème, composants, UIScale, sélection manette) ; reste UI-01 / UI-02 : contrôle sur téléphone, tablette et console avec l'émulateur
 - **Dépendances** : CORE-002
 - **Dossiers / fichiers** : `StarterPlayerScripts/UI`, `StarterGui/Menus`
 - **Validation** : rendu correct dans l'émulateur Studio (téléphone, tablette, 1080p, console).
@@ -520,7 +520,7 @@
 
 #### UI-002 — Écran de chargement et menu principal
 - **Description** : Jouer, Classement, Profil, Inventaire, Boutique, Paramètres.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : Terminé — écran de chargement (ReplicatedFirst) + menu principal ; pages Classement, Profil, Inventaire, Boutique, Paramètres en « Bientôt disponible »
 - **Dépendances** : UI-001
 - **Dossiers / fichiers** : `ReplicatedFirst` (proposé), `StarterPlayerScripts/UI/MainMenuController`, `StarterGui/Menus`
 - **Validation** : chaque bouton ouvre le bon écran ; navigation manette.
@@ -528,7 +528,7 @@
 
 #### UI-003 — Lobby, groupe et invitations
 - **Description** : liste des membres, invitations reçues / envoyées, gestion du groupe (chef), choix du mode et du format.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En vérification — page Jouer (mode, format, groupe, invitations) testée seul ; test à 2-3 joueurs à faire avec SOC-002
 - **Dépendances** : UI-001, SOC-002
 - **Dossiers / fichiers** : `UI/LobbyController`, `UI/PartyController`
 - **Validation** : un non-chef ne voit pas les actions de chef ; l'état se met à jour pour tous les membres.
@@ -536,7 +536,7 @@
 
 #### UI-004 — Matchmaking
 - **Description** : bouton de recherche (chef), temps d'attente, annulation, états Trouvé / Téléportation / Erreur.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En cours
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : Terminé — recherche, chrono, annulation testés en playtest
 - **Dépendances** : UI-003, MM-001
 - **Dossiers / fichiers** : `UI/MatchmakingController`
 - **Validation** : affichage conforme à chaque état de `SearchState`.

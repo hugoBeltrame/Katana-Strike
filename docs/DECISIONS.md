@@ -89,6 +89,15 @@
 - **Ordre des tâches (demande de Colin)** : avancer ROUND-001 juste après COMBAT-006 dans `TEAM_ASSIGNMENTS.md` (critique, bloque MATCH-001).
 - **Conséquences** : contrats v1.0 = v0.1 + ces précisions. D-005, D-007, D-009, D-010 : hors combat, Colin laisse Hugo trancher.
 
+## D-017 — Interfaces construites par code
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
+- **Décision** :
+  1. Les menus sont créés **par code** dans `PlayerGui` par les contrôleurs de `StarterPlayerScripts/UI` (pas d'instances posées à la main dans `StarterGui/Menus`, qui reste disponible pour des assets). Avantage : tout est relu et modifié via le MCP, sans risque de désynchronisation.
+  2. Thème et composants uniques dans `UI/UIKit` ; mise en page pensée pour 1280×720 puis `UIScale` (0,5 à 1,6).
+  3. Le menu ne s'affiche pas sur un serveur de match (attribut `KS_ServerRole` sur ReplicatedStorage, posé par ServerService).
+  4. Les pages Classement, Profil, Inventaire, Boutique, Paramètres affichent « Bientôt disponible » en attendant leurs tâches.
+- **Conséquences** : Colin peut utiliser `UIKit` en lecture pour le HUD de combat (`StarterGui/CombatHUD` reste à lui).
+
 ## D-015 — Détails du matchmaking (MM-001 à MM-003)
 - **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
 - **Décision** :
@@ -119,8 +128,9 @@
   4. Les fonctions des services s'appellent **sans `self`** (`DataService.GetData(player)`, `Init()`, `Start()`) ; champ optionnel `Priority` pour l'ordre de chargement dans un dossier.
   5. DataService passe en **mode mémoire** en Studio quand l'accès aux API n'est pas activé : rien n'est sauvegardé, avertissement dans l'Output.
 
-## D-014 — Extensions de l'API de CombatService (Colin)
-- **Date** : 2026-12-05 · **Statut** : Proposée (Colin) — compatible avec le contrat v1.0, à valider par Hugo puis à reporter dans `API_CONTRACTS.md` §4
+## D-016 — Extensions de l'API de CombatService (Colin)
+> Numérotée D-014 par Colin à l'origine ; renumérotée D-016 par Hugo car D-014 existait déjà (règles des groupes).
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05) — reportée dans `API_CONTRACTS.md` §4 (v1.3) ; type `PlayerState` ajouté à `Shared/Types/GameTypes`
 - **Décision proposée** :
   1. `CombatService.SpawnFighter(player, classId, spawnCFrame, teamId: TeamId?)` : 4e argument **optionnel** pour empêcher le tir ami (les appels à 3 arguments restent valides).
   2. Nouvelles méthodes internes au combat : `IsCombatEnabled()`, `GetFighter(player)`, `SendEvent(payload, to?)`, `SendRoundEvent(payload)`.
