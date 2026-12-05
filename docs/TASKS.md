@@ -49,7 +49,7 @@
 | MAP-002 | Arène d'entraînement (tests de combat) | Colin | moyenne | À faire | P3 | CORE-001 |
 | SOC-001 | LobbyService | Hugo | moyenne | Terminé | P4 | DATA-001 |
 | SOC-002 | PartyService (groupes locaux) | Hugo | haute | En vérification | P4 | CORE-004, SOC-001 |
-| SOC-003 | Invitations interserveurs | Hugo | moyenne | À faire | P4 | SOC-002 |
+| SOC-003 | Invitations interserveurs | Hugo | moyenne | En cours | P4 | SOC-002 |
 | MM-001 | Matchmaking : tickets et files MemoryStore | Hugo | critique | Terminé | P4 | SOC-002, CORE-006, CORE-007 |
 | MM-002 | Matchmaking : appariement, élargissement MMR, équipes | Hugo | haute | Terminé | P4 | MM-001, MMR-001 |
 | MM-003 | Matchmaking : réservation et téléportation | Hugo | critique | En vérification | P4 | MM-002 |
@@ -80,7 +80,7 @@
 | HUD-001 | HUD de combat | Colin | haute | Terminé | P7 | COMBAT-005, ROUND-001 |
 | MAP-003 | Lobby visuel | Colin | moyenne | À faire | P7 | CORE-001 |
 | BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
-| TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | À faire | P8 | INT-001 |
+| TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En cours | P8 | INT-001 |
 | TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
 | TEST-003 | Tests de sauvegarde et de déconnexion | Hugo | haute | À faire | P8 | DATA-002, INT-001 |
 
@@ -371,7 +371,7 @@
 
 #### SOC-003 — Invitations interserveurs
 - **Description** : inviter un ami présent sur un autre serveur lobby via MessagingService ; à l'acceptation, téléportation sur le serveur du chef.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En cours
 - **Dépendances** : SOC-002
 - **Dossiers / fichiers** : `ServerScriptService/Social/PartyService`
 - **Validation** : testé sur le jeu publié avec deux comptes sur deux serveurs.
