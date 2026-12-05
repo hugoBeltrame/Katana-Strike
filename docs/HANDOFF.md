@@ -55,7 +55,7 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 | Qui | Tâche |
 |---|---|
 | Hugo | SOC-003 (invitations entre serveurs), vérif. mobile des menus ; INT-001 avec Colin sur le jeu publié ; MATCH-001 dès que ROUND-001 existe ; vérif. mobile des menus |
-| Colin | MAP-001 / MAP-002, puis ANIM-001, BAL-001 |
+| Colin | MAP-002 (entraînement), puis ANIM-001, MAP-003, BAL-001 |
 
 ## Points de vigilance
 - Les tests interserveurs (MemoryStore, MessagingService, téléportation) exigent le jeu publié et plusieurs comptes.
