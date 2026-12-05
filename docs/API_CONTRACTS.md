@@ -242,6 +242,9 @@ Détails des événements ajoutés : `Throw = { userId, mode: "Single" | "Triple
 `ProjectileHit = { id, pos, normal?, victim?, head?, owner }` (impact et zone décidés par le serveur), `Parried = { victim (défenseur), attacker? }`,
 `Ammo = { ammo, max, reloading }`. D-023 : `Slash = { userId, variant: 1..4 }` (numéro du coup du combo, décidé par le serveur),
 `Hit = { victim, attacker?, amount, health, source: "Melee" | "Projectile", head? }`. `DamageService.Damaged` reçoit aussi `info` (5e argument).
+D-026 : remote `Slide` (C→S, `Vector3?` direction unitaire, 3/s) ; événements `Slide = { userId, duration }`,
+`Deflect = { victim, attacker, pos }` (shuriken renvoyé par une parade), `Throw.mode = "Reflect"` pour le projectile renvoyé (pas un lancer) ;
+`DamageService.IsParrying(target, fromPosition): boolean` ; `MovementService.RequestSlide(player, dir?): number`.
 D-024 : `DashHit = { userId, victim?, pos }`, `Vanish = { userId, active, duration? }`, `Inspect = { userId, classId }` ;
 remote `Inspect` (C→S, sans argument, 1/s) ; capacité Shuriken `Vanish` ; `SetSprint` et `AirJump` acceptés aussi hors combat sur un serveur lobby.
 

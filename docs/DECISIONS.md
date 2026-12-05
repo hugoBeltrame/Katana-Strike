@@ -3,6 +3,24 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-026 — Corrections du gameplay : Shuriken rééquilibré, glissade, parade complète, sang à l'écran, poussière, sons
+- **Date** : 2026-12-05 · **Statut** : Acceptée (demande de Hugo) · chantier D-022 (IA de Hugo)
+- **Shuriken** : tir simple 20/50 -> **14 corps / 34 tête**. Triple tir = arme de courte portée : **13 / 26 par shuriken** à moins de
+  10 studs, puis baisse progressive avec la distance parcourue par chaque projectile jusqu'à 25 % à 45 studs ; dispersion 7° -> 10° ;
+  toujours 3 munitions sur 12. Valeurs dans `Shared/Classes/Shuriken` (`ThrowTriple.Falloff`).
+- **Glissade (slide)**, toutes classes, lobby compris : touche C / Ctrl gauche (manette R3), seulement en courant, au sol et à plus de
+  18 studs/s. Le serveur déplace le joueur (16 studs en 0,6 s, ralentissement progressif, arrêt avant les murs), recharge 1,1 s.
+  Valeurs : `CombatConfig.Movement.Slide*`.
+- **Parade** : contre le sabre, 0 dégât et attaquant étourdi **1 s** (oiseaux, choc de lames). Contre un shuriken (chaque projectile du
+  triple tir séparément), 0 dégât et le shuriken est **renvoyé** vers le lanceur avec les mêmes dégâts, sans étourdissement ; un
+  projectile renvoyé ne peut pas être renvoyé à nouveau. Tout est décidé par le serveur (`DamageService.IsParrying`).
+- **Barre de vie supprimée** (HUD et barre Roblox) : bords de l'écran couverts de sang selon la vie perdue (rien à pleine vie),
+  pulsation sous 30 %, flash rouge quand on est touché. Réglages dans `Shared/Config/ScreenEffectsConfig` (intensité, effets réduits,
+  attribut joueur `KS_ReducedEffects`). Le système de vie n'est pas modifié.
+- **Traînées blanches supprimées** : poussière au sol (pas, course, saut, atterrissage, glissade, esquive), couleur prise sur le sol.
+- **Sons** : l'atlas de Hugo n'est pas autorisé pour l'expérience de Colin ; le jeu détecte l'échec et utilise une banque publique
+  (Pro Sound Effects) préchargée. Pour les sons maison : autoriser l'audio 91174464297526 pour l'univers 10781226846.
+
 ## D-025 — Ambiance dynamique de la map (jour/nuit, lune de sang, pluie) et limites invisibles
 - **Date** : 2026-12-05 · **Statut** : Acceptée côté Colin (MAP-005) · **à valider par Hugo** : nouveau fichier `Shared/Config/EnvironmentConfig` dans son dossier Config
 - **Heure commune** : le serveur calcule l'heure à partir de `Workspace:GetServerTimeNow()` (journée de 24 min, réglable). Tous les serveurs (lobby, matchs, entraînement) ont donc la même heure, sans MessagingService.

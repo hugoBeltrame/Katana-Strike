@@ -97,6 +97,7 @@
 | FPS-008 | Shuriken : tir simple / triple tir, chargeur 12, recharge automatique | Hugo | critique | Terminé | P3 | SHURI-003 |
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
+| FPS-013 | Corrections gameplay : Shuriken rééquilibré, glissade, parade complète, sang à l'écran, poussière, marche, costumes, sons | Hugo | haute | En vérification | P3 | FPS-012 |
 | FPS-012 | Projection traversante, invisibilité, mode test Studio, costumes, icônes du HUD, animations du corps complètes, effets, sons v2 | Hugo | haute | En vérification | P3 | FPS-011 |
 | FPS-011 | Qualité : bras samouraï, combo de 4 coups, dégâts par zone, modèle Blender du shuriken, mouvements du corps, sons | Hugo | haute | En vérification | P3 | FPS-001 à FPS-009 |
 
@@ -755,6 +756,16 @@ Date de toutes les tâches : 2026-12-05.
 #### FPS-009 — Projectiles 3D
 - **Description** : modèle 3D de shuriken (Blender), rotation, traînée, vitesse augmentée, impact ; plus de boules.
 - **Statut** : Terminé (modèle détaillé en pièces Roblox dans Assets/VFX/Shuriken et _DefaultShuriken, rotation, traînée, arrêt à l'impact serveur ; triple tir et impacts vérifiés en images) · **Validation** : les projectiles suivent la trajectoire serveur et s'arrêtent sur murs et ennemis.
+
+#### FPS-013 — Corrections et améliorations du gameplay (D-026)
+- **Description** : dégâts du Shuriken réduits, triple tir à courte portée (baisse avec la distance) ; shuriken en main corrigé
+  (normales du modèle Blender) ; glissade ; parade avec posture du corps entier, réaction, renvoi des shurikens et étourdissement 1 s ;
+  barre de vie remplacée par du sang sur les bords de l'écran (`blender/blood_ks.py`, image 95306006866097) ; marche « prête au combat » ;
+  poussière au sol à la place des traînées ; costumes samouraï / ninja refaits ; banque de sons de secours préchargée.
+- **Responsable** : Hugo (IA) · **Statut** : En vérification · **Date** : 2026-12-05
+- **Testé** (Studio, 1 client) : glissade (événement, déplacement, pose vue de l'extérieur, poussière), sang à 25 PV, barre Roblox
+  cachée, costumes de face et de dos, 17/17 sons de secours chargés, console sans erreur.
+- **Reste** : test à 2 clients (renvoi de shuriken, étourdissement, sons spatialisés), permission audio, avis de Hugo sur la marche.
 
 #### FPS-012 — Deuxième passe qualité (D-024)
 - **Description** : bug d'affichage du shuriken (prise en main FPS et 3e personne, couleurs) ; portée du sabre 9,7 ; projection qui traverse et blesse ; invisibilité partielle ; mode test Studio (combat entre joueurs dans le lobby) ; déplacements identiques partout ; animations du corps pour parade, lancers, triple, recharge, inspection, étourdissement ; costumes samouraï / ninja (+ bras FPS ninja) ; icônes du HUD (atlas `blender/icons_ks.py`, image 88969739127454) avec cooldown, touche, effets utilisé / disponible, durée d'invisibilité ; coupes dans l'air, traînée de lame vue par les autres, impacts de lame, shuriken planté dans le décor, éclats d'impact ; 42 sons (atlas 91174464297526).
