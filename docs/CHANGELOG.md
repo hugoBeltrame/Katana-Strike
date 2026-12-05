@@ -3,6 +3,14 @@
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
 ## 2026-12-05
+- **Hugo (IA)** · CORE-001 à CORE-007, DATA-001, DATA-002 · Fondations créées dans Studio (place sauvegardée, version 6) :
+  arborescence complète avec attribut `Owner` (dossiers de Colin créés vides, comme prévu en CORE-001) ;
+  `Shared/Util` (Signal, Trove, Log, RateLimiter, Net) ; `Shared/Types` (GameTypes, PlayerDataTypes) ; `Shared/Config/GameConfig` ;
+  `ServerScriptService/Core` (ServerMain, ServerService, DataService) ; `StarterPlayerScripts/ClientMain`.
+  Tests : 22 tests unitaires OK (utilitaires, validateurs, migration), playtest OK (chargement des services, isolation d'une erreur,
+  DataService en mode mémoire : copie isolée, Update atomique, champs protégés, IncrementStat, DataChanged).
+- **Hugo (IA)** · ORG-003 · Contrats passés en **v1.0** (D-012 intégrée, ajouts D-013). Décisions D-005, D-006, D-008 à D-013 acceptées ;
+  lignes D-008 ajoutées à `CLAUDE.md` §4 ; ROUND-001 avancée après COMBAT-006 dans `TEAM_ASSIGNMENTS.md`.
 - **Colin (IA)** · ORG-003 · Relecture des contrats v0.1 : avis favorable sur D-006, D-008, D-011 ; précisions proposées en D-012 (fin de manche au temps, carte, classe, stats, reconnexion). ORG-003 « En attente » de Hugo.
 - **Hugo (IA)** · ORG-001 · Phase 1 : création de `docs/` (PROJECT_OVERVIEW, ARCHITECTURE, TASKS, TEAM_ASSIGNMENTS,
   API_CONTRACTS v0.1, HANDOFF, CHANGELOG, DECISIONS, TEST_PLAN). Analyse de la place Studio (vierge, aucun script).

@@ -24,14 +24,14 @@
 - **Décision** : `ServerMain` et `ClientMain` découvrent automatiquement les modules des dossiers ; chaque développeur ajoute ses services sans toucher au bootstrap.
 
 ## D-005 — Matchmaking : file MemoryStore + serveur lobby élu
-- **Date** : 2026-12-05 · **Statut** : Proposée
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
 - **Contexte** : le matchmaking doit être global (interserveurs).
 - **Décision** : files `MemoryStoreSortedMap` par mode et format (clé de tri = MMR), un serveur lobby élu par verrou MemoryStore fait l'appariement, fiche du match dans MemoryStore, MessagingService pour prévenir, TeleportService (serveur réservé) pour envoyer. `TeleportData` ne contient que le `matchId`.
 - **Alternatives** : chaque serveur apparie ses propres joueurs (pas global) ; service externe (hors Roblox, refusé).
 - **Conséquences** : tests réels uniquement sur le jeu publié avec plusieurs comptes ; surveiller les quotas MemoryStore.
 
 ## D-006 — Une seule place pour le lobby et les matchs
-- **Date** : 2026-12-05 · **Statut** : Proposée (à trancher par Hugo, contredit la suggestion de CLAUDE.md §10)
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05) · remplace la suggestion de CLAUDE.md §10
 - **Contexte** : CLAUDE.md §10 suggère une place lobby et une place match. Sans Rojo ni Packages, deux places obligent à recopier chaque script à la main dans les deux.
 - **Décision proposée** : une seule place ; les matchs tournent sur des serveurs réservés de cette même place ; `ServerService` détecte le rôle au démarrage et `ServerMain` ne démarre que les services utiles (`RunOn`).
 - **Alternatives** : deux places + Packages Roblox pour partager le code (plus de complexité, mises à jour de packages à publier).
@@ -43,9 +43,10 @@
 - **Contexte** : la place `82701005902580` appartient à un compte utilisateur (« lebosseabab »). Team Create fonctionne avec une place personnelle, mais les revenus, les droits API et la transmission sont plus simples avec un groupe Roblox.
 - **Décision proposée** : garder la place actuelle pour le développement ; envisager un groupe Roblox commun avant la publication publique.
 - **Conséquences** : à vérifier par Hugo : quel compte possède la place, et Colin a-t-il les droits d'édition.
+- **Constat du 2026-12-05** : Team Create est déjà actif (la sauvegarde de la place part en Team Create). Reste ouvert : compte propriétaire et groupe Roblox.
 
 ## D-008 — Dossiers non listés dans CLAUDE.md §4
-- **Date** : 2026-12-05 · **Statut** : Proposée
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05) · lignes ajoutées à `CLAUDE.md` §4
 - **Décision proposée** :
   - `StarterPlayerScripts/ClientMain` → Hugo (bootstrap client)
   - `ReplicatedFirst` (écran de chargement) → Hugo
@@ -56,21 +57,21 @@
 - **Avis de Colin (2026-12-05)** : favorable pour `ServerStorage/Maps`, `Assets/Cosmetics` et `Lighting`.
 
 ## D-009 — Règles anti-abus du déblocage Ranked
-- **Date** : 2026-12-05 · **Statut** : Proposée
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05) · valeurs dans `GameConfig.RankedUnlock`
 - **Décision proposée** : seules comptent les victoires de **match** (pas de manche) Unranked terminées normalement (`reason = "Completed"` ou forfait de l'adversaire après au moins une manche jouée), durée minimale configurable, adversaires réels, et au plus N victoires comptées contre le même adversaire par jour (N dans `GameConfig`).
 - **Conséquences** : `MatchService` transmet `MatchResult` à `RankedService.RegisterWin`.
 
 ## D-010 — Algorithme MMR
-- **Date** : 2026-12-05 · **Statut** : Proposée
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05) · coefficients ajustables pendant RANK-001 / MMR-001
 - **Décision proposée** : MMR caché Unranked de type Glicko simplifié (note 1500, incertitude 350 qui diminue avec les matchs) ; MMR Ranked de type Elo avec gain / perte ajusté par l'écart d'équipe, départ du Ranked à partir du MMR caché Unranked du même format (amorçage doux). Équipes : moyenne des notes des membres, avec un bonus de groupe configurable.
 - **Conséquences** : tous les coefficients dans `GameConfig` / `RankConfig`.
 
 ## D-011 — Contrat MatchService ↔ RoundService
-- **Date** : 2026-12-05 · **Statut** : Proposée · **validée par Colin le 2026-12-05**, en attente de Hugo avec les précisions de D-012
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Colin et Hugo, 2026-12-05) · intégrée dans `API_CONTRACTS.md` v1.0 avec D-012
 - **Décision proposée** : `MatchService` fournit une `MatchSpec` et appelle `RoundService.StartMatch` ; `RoundService` gère toutes les manches et émet `MatchEnded(MatchResult)` une seule fois ; `MatchService` applique les résultats de façon idempotente. Détails : `API_CONTRACTS.md` §3.
 
 ## D-012 — Précisions de Colin sur le contrat MatchService ↔ RoundService (relecture ORG-003)
-- **Date** : 2026-12-05 · **Statut** : Proposée (par Colin, à valider par Hugo puis à reporter dans `API_CONTRACTS.md` v1.0)
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05), les 8 points tels que proposés (reconnexion : réintégration à la manche suivante) · reportée dans `API_CONTRACTS.md` v1.0
 - **Contexte** : relecture de `API_CONTRACTS.md` v0.1 §3, §4, §6 par Colin. Points non définis dans le contrat.
 - **Décision proposée** :
   1. **Fin de manche au temps** (`reason = "Timeout"`) : l'équipe avec le plus de PV restants au total gagne la manche. Égalité parfaite = manche nulle (`winnerTeam = nil`), non comptée, rejouée. Au-delà de `CombatConfig.MaxDrawRounds` manches nulles, match nul (`MatchResult.winnerTeam = nil`, `reason = "Completed"`).
@@ -83,3 +84,12 @@
   8. **`SetBlocking`** sans effet (ignoré, journalisé) pour une classe qui ne bloque pas.
 - **Ordre des tâches (demande de Colin)** : avancer ROUND-001 juste après COMBAT-006 dans `TEAM_ASSIGNMENTS.md` (critique, bloque MATCH-001).
 - **Conséquences** : contrats v1.0 = v0.1 + ces précisions. D-005, D-007, D-009, D-010 : hors combat, Colin laisse Hugo trancher.
+
+## D-013 — Détails d'implémentation des fondations (Phase 2)
+- **Date** : 2026-12-05 · **Statut** : Acceptée (Hugo, 2026-12-05)
+- **Décision** :
+  1. Les Remotes sont créés **par le serveur, à la demande**, via `Net.Event` / `Net.Function` dans `ReplicatedStorage/Remotes/<Catégorie>`. Le client les attend (30 s max). Chaque propriétaire déclare les Remotes de sa catégorie dans ses propres services (Colin : `Combat`).
+  2. Types partagés en deux modules : `Shared/Types/GameTypes` (match, groupe, ticket, énumérations) et `Shared/Types/PlayerDataTypes` (profil).
+  3. `ServerService` expose `GetPrivateServerId()` au lieu de `GetMatchId()` : `MatchService` retrouve le `matchId` dans MemoryStore à partir de cet identifiant (le client ne fournit jamais le `matchId`).
+  4. Les fonctions des services s'appellent **sans `self`** (`DataService.GetData(player)`, `Init()`, `Start()`) ; champ optionnel `Priority` pour l'ordre de chargement dans un dossier.
+  5. DataService passe en **mode mémoire** en Studio quand l'accès aux API n'est pas activé : rien n'est sauvegardé, avertissement dans l'Output.

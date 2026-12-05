@@ -115,4 +115,8 @@
 ## Journal des exécutions
 | Date | Test | Qui | Résultat | Notes |
 |---|---|---|---|---|
-| — | — | — | — | Aucun test exécuté : Phase 1 (organisation) uniquement. |
+| 2026-12-05 | CORE-003/004 unitaires (Signal, Trove, RateLimiter, 13 validateurs Net, GameConfig gelée) | Hugo (IA) | OK 20/20 | `execute_luau` en mode Edit |
+| 2026-12-05 | DATA-04 migration d'un profil incomplet + refus d'une version future | Hugo (IA) | OK | `DataService._migrate` |
+| 2026-12-05 | CORE-002 playtest : chargement des services, module en erreur isolé, ClientMain | Hugo (IA) | OK | modules de test supprimés ensuite |
+| 2026-12-05 | DATA-001 en mode mémoire : copie isolée, Update atomique, `version`/`meta` protégés, IncrementStat, DataChanged | Hugo (IA) | OK | vrai DataStore **non testé** : accès API désactivé en Studio |
+| — | DATA-01 à DATA-03, DATA-05 avec le vrai DataStore | — | Non exécuté | en attente de l'activation de « Enable Studio Access to API Services » |

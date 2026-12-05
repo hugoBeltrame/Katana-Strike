@@ -73,6 +73,11 @@ Hugo valide les changements d'architecture et de contrats. Colin valide tout ce 
 | `StarterGui/Menus` | Hugo |
 | `StarterGui/CombatHUD` | Colin |
 | `Workspace` (cartes, lobby visuel, éclairage) | Colin |
+| `StarterPlayer/StarterPlayerScripts/ClientMain` (démarrage client) | Hugo |
+| `ReplicatedFirst` (écran de chargement) | Hugo |
+| `ServerStorage/Maps` (arènes de match) | Colin |
+| `ReplicatedStorage/Assets/Cosmetics` (modèles de skins, rangés par ItemId) | Colin |
+| `Lighting` | Colin |
 
 Point de contact principal : **RoundService (Colin) ↔ MatchService (Hugo)**. Le contrat entre les deux
 (début de manche, fin de manche, vainqueur, fin de match) est défini en priorité dans `API_CONTRACTS.md`.

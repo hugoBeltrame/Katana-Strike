@@ -4,35 +4,45 @@
 > Dernière mise à jour : 2026-12-05 par Hugo (IA)
 
 ## Où en est le projet
-- **Phase en cours** : P1 Organisation, documentation rédigée, **en attente de validation par Hugo** (ORG-001 « En vérification »).
-- **Aucun script n'existe** et aucun ne doit être créé avant la validation.
-- Place Studio : `82701005902580` (univers `10781226846`), vierge : Baseplate, SpawnLocation, éclairage par défaut.
+- **Phase 1 terminée** (organisation validée par Hugo, contrats **v1.0**).
+- **Phase 2 (fondations) : socle de Hugo terminé.** Colin peut démarrer COMBAT-001 puis COMBAT-002 à COMBAT-006.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 6.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
-## Décisions prises
-- 2 développeurs : Hugo (systèmes, données, menus) et Colin (gameplay, combat, visuel, map). Voir D-001.
-- Pas de Rojo : scripts dans Studio via MCP + Team Create, propriété des dossiers (D-002).
-- Serveur autoritaire, seul DataService touche aux DataStores, valeurs dans les Config (D-003).
-- Services `Init` / `Start` chargés par un bootstrap par côté (D-004).
+## Ce qui existe dans Studio
+| Élément | Rôle |
+|---|---|
+| `ServerScriptService/Core/ServerMain` | démarrage serveur : charge les ModuleScripts de premier niveau de Core, Social, Competitive, Progression, Combat ; `Init()` puis `Start()` |
+| `ServerScriptService/Core/ServerService` | rôle Lobby / Match / Studio, `ShouldRun`, `OnShutdown` (BindToClose unique) |
+| `ServerScriptService/Core/DataService` | profils joueurs (UpdateAsync, verrou de session, autosave, migrations). **Mode mémoire en Studio** tant que l'accès API est désactivé |
+| `StarterPlayerScripts/ClientMain` | démarrage client : charge `UI/*` puis `Combat/*` |
+| `ReplicatedStorage/Shared/Util` | `Signal`, `Trove`, `Log`, `RateLimiter`, `Net` (Remotes + validation + rate limit) |
+| `ReplicatedStorage/Shared/Types` | `GameTypes`, `PlayerDataTypes` |
+| `ReplicatedStorage/Shared/Config/GameConfig` | formats, BO3/BO5, déblocage Ranked, matchmaking, données |
+| Dossiers vides avec attribut `Owner` | Social, Competitive, Progression, Combat (+ Abilities), Shared/Classes, Remotes/*, Assets/*, UI, Combat client, Menus, CombatHUD, ServerStorage/Maps |
 
-## Décisions en attente (à trancher en ORG-003)
-- D-005 matchmaking MemoryStore + serveur élu
-- D-006 **une seule place** lobby + match (contredit la suggestion de CLAUDE.md §10)
-- D-007 propriétaire de l'expérience (compte perso ou groupe)
-- D-008 dossiers non listés dans CLAUDE.md (ClientMain, ReplicatedFirst, ServerStorage/Maps, Assets/Cosmetics, Lighting)
-- D-009 règles anti-abus du déblocage Ranked
-- D-010 algorithme MMR
-- D-011 contrat MatchService ↔ RoundService : **validé par Colin**, avec les précisions de **D-012** à valider par Hugo
+**Pour écrire un service** : ModuleScript dans son dossier qui retourne `{ RunOn = "Any", Priority = 100, Init = function() end, Start = function() end }`,
+fonctions appelées sans `self`. Remotes : `Net.Event("Combat", "Nom")` + `Net.OnServerEvent(remote, { rate = {n, s}, args = {...} }, handler)`.
+Exemple complet dans `API_CONTRACTS.md` §6.
+
+## Décisions prises
+- D-001 2 développeurs · D-002 pas de Rojo · D-003 serveur autoritaire, un seul DataService · D-004 bootstrap par côté
+- D-005 matchmaking MemoryStore + serveur élu · D-006 **une seule place** lobby + match · D-008 propriétaires des dossiers ajoutés à CLAUDE.md
+- D-009 anti-abus du déblocage Ranked · D-010 MMR (Glicko simplifié caché, Elo Ranked) · D-011 / D-012 contrat MatchService ↔ RoundService
+- D-013 détails des fondations (Remotes créés par le serveur, types, `GetPrivateServerId`, appels sans `self`, mode mémoire)
+
+## En attente
+- **D-007** : quel compte possède la place, faut-il un groupe Roblox (Hugo).
+- **ORG-002** (Hugo, action manuelle) : activer « Enable Studio Access to API Services » (Game Settings > Security) et confirmer que Colin a l'accès Team Create.
+- **DATA-001 / DATA-002** « En vérification » : à retester avec le vrai DataStore après l'activation de l'accès API.
 
 ## Prochaines tâches
 | Qui | Tâche |
 |---|---|
-| Hugo | Valider l'organisation (ORG-001), Team Create + accès Colin + API Services (ORG-002) |
-| Hugo + Colin | Relire les contrats et trancher les décisions (ORG-003) |
-| Hugo | CORE-001 arborescence, CORE-002 bootstrap, CORE-003/004 utilitaires et Net, DATA-001 |
-| Colin | COMBAT-001 configs (dès CORE-001), MAP-002 arène d'entraînement, puis StateService / CooldownService |
+| Hugo | ORG-002 (API Services), puis SOC-001, SOC-002, MMR-001, MM-001… ; en parallèle UI-001 |
+| Colin | COMBAT-001 → COMBAT-002 → COMBAT-003 → COMBAT-004 → COMBAT-005 → COMBAT-006 → ROUND-001 ; MAP-002 |
 
 ## Points de vigilance
 - Les tests interserveurs (MemoryStore, MessagingService, téléportation) exigent le jeu publié et plusieurs comptes.
-- Activer « Enable Studio Access to API Services » avant DATA-001.
+- `require` depuis la barre de commande ou `execute_luau` crée une autre instance des modules : pour tester un service en jeu, passer par un Script de test temporaire (le supprimer ensuite).
 - Team Create : valider ses brouillons de scripts à la fin de chaque session.

@@ -1,6 +1,6 @@
 # TASKS — Katana Strike
 
-> Dernière mise à jour du fichier : 2026-12-05
+> Dernière mise à jour du fichier : 2026-12-05 (fin des fondations CORE)
 > **Avant de commencer une tâche** : `git pull`, vérifier les dépendances, passer le statut à « En cours », commit + push.
 > **Après** : tester, passer à « En vérification » ou « Terminé », mettre à jour la date, `CHANGELOG.md`, et `HANDOFF.md` si important.
 
@@ -15,18 +15,18 @@
 
 | ID | Tâche | Resp. | Prio. | Statut | Phase | Dépend de |
 |---|---|---|---|---|---|---|
-| ORG-001 | Organisation et documentation Phase 1 | Hugo | critique | En vérification | P1 | — |
-| ORG-002 | Team Create, accès Colin, API Services | Hugo | critique | À faire | P1 | — |
-| ORG-003 | Validation des contrats v0.1 et des décisions ouvertes | Hugo + Colin | critique | En attente | P1 | ORG-001 |
-| CORE-001 | Arborescence des dossiers dans Studio | Hugo | critique | À faire | P2 | ORG-003 |
-| CORE-002 | Scripts de démarrage ServerMain et ClientMain | Hugo | critique | À faire | P2 | CORE-001 |
-| CORE-003 | Utilitaires Signal, Trove, Log | Hugo | critique | À faire | P2 | CORE-001 |
-| CORE-004 | Net (Remotes sécurisés) et RateLimiter | Hugo | critique | À faire | P2 | CORE-003 |
-| CORE-005 | Types partagés v1 | Hugo | haute | À faire | P2 | CORE-001 |
-| CORE-006 | GameConfig | Hugo | haute | À faire | P2 | CORE-001 |
-| CORE-007 | ServerService (rôle du serveur) | Hugo | haute | À faire | P2 | CORE-002 |
-| DATA-001 | DataService : chargement, sauvegarde, session lock | Hugo | critique | À faire | P2 | CORE-002, CORE-005, ORG-002 |
-| DATA-002 | DataService : versions, migration, tests de perte | Hugo | haute | À faire | P2 | DATA-001 |
+| ORG-001 | Organisation et documentation Phase 1 | Hugo | critique | Terminé | P1 | — |
+| ORG-002 | Team Create, accès Colin, API Services | Hugo | critique | En cours | P1 | — |
+| ORG-003 | Validation des contrats v0.1 et des décisions ouvertes | Hugo + Colin | critique | Terminé | P1 | ORG-001 |
+| CORE-001 | Arborescence des dossiers dans Studio | Hugo | critique | Terminé | P2 | ORG-003 |
+| CORE-002 | Scripts de démarrage ServerMain et ClientMain | Hugo | critique | Terminé | P2 | CORE-001 |
+| CORE-003 | Utilitaires Signal, Trove, Log | Hugo | critique | Terminé | P2 | CORE-001 |
+| CORE-004 | Net (Remotes sécurisés) et RateLimiter | Hugo | critique | Terminé | P2 | CORE-003 |
+| CORE-005 | Types partagés v1 | Hugo | haute | Terminé | P2 | CORE-001 |
+| CORE-006 | GameConfig | Hugo | haute | Terminé | P2 | CORE-001 |
+| CORE-007 | ServerService (rôle du serveur) | Hugo | haute | Terminé | P2 | CORE-002 |
+| DATA-001 | DataService : chargement, sauvegarde, session lock | Hugo | critique | En vérification | P2 | CORE-002, CORE-005, ORG-002 |
+| DATA-002 | DataService : versions, migration, tests de perte | Hugo | haute | En vérification | P2 | DATA-001 |
 | COMBAT-001 | CombatConfig, ClassRegistry, configs Katana / Shuriken | Colin | critique | À faire | P2 | CORE-001 |
 | COMBAT-002 | StateService (machine à états) | Colin | critique | À faire | P3 | CORE-002, COMBAT-001 |
 | COMBAT-003 | CooldownService | Colin | critique | À faire | P3 | CORE-002, COMBAT-001 |
@@ -91,7 +91,7 @@
 
 #### ORG-001 — Organisation et documentation Phase 1
 - **Description** : analyser la place et le dépôt, créer les 9 fichiers de `docs/`, l'architecture, les contrats, la répartition, le plan de test.
-- **Responsable** : Hugo (rédigé par son IA) · **Priorité** : critique · **Statut** : En vérification
+- **Responsable** : Hugo (rédigé par son IA) · **Priorité** : critique · **Statut** : Terminé (validé par Hugo le 2026-12-05)
 - **Dépendances** : —
 - **Dossiers / fichiers** : `docs/*`
 - **Validation** : Hugo valide l'organisation ; Colin a lu `CLAUDE.md`, `TEAM_ASSIGNMENTS.md` et `API_CONTRACTS.md`.
@@ -100,7 +100,7 @@
 #### ORG-002 — Team Create, accès Colin, API Services
 - **Description** : activer Team Create sur la place, donner à Colin les droits d'édition, activer « Enable Studio Access to API Services »
   (DataStores en Studio), vérifier que le MCP Studio fonctionne chez les deux développeurs. Décider du propriétaire de l'expérience (D-007).
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En cours — Team Create déjà actif ; reste à confirmer l'accès de Colin et à activer « Enable Studio Access to API Services » (action manuelle de Hugo dans Game Settings > Security)
 - **Dépendances** : —
 - **Dossiers / fichiers** : paramètres du jeu (Game Settings), `docs/DECISIONS.md`
 - **Validation** : Colin voit la place en Team Create et peut créer un script de test dans un dossier à lui ; un `DataStore:GetAsync` en Studio ne renvoie pas d'erreur d'accès.
@@ -108,7 +108,7 @@
 
 #### ORG-003 — Validation des contrats v0.1 et des décisions ouvertes
 - **Description** : relire ensemble `API_CONTRACTS.md` (surtout MatchService ↔ RoundService) et trancher les décisions « Proposée » de `DECISIONS.md`.
-- **Responsable** : Hugo + Colin · **Priorité** : critique · **Statut** : En attente — relecture de Colin terminée (avis dans `DECISIONS.md` D-006, D-008, D-011, précisions en D-012) ; attend la validation de Hugo et le passage des contrats en v1.0
+- **Responsable** : Hugo + Colin · **Priorité** : critique · **Statut** : Terminé — contrats v1.0 ; D-005, D-006, D-008 à D-013 acceptées ; D-007 reste ouverte (compte propriétaire / groupe)
 - **Dépendances** : ORG-001
 - **Dossiers / fichiers** : `docs/API_CONTRACTS.md`, `docs/DECISIONS.md`
 - **Validation** : contrats passés en v1.0, décisions D-005 à D-010 au statut « Acceptée » ou « Refusée ».
@@ -118,7 +118,7 @@
 
 #### CORE-001 — Arborescence des dossiers dans Studio
 - **Description** : créer tous les dossiers vides de `ARCHITECTURE.md` section 4 (y compris ceux de Colin, une seule fois, avec son accord), avec un attribut `Owner` (`Hugo` / `Colin`) sur chaque dossier racine.
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : Terminé
 - **Dépendances** : ORG-003
 - **Dossiers / fichiers** : tous les dossiers racine de `ARCHITECTURE.md` §4
 - **Validation** : l'arborescence dans Studio correspond exactement au document ; aucun script créé.
@@ -126,7 +126,7 @@
 
 #### CORE-002 — Scripts de démarrage ServerMain et ClientMain
 - **Description** : `ServerMain` charge automatiquement les ModuleScripts de `Core`, `Social`, `Competitive`, `Progression`, `Combat`, appelle `Init` puis `Start`, respecte `RunOn`, isole les erreurs. `ClientMain` fait de même pour `StarterPlayerScripts/UI` et `/Combat`.
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : Terminé
 - **Dépendances** : CORE-001
 - **Dossiers / fichiers** : `ServerScriptService/Core/ServerMain`, `StarterPlayerScripts/ClientMain`
 - **Validation** : un module de test vide dans chaque dossier est chargé (log `Init`/`Start` dans l'Output) ; un module qui lève une erreur n'empêche pas les autres de démarrer.
@@ -134,7 +134,7 @@
 
 #### CORE-003 — Utilitaires Signal, Trove, Log
 - **Description** : `Signal` (Connect, Once, Fire, Wait, DisconnectAll), `Trove` (nettoyage des connexions et instances), `Log` (niveaux, préfixe du service).
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : Terminé
 - **Dépendances** : CORE-001
 - **Dossiers / fichiers** : `ReplicatedStorage/Shared/Util`
 - **Validation** : tests manuels en Studio (connexion, déconnexion, nettoyage) sans erreur ; `--!strict` sans avertissement.
@@ -142,7 +142,7 @@
 
 #### CORE-004 — Net (Remotes sécurisés) et RateLimiter
 - **Description** : helper serveur `Net.OnServerEvent(remote, schema, limit, handler)` qui vérifie types, bornes (longueur de chaîne, vecteurs finis et unitaires), joueur valide, et rate limit par joueur ; journalise et ignore les appels invalides.
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : Terminé
 - **Dépendances** : CORE-003
 - **Dossiers / fichiers** : `ReplicatedStorage/Shared/Util/Net`, `ReplicatedStorage/Shared/Util/RateLimiter`
 - **Validation** : un appel avec un mauvais type, un NaN, une chaîne trop longue ou au-delà de la limite est rejeté sans erreur serveur.
@@ -150,7 +150,7 @@
 
 #### CORE-005 — Types partagés v1
 - **Description** : `MatchSpec`, `MatchPlayer`, `MatchResult`, `RoundResult`, `PlayerData`, `Party`, `Ticket`, énumérations Mode / Format / ClassId / TeamId.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : Terminé
 - **Dépendances** : CORE-001
 - **Dossiers / fichiers** : `ReplicatedStorage/Shared/Types`
 - **Validation** : types identiques à `API_CONTRACTS.md` §1 ; Colin les importe sans erreur.
@@ -158,7 +158,7 @@
 
 #### CORE-006 — GameConfig
 - **Description** : formats, `RoundsToWin`, `RankedUnlockWins = 10`, paramètres du matchmaking, délais de téléportation et d'attente des joueurs.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : Terminé
 - **Dépendances** : CORE-001
 - **Dossiers / fichiers** : `ReplicatedStorage/Shared/Config/GameConfig`
 - **Validation** : aucune de ces valeurs n'apparaît en dur ailleurs (recherche dans les scripts).
@@ -166,7 +166,7 @@
 
 #### CORE-007 — ServerService (rôle du serveur)
 - **Description** : détecter Lobby / Match / Studio, exposer `GetRole`, `GetMatchId`, `IsStudio` ; arrêt propre (`BindToClose`) coordonné avec DataService.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : Terminé
 - **Dépendances** : CORE-002
 - **Dossiers / fichiers** : `ServerScriptService/Core/ServerService`
 - **Validation** : en Studio le rôle vaut `Studio` ; sur un serveur réservé publié il vaut `Match` avec le bon `matchId`.
@@ -174,7 +174,7 @@
 
 #### DATA-001 — DataService : chargement, sauvegarde, session lock
 - **Description** : profil par défaut, chargement avec `UpdateAsync` + session lock, `pcall` + nouvelles tentatives avec attente croissante, sauvegarde auto, à `PlayerRemoving` et `BindToClose`, API de `API_CONTRACTS.md` §2.
-- **Responsable** : Hugo · **Priorité** : critique · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : critique · **Statut** : En vérification — testé en mode mémoire (Studio sans accès API) ; reste à tester avec le vrai DataStore une fois l'accès API activé (TEST_PLAN DATA-01 à DATA-03)
 - **Dépendances** : CORE-002, CORE-005, ORG-002
 - **Dossiers / fichiers** : `ServerScriptService/Core/DataService`
 - **Validation** : données conservées après déconnexion / reconnexion en Studio ; un second serveur qui ouvre le même profil attend la libération du verrou ; aucune perte en arrêtant le playtest brutalement.
@@ -182,7 +182,7 @@
 
 #### DATA-002 — DataService : versions, migration, tests de perte
 - **Description** : champ `version`, fonctions de migration v1 → vN, remplissage des champs manquants, journalisation des échecs.
-- **Responsable** : Hugo · **Priorité** : haute · **Statut** : À faire
+- **Responsable** : Hugo · **Priorité** : haute · **Statut** : En vérification — migration et refus de version future testés ; test d'erreur DataStore réelle à faire avec l'accès API
 - **Dépendances** : DATA-001
 - **Dossiers / fichiers** : `ServerScriptService/Core/DataService`
 - **Validation** : un profil v1 incomplet est migré sans perte ; cas d'erreur DataStore simulé correctement géré.

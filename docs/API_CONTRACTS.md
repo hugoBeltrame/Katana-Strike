@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-05 · Version des contrats : **v0.1 (proposition, en attente de validation)**
+> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.0** (v0.1 + D-012 + D-013, validée par Hugo et Colin)
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -10,7 +10,8 @@ Notation : `Service.Method(arg: Type): Retour`. Les signaux sont des objets `Sig
 ---
 
 ## 0. Conventions communes
-- Chaque service serveur est un ModuleScript qui retourne une table avec `Init()`, `Start()`, et optionnellement `RunOn`.
+- Chaque service serveur est un ModuleScript qui retourne une table avec `Init()`, `Start()`, et optionnellement `RunOn` et `Priority`.
+  Les fonctions s'appellent **sans `self`** : `DataService.GetData(player)` (D-013).
 - Accès à un autre service : `local DataService = require(path.to.DataService)` dans `Init()`, jamais d'appel avant `Start()`.
 - Identifiants : `ClassId = "Katana" | "Shuriken"`, `Mode = "Unranked" | "Ranked"`, `Format = "1v1" | "2v2" | "3v3"`,
   `TeamId = "A" | "B"`, `ItemId = string` (ex. `"skin_katana_crimson"`), `MatchId = string` (GUID).
@@ -19,6 +20,8 @@ Notation : `Service.Method(arg: Type): Retour`. Les signaux sont des objets `Sig
 ---
 
 ## 1. Types partagés (`ReplicatedStorage/Shared/Types`, propriétaire Hugo)
+Modules : `GameTypes` (ci-dessous + `Party`, `Ticket`, `MatchState`, `ServerRole`) et `PlayerDataTypes` (profil, §2).
+Usage : `local GameTypes = require(ReplicatedStorage.Shared.Types.GameTypes)` puis `type MatchSpec = GameTypes.MatchSpec`.
 ```lua
 export type MatchPlayer = { userId: number, teamId: TeamId, classId: ClassId?, partyId: string? }
 export type MatchSpec = {
@@ -47,13 +50,16 @@ Seul module qui lit et écrit les DataStores.
 
 | Méthode / signal | Description |
 |---|---|
-| `ProfileLoaded: Signal(player, data)` | profil chargé et verrouillé pour ce serveur |
+| `ProfileLoaded: Signal(player, data)` | profil chargé et verrouillé pour ce serveur (`data` = copie) |
 | `ProfileReleasing: Signal(player)` | juste avant la sauvegarde finale |
-| `GetData(player): PlayerData?` | **lecture seule** (copie gelée) ; `nil` si pas encore chargé |
-| `WaitForData(player, timeout?): PlayerData?` | attend le chargement |
-| `Update(player, mutator: (data) -> ()): boolean` | modifie le profil en mémoire ; marque « à sauvegarder » |
-| `IncrementStat(player, key: string, amount: number)` | raccourci pour `stats` |
+| `DataChanged: Signal(player, data)` | après chaque `Update` réussi (`data` = copie) |
+| `GetData(player): PlayerData?` | **copie** à lire seulement (la modifier ne change rien) ; `nil` si pas encore chargé |
+| `WaitForData(player, timeout?): PlayerData?` | attend le chargement (30 s par défaut) |
+| `IsLoaded(player): boolean` | |
+| `Update(player, mutator: (data) -> ()): boolean` | `mutator` modifie une copie, appliquée seulement s'il ne lève pas d'erreur ; `version` et `meta` sont protégés |
+| `IncrementStat(player, key: string, amount: number): boolean` | raccourci pour `stats` ; clé inconnue = refus |
 | `ForceSave(player): boolean` | sauvegarde immédiate (fin de match, achat) |
+| `IsMemoryOnly(): boolean` | `true` en Studio sans accès aux API (rien n'est sauvegardé) |
 
 Schéma `PlayerData` v1 :
 ```lua
@@ -82,13 +88,29 @@ C'est le **point de contact principal** entre les deux périmètres.
 |---|---|
 | `StartMatch(spec: MatchSpec): (boolean, string?)` | lance le match ; refuse si un match est déjà en cours |
 | `AbortMatch(reason: string)` | arrête proprement (serveur qui ferme, trop de joueurs absents) ; déclenche `MatchEnded` avec `reason = "Aborted"` |
-| `GetMatchState(): { phase: "Waiting" \| "Countdown" \| "Fighting" \| "RoundEnd" \| "Ended", round: number, score: {A: number, B: number} }` | état courant |
+| `GetMatchState(): { phase: "Waiting" \| "Countdown" \| "Fighting" \| "RoundEnd" \| "Ended", round: number, score: {A: number, B: number}, countdown: number? }` | état courant |
+| `GetAvailableMaps(): { string }` | cartes de `ServerStorage/Maps` utilisables ; MatchService choisit le `mapId` |
 | `RoundStarted: Signal(roundNumber: number)` | |
 | `RoundEnded: Signal(result: RoundResult)` | |
 | `MatchEnded: Signal(result: MatchResult)` | **une seule fois par match** |
 
 Règles côté Colin : `roundsToWin` vient de la `MatchSpec` (jamais recalculé), un joueur qui quitte = éliminé pour la manche en cours ;
 si une équipe n'a plus aucun joueur connecté, victoire par forfait de l'autre équipe (`reason = "Forfeit"`).
+
+Précisions v1.0 (D-012) :
+1. **Fin de manche au temps** (`Timeout`) : l'équipe avec le plus de PV restants au total gagne. Égalité parfaite = manche nulle
+   (`winnerTeam = nil`), non comptée, rejouée. Au-delà de `CombatConfig.MaxDrawRounds` manches nulles : match nul
+   (`MatchResult.winnerTeam = nil`, `reason = "Completed"`).
+2. **Carte** : RoundService clone `ServerStorage/Maps/<mapId>` au `StartMatch`, lit les points d'apparition (attributs `TeamId`, `Slot`)
+   et appelle `CombatService.SpawnFighter`. `mapId` nil ou inconnu → carte par défaut de `CombatConfig`.
+3. **Classe** : MatchService remplit `MatchPlayer.classId` avec `lastClassId` du profil ; si `nil`, RoundService prend
+   `ClassService.GetClass(player)`, sinon `CombatConfig.DefaultClass`. En match, changement de classe seulement en phase `RoundEnd`.
+4. **Statistiques** : DamageService compte `damageDealt` (dégâts réellement infligés, hors part bloquée), `kills`, `deaths` ;
+   RoundService les recopie dans `MatchResult.playerStats`.
+5. **Reconnexion** : un joueur attendu (`MatchService.IsExpectedPlayer`) qui revient pendant le match réintègre son équipe
+   à la manche suivante (MatchService garde le code d'accès du serveur réservé dans MemoryStore pour le renvoyer).
+6. `AbortMatch` n'émet `MatchEnded` que si le match n'est pas déjà terminé.
+7. `RunOn` : RoundService `"Match"` (démarre aussi en Studio) ; les autres services de combat `"Any"` (arène d'entraînement du lobby).
 
 ### MatchService (Hugo) expose
 | Méthode / signal | Description |
@@ -126,7 +148,7 @@ sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de class
 ## 5. Services Hugo appelés par d'autres
 | Service | API publique |
 |---|---|
-| `ServerService` | `GetRole(): "Lobby" \| "Match" \| "Studio"`, `GetMatchId(): MatchId?`, `IsStudio(): boolean` |
+| `ServerService` | `GetRole(): "Lobby" \| "Match" \| "Studio"`, `GetPrivateServerId(): string?`, `IsStudio(): boolean`, `ShouldRun(runOn): boolean`, `OnShutdown(fn)` (appelé dans l'unique `BindToClose`), `IsShuttingDown(): boolean`. En Studio, l'attribut `KS_ForceRole` (`"Lobby"`/`"Match"`) sur ServerScriptService force un rôle. |
 | `PartyService` | `GetParty(player): Party?`, `IsLeader(player): boolean`, `PartyChanged: Signal(partyId)` |
 | `LobbyService` | `IsAvailable(player): boolean`, `SetBusy(player, reason?)` |
 | `MatchmakingService` | `IsSearching(player): boolean`, `CancelSearch(player)` |
@@ -145,6 +167,23 @@ Le skin ne change **aucune** valeur de gameplay (hitbox, portée, vitesse).
 ## 6. Remotes
 Tous les remotes serveur passent par `Shared/Util/Net` (validation des types, bornes, rate limit). Colonnes : nom, type,
 direction, arguments, limite de fréquence.
+
+Utilisation de `Net` (D-013) :
+```lua
+local Net = require(ReplicatedStorage.Shared.Util.Net)
+local T = Net.T
+-- serveur : crée le Remote s'il n'existe pas, puis branche un handler protégé
+local useAbility = Net.Event("Combat", "UseAbility")
+Net.OnServerEvent(useAbility, {
+	rate = { 20, 1 }, -- 20 appels par seconde et par joueur
+	args = { T.string(32), T.optional(T.table({ dir = T.optional(T.unitVector3()), aim = T.optional(T.unitVector3()) })) },
+}, function(player, abilityId, payload) end)
+-- client : attend le Remote créé par le serveur
+Net.Event("Combat", "UseAbility"):FireServer("Slash", {})
+```
+Validateurs : `T.any`, `T.boolean`, `T.string(max)`, `T.number(min, max)`, `T.integer(min, max)`, `T.vector3(maxMag)`,
+`T.unitVector3`, `T.enum(list)`, `T.optional(v)`, `T.table(shape?, maxKeys?)`, `T.userId`. Trop d'arguments = refus.
+Aussi : `Net.Function`, `Net.UnreliableEvent`, `Net.OnServerInvoke` (renvoie `nil` si refus), `Net.FireClients(remote, players, ...)`.
 
 ### `Remotes/Core` (Hugo)
 | Nom | Type | Sens | Arguments | Limite |
@@ -180,7 +219,7 @@ direction, arguments, limite de fréquence.
 | Nom | Type | Sens | Arguments | Limite |
 |---|---|---|---|---|
 | `UseAbility` | RemoteEvent | C→S | `abilityId: string`, `payload: { dir: Vector3?, aim: Vector3? }` (vecteurs unitaires, bornés) | 20/s |
-| `SetBlocking` | RemoteEvent | C→S | `active: boolean` | 10/s |
+| `SetBlocking` | RemoteEvent | C→S | `active: boolean` (ignoré et journalisé pour une classe qui ne bloque pas) | 10/s |
 | `Reload` | RemoteEvent | C→S | — | 2/s |
 | `CombatEvent` | RemoteEvent | S→C | `{ kind: "Hit" \| "Blocked" \| "Dodge" \| "Dash" \| "Throw" \| "Death" \| "StateChanged" \| "Ammo" \| "Cooldown", ... }` | — |
 | `RoundEvent` | RemoteEvent | S→C | `{ phase, round, score, countdown? }` | — |
