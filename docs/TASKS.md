@@ -43,7 +43,7 @@
 | SHURI-004 | Shuriken : esquive courte | Colin | haute | Terminé | P3 | KATANA-003 |
 | ANTI-001 | Contrôle serveur des déplacements spéciaux | Colin | haute | Terminé | P3 | COMBAT-005 |
 | ROUND-001 | RoundService BO3 / BO5 + mode test Studio | Colin | critique | Terminé | P3 | COMBAT-005, CORE-005 |
-| ANIM-001 | Animations des deux classes | Colin | moyenne | À faire | P3 | COMBAT-006 |
+| ANIM-001 | Animations des deux classes | Colin | moyenne | En cours | P3 | COMBAT-006 |
 | VFX-001 | Contrôleurs client combat (entrées, animations, effets) | Colin | haute | Terminé | P3 | COMBAT-005, CORE-002 |
 | MAP-001 | Arène de match (1v1 à 3v3) | Colin | haute | Terminé | P3 | CORE-001 |
 | MAP-002 | Arène d'entraînement (tests de combat) | Colin | moyenne | Terminé | P3 | CORE-001 |
@@ -321,7 +321,7 @@
 
 #### ANIM-001 — Animations des deux classes
 - **Description** : animations sabre, blocage, esquive, dash, lancer simple, lancer triple, rechargement, mort ; IDs dans `Assets/Animations`.
-- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : À faire
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : En cours (course `Common/Run` faite d'après la vidéo de Colin, à publier depuis son compte puis brancher ; les autres restent à faire)
 - **Dépendances** : COMBAT-006
 - **Dossiers / fichiers** : `ReplicatedStorage/Assets/Animations`
 - **Validation** : chaque capacité joue son animation, visible par les autres joueurs.
