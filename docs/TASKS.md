@@ -82,6 +82,7 @@
 | HUD-001 | HUD de combat | Colin | haute | Terminé | P7 | COMBAT-005, ROUND-001 |
 | MAP-003 | Lobby visuel | Colin | moyenne | En vérification | P7 | CORE-001 |
 | MAP-004 | Map principale japonaise (île-lobby, zones 1v1/2v2/3v3) | Colin | haute | En vérification | P7 | MAP-003, UI-004 |
+| MAP-005 | Refonte visuelle de la map : ambiance dynamique (jour/nuit, lune de sang, pluie), limites, grotte, eau | Colin | haute | En vérification | P7 | MAP-004 |
 | BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
 | TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En attente | P8 | INT-001 |
 | TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
@@ -655,6 +656,23 @@
 - **Dépendances** : MAP-003, UI-004
 - **Dossiers / fichiers** : `Workspace`, `Lighting`, `StarterPlayerScripts/Combat/LobbyZoneController` (client, Colin)
 - **Validation** : spawn sur la place, chaque zone lance la bonne recherche (groupe trop grand refusé par PartyService), perf mobile correcte (StreamingEnabled).
+- **Date** : 2026-12-05
+
+#### MAP-005 — Refonte visuelle de la map, environnement et ambiance dynamique
+- **Description** : améliorer l'île de MAP-004 sans la refaire : corrections de textures, cycle jour/nuit synchronisé, lune de sang rare (visuelle seulement), pluie occasionnelle (visuelle seulement), lanternes et lucioles la nuit, sons d'ambiance, limites invisibles, cascade retravaillée, grotte secrète, plantes d'eau, kit Blender v2 (arbres, bambous, décor). Décision D-025.
+- **Responsable** : Colin · **Priorité** : haute · **Statut** : En vérification (Studio) ; intégration du kit Blender v2 **En attente** de l'import par Colin
+- **Fait** :
+  - `Combat/EnvironmentService` (serveur) : heure commune à tous les serveurs (`GetServerTimeNow`), lune de sang (15 % des nuits) et pluie (tirage toutes les 150 s) déterministes, attributs `KS_*` sur `Lighting`, boîtes des arènes publiées (`KS_ZoneCenter` / `KS_ZoneSize`).
+  - `Combat/EnvironmentController` (client) : lumière, ciel, brume, nuages, vent, lanternes progressives, lucioles, pluie (coupée sous un toit et dans la grotte), lune de sang, sons, feuillage qui ondule, 3 niveaux de qualité. Dans une arène (serveur de match ou `TrainingArena`) : lumière minimale, brume plafonnée, **pas de pluie**.
+  - `Shared/Config/EnvironmentConfig` : toutes les valeurs (durée du jour, couleurs par heure, chances, sons, quantités de particules).
+  - `Workspace/KS_Limites` : 4 murs invisibles + plafond autour de l'île (x -430 à 440, z -430 à 440, 1 100 studs de haut).
+  - Grotte secrète derrière la cascade (`Island/H_Cascade/GrotteSecrete`) : salle creusée dans le terrain, sanctuaire, 12 grappes de cristaux lumineux, 22 stalactites, 10 stalagmites, bougies, gouttes, réverbération et lumière plus sombre à l'intérieur.
+  - Cascade : écume, gerbes, remous, brume haute (`H_Cascade/EffetsCascade`). Plantes d'eau (`Island/VegetationEau`) : 31 nénuphars, lotus, 13 touffes de roseaux.
+  - Textures : 188 pièces Foil → Metal, dalles et couleurs de la cour, dos des noren, colonnes en double retirées.
+- **Testé (playtest Studio)** : heure qui avance et identique serveur / client ; nuit lisible avec lanternes ; lune de sang ; pluie (1 200 gouttes/s en qualité moyenne) coupée dans une maison du village ; `TrainingArena` sans pluie ni brume forte ; 10 sons chargés sans erreur de permission ; mur Ouest touché par le raycast du dash, poussée à 250 studs/s bloquée ; aller-retour à pied jusqu'au sanctuaire de la grotte.
+- **Reste à vérifier** : écouter les sons (Studio non focalisé ne les joue pas) ; perf mobile sur le jeu publié ; échanger arbres, bambous et décor avec le kit v2 après import.
+- **Dossiers / fichiers** : `Workspace`, `Lighting`, `ServerScriptService/Combat/EnvironmentService`, `StarterPlayerScripts/Combat/EnvironmentController`, `Shared/Config/EnvironmentConfig` (nouveau fichier dans un dossier de Hugo, voir D-025). Scripts de construction : fichiers du projet `combat/map/luau/H_grotte.luau`, `H_eau.luau` ; copies des modules dans `combat/map/env/`.
+- **Dépendances** : MAP-004
 - **Date** : 2026-12-05
 
 ### P8 — Tests et équilibrage

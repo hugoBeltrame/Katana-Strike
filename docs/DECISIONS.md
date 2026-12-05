@@ -3,6 +3,15 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-025 — Ambiance dynamique de la map (jour/nuit, lune de sang, pluie) et limites invisibles
+- **Date** : 2026-12-05 · **Statut** : Acceptée côté Colin (MAP-005) · **à valider par Hugo** : nouveau fichier `Shared/Config/EnvironmentConfig` dans son dossier Config
+- **Heure commune** : le serveur calcule l'heure à partir de `Workspace:GetServerTimeNow()` (journée de 24 min, réglable). Tous les serveurs (lobby, matchs, entraînement) ont donc la même heure, sans MessagingService.
+- **Lune de sang et pluie** : tirées au hasard mais de façon déterministe (graine = numéro de nuit ou de créneau), donc identiques sur tous les serveurs. **Purement visuelles** : aucun effet sur dégâts, vitesses, physique, cooldowns ou équilibrage.
+- **Arènes lisibles** : dans un serveur de match (`KS_Arena`) ou dans `TrainingArena`, lumière minimale imposée, brume plafonnée, pluie coupée, lune de sang atténuée.
+- **Contrat** (lecture seule pour les autres systèmes) : attributs de `Lighting` `KS_DayLength`, `KS_ClockOffset`, `KS_BloodMoon` / `KS_BloodMoonSince`, `KS_Rain` / `KS_RainSince`, `KS_Arena` ; attributs `KS_ZoneCenter` / `KS_ZoneSize` posés par le serveur sur `TrainingArena` et sur les arènes (`MapId`). Tests Studio côté serveur : `KS_ForceClock`, `KS_ForceRain`, `KS_ForceBloodMoon`, `KS_ForceDayLength`.
+- **Limites** : murs invisibles `Workspace/KS_Limites` (CanCollide + CanQuery, pour que le dash et l'esquive s'arrêtent dessus). Un wall jump sur ces murs renvoie vers l'intérieur ; plafond à 1 070 studs.
+- **Conséquence pour Hugo** : rien à changer dans ses systèmes. Si tu préfères que `EnvironmentConfig` soit ailleurs, dis-le à Colin.
+
 ## D-024 — Projection traversante, invisibilité du Shuriken, mode test Studio, costumes, déplacements partout
 - **Date** : 2026-12-05 · **Statut** : Acceptée (demande de Hugo) · chantier D-022 (IA de Hugo)
 - **Projection du Katana** : traverse les ennemis et les mannequins (groupes de collision `KS_Bodies` / `KS_Dashing`), jamais les murs
