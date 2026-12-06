@@ -3,6 +3,20 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-028 — Menu « Choisissez votre voie », sauvegarde de la classe, réticules par classe
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · systèmes de Hugo (profil, menus)
+- **Profil v2** : nouveau champ `classChosen` (DataService.CURRENT_VERSION = 2). Migration 1 -> 2 : les profils existants passent à
+  `true` (anciens joueurs : leur dernière classe est rechargée, pas de menu). Nouveau profil : `false`.
+- **Nouveau joueur** : le menu plein écran s'ouvre à la connexion, ne se ferme pas avant un choix, contrôles du personnage coupés.
+- **Choix / changement** (`Remotes/Progression/SelectClass`, LoadoutService) : `ClassService.SetClass` (refus pendant une manche),
+  puis `classChosen = true` et `lastClassId` dans la sauvegarde ; application immédiate : costume et arme dans le lobby (attribut
+  `LobbyClass`, purement visuel), changement sur place à l'entraînement (`TrainingService.Enter`).
+- **Rouvrir le menu** : touche K (manette : croix gauche) partout, ou bouton « Changer de classe » de la page Jouer.
+  Mention permanente : le choix n'est pas définitif.
+- **Présentation** : `Shared/Config/ClassPresentation` (titres, kanji, rôle, notes de 1 à 5, icônes).
+- **Réticules** (`CrosshairController`) : Katana = point + chevron, Shuriken = trait horizontal, Sarbacane = croix (se resserre en
+  visée), Éventail = petit cercle. En visée, la sarbacane est exactement dans l'axe du regard.
+
 ## D-027 — Deux nouvelles classes (Sarbacane, Éventail), Katana plus rapide, costumes Blender des quatre classes
 - **Date** : 2026-12-05 · **Statut** : Acceptée (demande de Hugo) · chantier D-022 (IA de Hugo) · **à relire par Colin** (nouvelles classes dans ses dossiers)
 - **Katana** : dégâts 30 -> 32, préparation 0,15 -> 0,12 s, récupération 0,25 -> 0,2 s, cooldown 0,6 -> 0,52 s (~+23 % de dégâts

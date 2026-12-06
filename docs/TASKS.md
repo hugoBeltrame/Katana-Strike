@@ -98,6 +98,7 @@
 | FPS-008 | Shuriken : tir simple / triple tir, chargeur 12, recharge automatique | Hugo | critique | Terminé | P3 | SHURI-003 |
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
+| UI-011 | Menu « Choisissez votre voie » (4 classes), sauvegarde de la classe, réticules par classe | Hugo | haute | En vérification | P3 | FPS-014 |
 | FPS-014 | Classes Sarbacane et Éventail, Katana plus rapide, costumes Blender des 4 classes, icônes, sons | Hugo | haute | En vérification | P3 | FPS-013 |
 | FPS-013 | Corrections gameplay : Shuriken rééquilibré, glissade, parade complète, sang à l'écran, poussière, marche, costumes, sons | Hugo | haute | En vérification | P3 | FPS-012 |
 | FPS-012 | Projection traversante, invisibilité, mode test Studio, costumes, icônes du HUD, animations du corps complètes, effets, sons v2 | Hugo | haute | En vérification | P3 | FPS-011 |

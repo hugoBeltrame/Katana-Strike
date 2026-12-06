@@ -242,6 +242,8 @@ Détails des événements ajoutés : `Throw = { userId, mode: "Single" | "Triple
 `ProjectileHit = { id, pos, normal?, victim?, head?, owner }` (impact et zone décidés par le serveur), `Parried = { victim (défenseur), attacker? }`,
 `Ammo = { ammo, max, reloading }`. D-023 : `Slash = { userId, variant: 1..4 }` (numéro du coup du combo, décidé par le serveur),
 `Hit = { victim, attacker?, amount, health, source: "Melee" | "Projectile", head? }`. `DamageService.Damaged` reçoit aussi `info` (5e argument).
+D-028 : profil v2 `classChosen: boolean` (profil public aussi) ; `SelectClass` met `classChosen = true` ; attribut de personnage
+`LobbyClass` (classe affichée dans le lobby, visuel). Client : `ClassPickerController.Open(mustChoose?)`, `.Close()`, `.Toggle()`.
 D-027 : classes `Blowgun` (capacités `Shoot`, `HealGrenade`, `Dodge`) et `Fan` (`Gust`, `Updraft`, `Dodge`) ; remote `Glide`
 (C→S, `boolean`, 8/s) ; événements `Dart = { userId, id, origin, dir, speed, range, drop, mode? }`, `DartHit = { id, pos, normal?, victim?, head? }`,
 `Poison = { victim, active, duration?, attacker? }`, `Healed = { victim, amount, source? }`, `GrenadeThrow = { userId }`,
