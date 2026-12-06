@@ -99,6 +99,8 @@
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 | UI-011 | Menu « Choisissez votre voie » (4 classes), sauvegarde de la classe, réticules par classe | Hugo | haute | En vérification | P3 | FPS-014 |
+| MAP-011 | Centre d'entraînement enrichi (kit 3 Blender), murs du Village et du Port alignés (D-038) | Hugo (IA) | moyenne | En vérification | P5 | MAP-010 |
+| UI-017 | Animation guerrière du logo sur l'écran de chargement (D-038) | Hugo | moyenne | En vérification | P7 | UI-016 |
 | MAP-010 | Level design : accès aux bâtiments, rivières naturelles, bordures naturelles alignées sur les murs invisibles, Port agrandi, Centre d'entraînement à la place de l'Entrepôt (D-037) | Hugo (IA) | haute | En vérification | P5 | MAP-009 |
 | UI-016 | Logo officiel sur le menu principal et l'écran de chargement (D-037) | Hugo | moyenne | En vérification | P7 | UI-015 |
 | MAP-009 | Arènes refaites : intérieurs ouverts, verticalité, ruelles, destructibles tactiques, spawns asymétriques + changement de côté (D-035) | Hugo (IA) | haute | En vérification | P5 | MAP-008 |

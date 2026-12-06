@@ -3,6 +3,20 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-038 — Centre d'entraînement enrichi (kit 3 Blender), murs du Village alignés, animation guerrière de l'écran de chargement
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Kit 3 Blender** (`blender/arena3_ks.py` -> `ServerStorage/ArenaKit/Kit3`, modèle 127646838832440) : `Hangar` (ouvert devant, toit de tuiles,
+  mur du fond en planches), `Makiwara` (mannequin d'entraînement), `Nobori` (bannière, couleur de l'étoffe `Cloth` modifiable),
+  `Jinmaku` (rideau de camp avec emblèmes), `Brasero` (feu + lumière), `BottePaille`, `TenteCamp`.
+- **Centre d'entraînement** : hangars refaits (le camp A apparaît dedans), bannières indigo côté A et cramoisies côté B, dojo de plein air
+  (sol de sable, rideaux de camp, 6 mannequins, braseros, râtelier), zone de frappe au sud-ouest, tentes des deux camps, braseros, lanternes
+  devant le QG, buissons et pins le long de la palissade.
+- **Murs extérieurs** : les murs `StoneWall` du kit avaient une rotation interne de 15° (effet en dents de scie). Village : enceinte refaite en
+  4 côtés droits et continus (8 segments par côté, dossier `Perimeter`) avec un pilier à chaque coin ; Port : murs remis droits.
+- **Écran de chargement** (`LoadingScreenGui`) : le logo s'abat sur l'écran (choc, flash, tremblement, gerbe d'étincelles), puis en boucle un
+  coup de sabre le fend en deux (les moitiés glissent puis se ressoudent) et un double battement de tambour fait pulser la lueur rouge ;
+  braises qui montent en permanence, kanji 戦 (guerre) en filigrane.
+
 ## D-037 — Level design retravaillé, bordures naturelles, Centre d'entraînement remplace l'Entrepôt abandonné, logo officiel
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
 - **Accès** : aucune entrée de bâtiment bloquée. `ArenaBuilder:clearDoors()` retire tout décor (hors portes cassables) posé devant une ouverture de porte.
