@@ -3,6 +3,22 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-037 — Level design retravaillé, bordures naturelles, Centre d'entraînement remplace l'Entrepôt abandonné, logo officiel
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Accès** : aucune entrée de bâtiment bloquée. `ArenaBuilder:clearDoors()` retire tout décor (hors portes cassables) posé devant une ouverture de porte.
+- **Rivières naturelles** (`ArenaBuilder:stream()`, courbe Catmull-Rom : lit de galets, eau, berges en pierre) : elles longent ou contournent la carte
+  au lieu de la couper en deux, avec ponts et gués. Forêt : ruisseau sinueux à l'est ; Village : ruisseau à l'ouest + mare + pont.
+- **Bordures naturelles** : murs, falaises, rochers, bambous, palissades, clôtures. Les murs invisibles (`ArenaBuilder:limit()`, dossier `Bounds`)
+  sont posés exactement sur ces décors (plus de mur invisible au milieu du vide), plafond invisible au-dessus.
+- **Port d'Umibe agrandi** (~220 × 200) : beaucoup plus de terre (maisons ouvertes, marché, étals, caisses, champs, chemins, végétation, quais),
+  crique au nord-est avec pontons et barques.
+- **Entrepôt abandonné (« Urbex », `Ruine`) supprimé** (carte, kit `ArenaKit/Ruin`, sauvegarde, `MapConfig`). Remplacé par le
+  **Centre d'entraînement** (`ServerStorage/Maps/Entrainement`, ~200 × 185, kanji 練, couleur orange) : palissade, hangars, stand de tir avec cibles,
+  parcours d'obstacles avec 2 tours et passerelle, maison tactique aux portes cassables, camp nord avec dojo. Spawns asymétriques.
+  `MapConfig.Order = { "Foret", "Village", "Entrainement", "Port" }`.
+- **Logo officiel** : image `rbxassetid://100147825845712` (préparée par `blender/logo_ks.py` : blanc papier sur fond transparent), dans l'attribut
+  `LogoImage` de `ReplicatedFirst/LoadingScreenGui` ; affiché sur l'écran de chargement et en haut du menu principal (`MainMenuController`).
+
 ## D-036 — Skins d'Éventail et de Sarbacane, 16 skins COS-004 en vente (COS-005)
 - **Date** : 2026-12-06 · **Statut** : Acceptée (Hugo, demande de Colin) · systèmes de Hugo (`ItemConfig`, `InventoryService`, profil, menus)
 - **Nouveaux types** `FanSkin` et `BlowgunSkin`, emplacements équipés `fanSkin` et `blowgunSkin` (`ItemConfig.Slots` ; `InventoryService.Equip`,
