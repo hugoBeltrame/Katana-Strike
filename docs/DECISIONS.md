@@ -3,7 +3,7 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
-## D-036 — Caisses de skins : taux, pity, ouverture animée dans Blender
+## D-039 — Caisses de skins : taux, pity, ouverture animée dans Blender
 - **Date** : 2026-12-06 · **Statut** : Proposée · IA de Colin · **à valider par Hugo** (profil, remotes, boutique, inventaire)
 - **Contexte** : demande de Colin : acheter des caisses, les garder dans l'inventaire, les ouvrir, toujours obtenir un skin
   d'arme (katana, éventail, shuriken, sarbacane), Mythique ≈ 1 sur 300, animations d'ouverture faites dans Blender.
@@ -21,8 +21,48 @@
   `Progression/CrateService` ; remotes `BuyCrate`, `OpenCrate`, `GetCrateOdds` ; achat et ouverture chacun dans un seul
   `DataService.Update` ; verrou + 1 s entre deux ouvertures ; doublon = pièces rendues ; taux affichés avant achat ;
   `PolicyService.ArePaidRandomItemsRestricted` respecté.
-- **Conséquences** : contrat Progression à passer en v1.11 si Hugo accepte. Dépend de COS-005 (skins dans `ItemConfig`).
+- **Conséquences** : contrat Progression à passer en v1.11 si Hugo accepte. Les 16 skins sont déjà dans `ItemConfig` (COS-005, D-036).
 
+## D-038 — Centre d'entraînement enrichi (kit 3 Blender), murs du Village alignés, animation guerrière de l'écran de chargement
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Kit 3 Blender** (`blender/arena3_ks.py` -> `ServerStorage/ArenaKit/Kit3`, modèle 127646838832440) : `Hangar` (ouvert devant, toit de tuiles,
+  mur du fond en planches), `Makiwara` (mannequin d'entraînement), `Nobori` (bannière, couleur de l'étoffe `Cloth` modifiable),
+  `Jinmaku` (rideau de camp avec emblèmes), `Brasero` (feu + lumière), `BottePaille`, `TenteCamp`.
+- **Centre d'entraînement** : hangars refaits (le camp A apparaît dedans), bannières indigo côté A et cramoisies côté B, dojo de plein air
+  (sol de sable, rideaux de camp, 6 mannequins, braseros, râtelier), zone de frappe au sud-ouest, tentes des deux camps, braseros, lanternes
+  devant le QG, buissons et pins le long de la palissade.
+- **Murs extérieurs** : les murs `StoneWall` du kit avaient une rotation interne de 15° (effet en dents de scie). Village : enceinte refaite en
+  4 côtés droits et continus (8 segments par côté, dossier `Perimeter`) avec un pilier à chaque coin ; Port : murs remis droits.
+- **Écran de chargement** (`LoadingScreenGui`) : le logo s'abat sur l'écran (choc, flash, tremblement, gerbe d'étincelles), puis en boucle un
+  coup de sabre le fend en deux (les moitiés glissent puis se ressoudent) et un double battement de tambour fait pulser la lueur rouge ;
+  braises qui montent en permanence, kanji 戦 (guerre) en filigrane.
+
+## D-037 — Level design retravaillé, bordures naturelles, Centre d'entraînement remplace l'Entrepôt abandonné, logo officiel
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Accès** : aucune entrée de bâtiment bloquée. `ArenaBuilder:clearDoors()` retire tout décor (hors portes cassables) posé devant une ouverture de porte.
+- **Rivières naturelles** (`ArenaBuilder:stream()`, courbe Catmull-Rom : lit de galets, eau, berges en pierre) : elles longent ou contournent la carte
+  au lieu de la couper en deux, avec ponts et gués. Forêt : ruisseau sinueux à l'est ; Village : ruisseau à l'ouest + mare + pont.
+- **Bordures naturelles** : murs, falaises, rochers, bambous, palissades, clôtures. Les murs invisibles (`ArenaBuilder:limit()`, dossier `Bounds`)
+  sont posés exactement sur ces décors (plus de mur invisible au milieu du vide), plafond invisible au-dessus.
+- **Port d'Umibe agrandi** (~220 × 200) : beaucoup plus de terre (maisons ouvertes, marché, étals, caisses, champs, chemins, végétation, quais),
+  crique au nord-est avec pontons et barques.
+- **Entrepôt abandonné (« Urbex », `Ruine`) supprimé** (carte, kit `ArenaKit/Ruin`, sauvegarde, `MapConfig`). Remplacé par le
+  **Centre d'entraînement** (`ServerStorage/Maps/Entrainement`, ~200 × 185, kanji 練, couleur orange) : palissade, hangars, stand de tir avec cibles,
+  parcours d'obstacles avec 2 tours et passerelle, maison tactique aux portes cassables, camp nord avec dojo. Spawns asymétriques.
+  `MapConfig.Order = { "Foret", "Village", "Entrainement", "Port" }`.
+- **Logo officiel** : image `rbxassetid://100147825845712` (préparée par `blender/logo_ks.py` : blanc papier sur fond transparent), dans l'attribut
+  `LogoImage` de `ReplicatedFirst/LoadingScreenGui` ; affiché sur l'écran de chargement et en haut du menu principal (`MainMenuController`).
+
+## D-036 — Skins d'Éventail et de Sarbacane, 16 skins COS-004 en vente (COS-005)
+- **Date** : 2026-12-06 · **Statut** : Acceptée (Hugo, demande de Colin) · systèmes de Hugo (`ItemConfig`, `InventoryService`, profil, menus)
+- **Nouveaux types** `FanSkin` et `BlowgunSkin`, emplacements équipés `fanSkin` et `blowgunSkin` (`ItemConfig.Slots` ; `InventoryService.Equip`,
+  `Unequip`, `GetEquipped` et le remote `Unequip` les acceptent ; profil : `inventory.equipped.fanSkin / blowgunSkin`, sans migration, champs optionnels).
+- **Rareté** `Mythique` ajoutée (`RarityOrder`, couleur rouge dans Inventaire / Boutique). Noms de rareté accentués comme les autres objets (Épique, Légendaire).
+- **16 skins en vente** (l'Éventail et la Sarbacane sont jouables depuis D-027) : Rare 500, Épique 1000, Légendaire 2000, Mythique 3500 pièces.
+  Katana : Shirasaya de cerisier, Kiba de l'Oni, Homura la lame brisée, Tenkū la lame céleste ; Shuriken : Hira-shuriken d'argent, Fūma démoniaque,
+  Lotus tournoyant, Éclipse noire ; Éventail : Tessen laqué, Aile du tengu corbeau, Roue du Raijin, Fūjin l'œil du typhon ; Sarbacane : Fukiya de
+  bambou noble, Crochet de la vipère, Souffle de jade, Ōmukade le mille-pattes céleste.
+- **Pour Colin** : brancher `SLOT_BY_CLASS` (Fan = `fanSkin`, Blowgun = `blowgunSkin`) dans `CosmeticService`.
 ## D-035 — Arènes refaites (intérieurs ouverts, verticalité, asymétrie), changement de côté à chaque manche, serveurs de match allégés, écran de chargement
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo · **à relire par Colin** (RoundService : spawns)
 - **Kit 2 Blender** (`blender/arena2_ks.py`, `ServerStorage/ArenaKit/Kit2`) : `OpenHouse1` (maison basse ouverte, 2 portes en façade, 1 à l'arrière,

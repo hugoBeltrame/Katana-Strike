@@ -101,6 +101,10 @@
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 | UI-011 | Menu « Choisissez votre voie » (4 classes), sauvegarde de la classe, réticules par classe | Hugo | haute | En vérification | P3 | FPS-014 |
+| MAP-011 | Centre d'entraînement enrichi (kit 3 Blender), murs du Village et du Port alignés (D-038) | Hugo (IA) | moyenne | En vérification | P5 | MAP-010 |
+| UI-017 | Animation guerrière du logo sur l'écran de chargement (D-038) | Hugo | moyenne | En vérification | P7 | UI-016 |
+| MAP-010 | Level design : accès aux bâtiments, rivières naturelles, bordures naturelles alignées sur les murs invisibles, Port agrandi, Centre d'entraînement à la place de l'Entrepôt (D-037) | Hugo (IA) | haute | En vérification | P5 | MAP-009 |
+| UI-016 | Logo officiel sur le menu principal et l'écran de chargement (D-037) | Hugo | moyenne | En vérification | P7 | UI-015 |
 | MAP-009 | Arènes refaites : intérieurs ouverts, verticalité, ruelles, destructibles tactiques, spawns asymétriques + changement de côté (D-035) | Hugo (IA) | haute | En vérification | P5 | MAP-008 |
 | PERF-001 | Serveur de match allégé : seulement la carte votée (D-035) | Hugo | haute | En vérification | P4 | MATCH-001 |
 | UI-015 | Écran de chargement (lancement + téléportations), logo officiel à fournir (D-035) | Hugo | moyenne | En vérification | P7 | UI-002 |
@@ -529,7 +533,7 @@
 - **Responsable** : Colin · **Priorité** : moyenne · **Statut** : En vérification — fait hors Studio : config, tirage,
   calibrage + simulation (4,5 M d'ouvertures, tous les contrôles OK), caisse et 4 animations Blender, export FBX + données,
   vidéos d'aperçu, `CrateReveal`, `PrepareCrate`. **Reste à faire dans Studio** : Import 3D de `Caisse_Ronin.fbx`,
-  `PrepareCrate`, poser `CrateReveal` + `CrateAnimData`, lancer `_TestCrateRoll`, jouer les 4 raretés (D-036).
+  `PrepareCrate`, poser `CrateReveal` + `CrateAnimData`, lancer `_TestCrateRoll`, jouer les 4 raretés (D-039).
 - **Dépendances** : COS-004 (les 16 skins)
 - **Dossiers / fichiers** : `Assets/Cosmetics/Crates`, `Assets/VFX/CrateReveal`, `Shared/Config/CrateConfig` (dossier à confirmer avec Hugo)
 - **Date** : 2026-12-06
@@ -540,7 +544,7 @@
   dans `assets/caisses/hugo/` : **rien n'est posé dans les dossiers de Hugo sans son accord**.
 - **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En attente — accord de Hugo sur le schéma du profil
   (`inventory.crates`, `crateState`), les remotes `Progression/BuyCrate`, `OpenCrate`, `GetCrateOdds`, le prix des caisses
-  et les pages Boutique / Inventaire. Dépend aussi de COS-005 (les 16 skins dans `ItemConfig`).
+  et les pages Boutique / Inventaire. Les 16 skins sont déjà dans `ItemConfig` (COS-005, D-036).
 - **Dépendances** : CRATE-001, COS-005
 - **Dossiers / fichiers** : `Core/DataService`, `Progression/CrateService` (nouveau), `ShopService`, `InventoryService`, `Remotes/Progression`, `UI/ShopController`, `UI/InventoryController`
 - **Date** : 2026-12-06

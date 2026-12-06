@@ -16,9 +16,8 @@ Les compteurs de pity sont **par joueur** et suivent le joueur d'un serveur à l
 
 ## 2. ItemConfig
 - Caisse : `crate_ronin = { type = "Crate", price = 300, displayName = "Caisse du Ronin", assetPath = "Crates/crate_ronin" }`
-  (prix proposé, à ton choix ; pour info `skin_katana_or` vaut 2 000).
-- Les 16 skins (COS-005, déjà en attente) avec leur rareté : `Rare`, `Epique`, `Legendaire`, `Mythique`.
-  Types `FanSkin` / `BlowgunSkin` et emplacements `fanSkin` / `blowgunSkin` (changement de contrat).
+  (prix proposé, à ton choix ; pour info un skin Rare vaut 500 et un Mythique 3 500 en boutique).
+- Les 16 skins sont déjà dans `ItemConfig` avec `FanSkin` / `BlowgunSkin` (COS-005, D-036) : rien à faire.
 - Doublon (skin déjà possédé) : pièces rendues, 15 / 60 / 250 / 1 000 selon la rareté (`CrateConfig`, modifiable).
 
 ## 3. Service et remotes
