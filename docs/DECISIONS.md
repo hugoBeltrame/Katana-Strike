@@ -3,6 +3,25 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-035 — Arènes refaites (intérieurs ouverts, verticalité, asymétrie), changement de côté à chaque manche, serveurs de match allégés, écran de chargement
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo · **à relire par Colin** (RoundService : spawns)
+- **Kit 2 Blender** (`blender/arena2_ks.py`, `ServerStorage/ArenaKit/Kit2`) : `OpenHouse1` (maison basse ouverte, 2 portes en façade, 1 à l'arrière,
+  cloison intérieure, tatamis, toit praticable), `OpenHouse2` (étage + escalier intérieur + balcon), `Watchtower` (tour de guet, trappe + échelle),
+  `Footbridge` / `FootbridgeLong` et `Barricade` (destructibles), `RockLedge(B)` (rochers à paliers). Ouvertures de porte = 4,6 × 7 studs :
+  `ArenaBuilder:house()` y pose des `WoodDoor` / `Shoji` destructibles (casser = ouvrir un passage), `:tower()` (échelle grimpable), `:bridge()`.
+- **4 arènes reconstruites** (~170 × 170) : plus aucun bâtiment fermé. Spawns non symétriques, chaque camp a son décor :
+  Forêt (camp de chasseurs + tour au sud / sanctuaire au nord, falaise et bosquet dense à l'ouest, ruisseau à l'est, 2 affûts reliés par une passerelle) ;
+  Village (rue marchande avec 2 maisons à étage reliées par une passerelle au sud / cour du puits fermée au nord, tour de guet, ruelles, barricades) ;
+  Entrepôt (cour de chargement dehors au sud / bureaux sur 2 niveaux avec portes au nord, mezzanine à l'ouest, plancher effondré à l'est, passerelles cassables) ;
+  Port (village sur la terre au sud / plate-forme sur pilotis avec entrepôt au nord, pontons et passerelles au centre, échelles pour sortir de l'eau).
+- **Changement de côté** (`RoundService.spawnCFrame`) : manches impaires = spawns de son équipe, manches paires = spawns adverses.
+- **Serveurs de match** (`Core/MatchWorldService`, rôle Match seulement) : au démarrage, tout le lobby est supprimé du Workspace (île, entraînement,
+  décors, terrain vidé), ainsi que les kits et sauvegardes de ServerStorage ; salle d'attente (spawn) pendant le vote ; après le vote, seule la carte
+  votée reste (`KeepOnlyMap`). `ReplicatedStorage.KS_MatchWorldReady` quand c'est prêt. En Studio (rôle Studio) : rien n'est supprimé.
+- **Écran de chargement** (`ReplicatedFirst/LoadingScreenGui` + `LoadingScreen`) : style encre / rouge, logo au centre (**attribut `LogoImage`** du
+  module = id de l'image du logo ; sans logo, titre calligraphié), ensō qui tourne, barre de progression, astuces. Au lancement et pendant les
+  téléportations (`TeleportService:SetTeleportGui`, repris à l'arrivée) ; le serveur de match prévient avant le retour au lobby (`SearchState.toLobby`).
+
 ## D-034 — Vote de carte, 4 arènes Blender, objets destructibles, mise en scène des manches, écrans de fin
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (chantier combat D-022) · **à relire par Colin** (RoundService, capacités, CombatUI)
 - **Vote de carte** (`Competitive/MapVoteService`, appelé par `MatchService` avant `RoundService.StartMatch`) : 15 s, chaque joueur du match vote

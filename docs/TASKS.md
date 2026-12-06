@@ -99,6 +99,9 @@
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 | UI-011 | Menu « Choisissez votre voie » (4 classes), sauvegarde de la classe, réticules par classe | Hugo | haute | En vérification | P3 | FPS-014 |
+| MAP-009 | Arènes refaites : intérieurs ouverts, verticalité, ruelles, destructibles tactiques, spawns asymétriques + changement de côté (D-035) | Hugo (IA) | haute | En vérification | P5 | MAP-008 |
+| PERF-001 | Serveur de match allégé : seulement la carte votée (D-035) | Hugo | haute | En vérification | P4 | MATCH-001 |
+| UI-015 | Écran de chargement (lancement + téléportations), logo officiel à fournir (D-035) | Hugo | moyenne | En vérification | P7 | UI-002 |
 | MAP-008 | 4 arènes de combat (Forêt, Village, Entrepôt abandonné, Port) faites avec Blender + objets destructibles (D-034) | Hugo (IA) | haute | En vérification | P5 | MAP-001 |
 | ROUND-002 | Vote de carte 15 s, « 3, 2, 1, COMBAT ! », musique de combat, transitions en fondu, remise à neuf des destructibles (D-034) | Hugo (IA) | haute | En vérification | P5 | ROUND-001, MATCH-001 |
 | UI-014 | Écrans Victoire / Défaite refaits, sons et animations des boutons et du HUD (D-034) | Hugo | haute | En vérification | P7 | UI-010 |
