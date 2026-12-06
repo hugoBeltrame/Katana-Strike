@@ -1,6 +1,6 @@
 # TASKS — Katana Strike
 
-> Dernière mise à jour du fichier : 2026-12-05 (fin des fondations CORE)
+> Dernière mise à jour du fichier : 2026-12-06 (CRATE-001, CRATE-002)
 > **Avant de commencer une tâche** : `git pull`, vérifier les dépendances, passer le statut à « En cours », commit + push.
 > **Après** : tester, passer à « En vérification » ou « Terminé », mettre à jour la date, `CHANGELOG.md`, et `HANDOFF.md` si important.
 
@@ -64,7 +64,7 @@
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | Terminé | P5 | INV-001, COMBAT-006 |
 | COS-002 | Katanas 3D (Blender) pour les skins | Colin | basse | Terminé | P5 | COS-001 |
 | COS-003 | Ajouter `skin_katana_or` dans `ItemConfig` | Hugo | basse | Terminé | P5 | COS-002 |
-| CRATE-001 | Caisses de skins : raretés, probabilités, pity, tirage, animations Blender | Colin | moyenne | En cours | P5 | COS-004 |
+| CRATE-001 | Caisses de skins : raretés, probabilités, pity, tirage, animations Blender | Colin | moyenne | En vérification | P5 | COS-004 |
 | CRATE-002 | Caisses de skins : achat, inventaire, ouverture (DataService, boutique, inventaire, remotes) | Hugo | moyenne | En attente | P5 | CRATE-001, COS-005 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
@@ -526,7 +526,10 @@
 - **Description** : config des raretés et des taux (Mythique ≈ 1 sur 300 en moyenne, pity), module de tirage pur et testé,
   animations d'ouverture faites dans Blender (caisse, montée en tension, ouverture, révélation selon la rareté), lecteur
   client de l'animation. Brouillons dans `assets/caisses/` (voir son README).
-- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : En cours
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : En vérification — fait hors Studio : config, tirage,
+  calibrage + simulation (4,5 M d'ouvertures, tous les contrôles OK), caisse et 4 animations Blender, export FBX + données,
+  vidéos d'aperçu, `CrateReveal`, `PrepareCrate`. **Reste à faire dans Studio** : Import 3D de `Caisse_Ronin.fbx`,
+  `PrepareCrate`, poser `CrateReveal` + `CrateAnimData`, lancer `_TestCrateRoll`, jouer les 4 raretés (D-036).
 - **Dépendances** : COS-004 (les 16 skins)
 - **Dossiers / fichiers** : `Assets/Cosmetics/Crates`, `Assets/VFX/CrateReveal`, `Shared/Config/CrateConfig` (dossier à confirmer avec Hugo)
 - **Date** : 2026-12-06

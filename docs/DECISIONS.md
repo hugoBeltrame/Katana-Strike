@@ -3,6 +3,26 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-036 — Caisses de skins : taux, pity, ouverture animée dans Blender
+- **Date** : 2026-12-06 · **Statut** : Proposée · IA de Colin · **à valider par Hugo** (profil, remotes, boutique, inventaire)
+- **Contexte** : demande de Colin : acheter des caisses, les garder dans l'inventaire, les ouvrir, toujours obtenir un skin
+  d'arme (katana, éventail, shuriken, sarbacane), Mythique ≈ 1 sur 300, animations d'ouverture faites dans Blender.
+- **Décision (côté Colin, prête)** :
+  - 4 raretés = celles des 16 skins COS-004 : `Rare` (Commun / Rare), `Epique`, `Legendaire`, `Mythique`. Une caisse
+    `crate_ronin` contient les 16 skins (un par arme et par rareté).
+  - Tirage : `p_T(n) = 1` si `n >= hardPity`, sinon `min(1, base + max(0, n - softStart) × softStep)`, un seul nombre
+    aléatoire, `P(T ou mieux) = max(p_T, palier au-dessus)`. Moyennes visées : Mythique **300** (garanti au 420e),
+    Légendaire ou mieux 50 (72e), Épique ou mieux 8 (10e). `base` calibrée par `tools/calibrate.py`, vérifié par
+    simulation (4,5 M d'ouvertures). Taux affichés : 87,51 / 10,49 / 1,67 / 0,33 %.
+  - Source des taux : `assets/caisses/config/crate_config.json` → `Shared/Config/CrateConfig` généré. Prix dans `ItemConfig`.
+  - Animation : `assets/caisses/blender/` (bpy 5.3). Données cuites image par image → `Assets/VFX/CrateReveal/CrateAnimData`,
+    jouées par `CrateReveal` dans une scène locale (pas d'animation à publier).
+- **Proposé à Hugo** (`assets/caisses/hugo/PROPOSITION.md`) : `inventory.crates`, `crateState` dans le profil ;
+  `Progression/CrateService` ; remotes `BuyCrate`, `OpenCrate`, `GetCrateOdds` ; achat et ouverture chacun dans un seul
+  `DataService.Update` ; verrou + 1 s entre deux ouvertures ; doublon = pièces rendues ; taux affichés avant achat ;
+  `PolicyService.ArePaidRandomItemsRestricted` respecté.
+- **Conséquences** : contrat Progression à passer en v1.11 si Hugo accepte. Dépend de COS-005 (skins dans `ItemConfig`).
+
 ## D-035 — Arènes refaites (intérieurs ouverts, verticalité, asymétrie), changement de côté à chaque manche, serveurs de match allégés, écran de chargement
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo · **à relire par Colin** (RoundService : spawns)
 - **Kit 2 Blender** (`blender/arena2_ks.py`, `ServerStorage/ArenaKit/Kit2`) : `OpenHouse1` (maison basse ouverte, 2 portes en façade, 1 à l'arrière,
