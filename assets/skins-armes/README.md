@@ -68,15 +68,23 @@ Les ItemId suivent la forme existante `skin_<arme>_<nom>`. La classe « Ninja »
 - Matériaux unis (pas de texture). Les matériaux finissant par `_Neon` sont lumineux : les passer en `Neon` dans Studio.
   Surfaces fines (papier, plumes, rubans) : mettre `DoubleSided` à l'import.
 
-## Import dans Studio (étape suivante, pas encore faite)
+## Import dans Studio (fait le 2026-12-06, COS-004)
 
-1. Fenêtre *Import 3D* → `<ItemId>.fbx` → importer comme rig (Model avec os). Corriger le miroir X si besoin, comme pour les katanas.
-2. Ranger le modèle dans `ReplicatedStorage/Assets/Cosmetics/<ItemId>` (dossier de Colin), pièces ancrées sans collision.
-3. *Animation Editor* → sélectionner le rig → Import → *From FBX Animation* → `<ItemId>_<Anim>.fbx`, puis publier.
-   Ranger les ID dans `ReplicatedStorage/Assets/Animations/WeaponSkins/<ItemId>/<Anim>` (dossier de Colin).
-4. Pour Hugo (pas fait, demande d'accord) : ajouter les ItemId dans `ItemConfig` (prix, rareté affichée). Les types
-   `FanSkin` / `BlowgunSkin` et les emplacements `fanSkin` / `blowgunSkin` de `GetEquipped` n'existent pas encore :
-   c'est un changement de contrat (`API_CONTRACTS.md` + `DECISIONS.md`).
+1. *Import 3D* → `<ItemId>.fbx` seul (pas les `_Equip/_Idle/_Attack/_Inspect`), laissé dans Workspace.
+2. `studio/PrepareWeaponSkin.luau` via le MCP (tous les `skin_*` de Workspace, ou la liste `ONLY`). Constaté à l'import :
+   échelle ×100 → `ScaleTo(0.01)` ; modèle tourné de 180° autour de Y (pas un miroir) ; couleurs perdues → remises depuis
+   les matériaux du FBX (table `COLORS`, `scripts/studio/mats.py`) ; `Handle` = nouvelle pièce invisible au point de prise,
+   orientée comme l'arme par défaut de la classe, l'ancien maillage s'appelle `HandleMesh` ; Motor6D / AnimationController /
+   InitialPoses de l'importeur retirés ; rangé dans `ReplicatedStorage/Assets/Cosmetics/<ItemId>`.
+3. Animations : **pas d'import dans l'Animation Editor**. `scripts/studio/extract.py` lit les 64 FBX d'animation,
+   `anim_json.py` en fait un JSON par skin, puis Studio crée une `KeyframeSequence` par animation dans
+   `ReplicatedStorage/Assets/Animations/WeaponSkins/<ItemId>/<Anim>` (repère de l'os : position (-x, y, -z) × 100,
+   quaternion (-qx, qy, -qz, qw)). Rien n'est publié : `Combat/WeaponSkinAnimator` joue ces poses sur les os.
+   Pour publier un jour : clic droit sur la KeyframeSequence → Save to Roblox, puis mettre un `Animation` (même nom) à sa place.
+4. **Piège** : un maillage ne doit jamais porter le nom d'un os (l'importeur jette l'os). `skin_katana_homura.fbx` est
+   corrigé (maillages `Blade1/2/3`) ; `scripts/class_katana.py` les nomme encore `Shard1/2/3` : à renommer avant de régénérer.
+5. Pour Hugo (COS-005, pas fait) : ItemId dans `ItemConfig` ; types `FanSkin` / `BlowgunSkin` et emplacements
+   `fanSkin` / `blowgunSkin` (changement de contrat).
 
 ## Régénérer
 
