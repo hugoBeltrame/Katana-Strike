@@ -64,17 +64,20 @@ les lampes, et **4 animations** (une Action par objet et par rareté, `<Objet>__
 
 | Rareté | Durée | Ouverture à | Pose (boucle 2,5 s) dès |
 |---|---|---|---|
-| Commun / Rare | 5,7 s | 1,55 s | 3,2 s |
-| Épique | 6,5 s | 2,15 s | 4,0 s |
-| Légendaire | 7,3 s | 2,75 s | 4,8 s |
-| Mythique | 8,8 s | 4,05 s | 6,3 s |
+| Commun / Rare | 7,7 s | 1,55 s | 5,2 s |
+| Épique | 8,9 s | 2,15 s | 6,4 s |
+| Légendaire | 10,1 s | 2,75 s | 7,6 s |
+| Mythique | 12,0 s | 4,05 s | 9,5 s |
 
 Mise en scène : intro (la caméra s'approche) → **un palier par rareté atteinte** (bleu, violet, or, rouge) : la caisse
 saute, tremble de plus en plus, le couvercle claque et laisse fuir la lumière, une onde part du pied, la caméra se
 rapproche → **Mythique : faux arrêt** après l'or (tout s'éteint 0,7 s) puis explosion rouge → ouverture : serrure qui
 saute, sceau déchiré, couvercle ouvert (Rare, Épique) ou soufflé (Légendaire, Mythique), flash, onde, gerbe
 d'étincelles → révélation : l'arme monte en tournant (1 à 3 tours, ralenti en fin), rayons derrière (plus nombreux et
-plus forts selon la rareté), caméra qui tourne autour pour le Mythique → pose en boucle.
+plus forts selon la rareté), caméra qui part sur le côté → **présentation** (2,2 à 3,4 s) : l'arme fait un tour lent complet en se soulevant, la
+caméra glisse vers la face et recule, un reflet de lumière glisse le long de la lame puis une étoile brille à la pointe
+→ pose en boucle. **Particules couleur de rareté** : gerbe d'étincelles à l'ouverture (blanc chaud puis couleur),
+braises qui montent de la caisse, lucioles en orbite autour de l'arme sur trois anneaux (plus nombreuses selon la rareté).
 
 ### Régénérer
 ```
@@ -91,12 +94,12 @@ montre n'importe quel skin du stock COS-004.
 ### Dans Roblox
 - `CrateAnimData` : chaque image (30 i/s) donne la pose de chaque pièce (pièces de la caisse relatives à `CrateRoot`),
   l'échelle des effets, leur couleur / transparence, la caméra (CFrame + champ de vision), les deux lampes, et la liste
-  des événements (`charge`, `fakeout`, `climax` avec le nombre d'étincelles, `reveal`, `hold`).
+  des événements (`charge`, `fakeout`, `climax` avec le nombre d'étincelles, `reveal`, `showcase`, `glint`, `flare`, `hold`).
   Repère : X Roblox = X Blender, Y = Z, Z = -Y.
 - `CrateReveal.Play({ itemId, rarity, displayName, duplicateText? })` : scène locale à 4 000 studs de haut, caméra
   Scriptable, la caisse et le skin suivent les données image par image (interpolées), PointLight, ParticleEmitter
-  (étincelles), Bloom et ColorCorrection sur la caméra, flash et textes. Clic / Espace : passer à la pose, puis fermer.
-  Sons facultatifs : `ReplicatedStorage/Assets/Sounds/CrateSounds/<Charge1..4 | Fakeout | Open_<Rareté> | Reveal_<Rareté>>`.
+  (étincelles, braises, lucioles autour de l'arme, étoile de reflet, tous couleur de rareté), reflet qui glisse sur la lame, Bloom et ColorCorrection sur la caméra, flash et textes. Clic / Espace : passer à la pose, puis fermer.
+  Sons facultatifs : `ReplicatedStorage/Assets/Sounds/CrateSounds/<Charge1..4 | Fakeout | Open_<Rareté> | Reveal_<Rareté> | Showcase | Glint>`.
 - Le skin révélé est cloné depuis `Assets/Cosmetics/<ItemId>`, mis à 2,6 studs (plus grande dimension) et orienté par
   sa boîte englobante (axe long vers le haut, face plate vers la caméra) : marche pour les 4 armes sans réglage.
 

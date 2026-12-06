@@ -184,6 +184,7 @@ rim = light("RimLight", "AREA", (3.5, 3.5, 4.0), 1800, (150, 180, 255), 2.5)
 rim.rotation_euler = (math.radians(-55), 0, math.radians(140))
 crate_light = light("CrateLight", "POINT", (0, 0, 1.0), 0, (255, 255, 255), 0.4)
 reveal_light = light("RevealLight", "POINT", (0, -2.2, 3.6), 0, (255, 255, 255), 0.6)
+glint_light = light("GlintLight", "POINT", (0, 0, 3), 0, (255, 250, 240), 0.08)
 
 world = bpy.data.worlds.new("Nuit"); sc.world = world; world.use_nodes = True
 bg = world.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = (*srgb((22, 22, 38)), 1); bg.inputs["Strength"].default_value = 1.0
@@ -204,10 +205,12 @@ def make_timeline(r):
     climax = t
     rs = climax + 0.25
     rise = 1.0 + 0.2 * k
-    hs = rs + rise + 0.2
+    sc0 = rs + rise
+    showcase = 1.8 + 0.4 * k  # présentation : l'arme fait un tour lent, la caméra glisse, reflet sur la lame
+    hs = sc0 + showcase
     hold = 2.5
     return {"rarity": r, "rank": k, "steps": steps, "fake": fake, "climax": climax, "revealStart": rs,
-            "rise": rise, "holdStart": hs, "hold": hold, "duration": hs + hold,
+            "rise": rise, "showcaseStart": sc0, "showcase": showcase, "holdStart": hs, "hold": hold, "duration": hs + hold,
             "frames": int(round((hs + hold) * FPS)) + 1}
 
 
@@ -328,6 +331,11 @@ def frame_state(tl, t):
         spin = math.radians(360 * turns * ease_out_quart(u))
         tilt = math.radians(-28 * ease_in_out(seg(t, rs + tl["rise"] * 0.4, rs + tl["rise"])))
         bob, yaw = 0.0, 0.0
+        sc0, sd = tl["showcaseStart"], tl["showcase"]
+        if sc0 <= t < hs:  # présentation : un tour lent complet autour de l'axe long, l'arme se soulève un peu
+            v = seg(t, sc0, hs)
+            yaw = math.radians(360 * ease_in_out(v))
+            bob = 0.18 * math.sin(math.pi * v)
         if t >= hs:
             ph = (t - hs) / tl["hold"]
             bob = 0.06 * math.sin(2 * math.pi * ph)
@@ -339,7 +347,7 @@ def frame_state(tl, t):
         S["Rays"] = (Matrix.Scale(0.001, 4), tier_color(k), 0.0, 0.0)
     else:
         u = ease_out_cubic(seg(t, cl, cl + 0.7))
-        alpha = [0.05, 0.12, 0.18, 0.24][k - 1] * u
+        alpha = [0.035, 0.07, 0.10, 0.13][k - 1] * u
         speed = k * (360 / NR) / tl["hold"]  # tour entier de motif sur la boucle de pose : la boucle est sans raccord
         ang = math.radians(speed * (t - hs)) if t >= hs else math.radians(-speed * 0.5 * (hs - t) ** 2 / max(1e-3, hs - cl))
         S["Rays"] = (Matrix.Translation(HERO + Vector((0, 0.9, 0))) @ Matrix.Rotation(ang, 4, "Y") @ Matrix.Scale((0.45 + 0.12 * k) * u + 0.001, 4),
@@ -350,13 +358,17 @@ def frame_state(tl, t):
     pre = ease_in_out(seg(t, 0, cl))
     pos, tgt = P0.lerp(P1, pre), T0.copy()
     if t >= cl:
-        u = ease_in_out(seg(t, cl + 0.1, rs + tl["rise"]))
-        pos = pos.lerp(Vector((0, -7.4, 3.0)), u)
-        tgt = tgt.lerp(HERO + Vector((0, 0, -0.35)), u)
-        if k == 4:  # Mythique : la caméra tourne autour de l'arme
-            orbit = math.radians(28 * ease_in_out(seg(t, cl, rs + tl["rise"])))
-            off = pos - tgt
-            pos = tgt + Matrix.Rotation(orbit, 3, "Z") @ off
+        sc0 = tl["showcaseStart"]
+        u = ease_in_out(seg(t, cl + 0.1, sc0))
+        pos = pos.lerp(Vector((0, -5.3, 3.3)), u)  # montée : on se rapproche, plan un peu bas (héroïque)
+        tgt = tgt.lerp(HERO + Vector((0, 0, 0.05)), u)
+        v = ease_in_out(seg(t, sc0, hs))
+        pos = pos.lerp(Vector((0, -6.1, 3.05)), v)  # présentation : on recule pour la pose finale
+        tgt = tgt.lerp(HERO + Vector((0, 0, -0.05)), v)
+        side = -(32 + 8 * (k == 4))  # la caméra part sur le côté pendant la montée puis glisse vers la face
+        orbit = math.radians(side * ease_in_out(seg(t, cl, sc0)) * (1 - v))
+        off = pos - tgt
+        pos = tgt + Matrix.Rotation(orbit, 3, "Z") @ off
     shake = amp * 1.4 + (0.10 * k * (1 - seg(t, cl, cl + 0.45)) ** 2 if t >= cl else 0.0)
     pos = pos + Vector((shake * math.sin(2 * math.pi * 21 * t), 0, shake * math.sin(2 * math.pi * 27 * t + 1.1)))
     fov = 34.0
@@ -375,7 +387,12 @@ def frame_state(tl, t):
         S["CrateLight"] = (col, e)
     else:
         S["CrateLight"] = (tier_color(k), 150 * k + 1400 * k * (1 - seg(t, cl, cl + 0.6)) ** 2)
-    S["RevealLight"] = (lerp3((1, 1, 1), tier_color(k), 0.35), 0 if t < rs else 260 * ease_out_cubic(seg(t, rs, rs + 0.6)) * (1 + 0.25 * (k - 1)))
+    sc0, sd = tl["showcaseStart"], tl["showcase"]
+    g0, g1 = sc0 + 0.3 * sd, sc0 + 0.72 * sd
+    gu = seg(t, g0, g1)
+    anc = S["WeaponAnchor"]
+    S["GlintLight"] = (anc @ Vector((0, -0.35, lerp(-1.4, 1.4, ease_in_out(gu)))), 0.0 if gu in (0.0, 1.0) else 900 * math.sin(math.pi * gu))
+    S["RevealLight"] = (lerp3((1, 1, 1), tier_color(k), 0.2), 0 if t < rs else 480 * ease_out_cubic(seg(t, rs, rs + 0.6)) * (1 + 0.25 * (k - 1)))
     return S
 
 
@@ -387,6 +404,10 @@ def events(tl):
         ev.append({"t": round(tl["fake"][0], 3), "name": "fakeout"})
     ev.append({"t": round(tl["climax"], 3), "name": "climax", "burst": [20, 45, 80, 130][tl["rank"] - 1]})
     ev.append({"t": round(tl["revealStart"], 3), "name": "reveal"})
+    sc0, sd = tl["showcaseStart"], tl["showcase"]
+    ev.append({"t": round(sc0, 3), "name": "showcase"})
+    ev.append({"t": round(sc0 + 0.3 * sd, 3), "name": "glint", "duration": round(0.42 * sd, 3)})
+    ev.append({"t": round(sc0 + 0.72 * sd, 3), "name": "flare"})
     ev.append({"t": round(tl["holdStart"], 3), "name": "hold"})
     return ev
 
@@ -433,8 +454,93 @@ def spark_state(sp, t):
     pos = p0 + v * dt + Vector((0, 0, -7.0 * dt * dt / 2))
     vel = v + Vector((0, 0, -7.0 * dt))
     rot = vel.normalized().to_track_quat("Z", "Y").to_matrix().to_4x4()
-    col = lerp3((1, 0.95, 0.8), tier_color(tier), min(1, u * 2))
-    return Matrix.Translation(pos) @ rot @ Matrix.Scale(1 - u * 0.7, 4), col, 20 * (1 - u) + 3, 1 - u ** 2
+    col = lerp3((1, 0.97, 0.9), tier_color(tier), min(1, u * 6))  # blanc chaud une fraction de seconde, puis couleur de rareté
+    return Matrix.Translation(pos) @ rot @ Matrix.Scale(1 - u * 0.7, 4), col, 9 * (1 - u) + 3, 1 - u ** 2
+
+
+# ---------------------------------------------------------------- particules de présentation (vidéo ; en jeu : ParticleEmitter)
+def make_pool(prefix, n, build):
+    out = []
+    for j in range(n):
+        bm = bmesh.new(); build(bm)
+        ob = new_obj(f"{prefix}{j:03d}", bm, M["fx"], None, coll_video)
+        ob["ks_color"] = [1.0, 1.0, 1.0]; ob["ks_power"] = 0.0; ob["ks_alpha"] = 0.0
+        ob.visible_shadow = False
+        out.append(ob)
+    return out
+
+
+def _ember(bm):
+    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.035)
+
+
+def _mote(bm):
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.06)
+
+
+def _flare(bm):  # étoile à 4 branches (deux losanges croisés), dans le plan XZ
+    for (ax, az, bx, bz) in ((1.0, 0, 0, 0.09), (0, 1.0, 0.09, 0), (0.45, 0.45, -0.05, 0.05), (-0.45, 0.45, 0.05, 0.05)):
+        vs = [bm.verts.new((ax, 0, az)), bm.verts.new((bx, 0, bz)), bm.verts.new((-ax, 0, -az)), bm.verts.new((-bx, 0, -bz))]
+        bm.faces.new(vs)
+
+
+EMBERS = make_pool("Ember", 100, _ember)
+MOTES = make_pool("Mote", 40, _mote)
+FLARE = make_pool("Flare", 1, _flare)[0]
+HERO_C = Vector((0, -0.4, 3.15))
+
+
+def ember_state(tl, j, t):
+    """Braises qui montent de la caisse ouverte (période = boucle de pose, donc boucle sans raccord)."""
+    k, sc0 = tl["rank"], tl["revealStart"]
+    if j >= 15 + 12 * k or t < sc0:
+        return None
+    rnd = random.Random(1000 + j)
+    P = tl["hold"]
+    ph = ((t - sc0) / P + rnd.random()) % 1.0
+    x0, y0 = rnd.uniform(-0.9, 0.9), rnd.uniform(-0.55, 0.55)
+    h = rnd.uniform(2.5, 4.5)
+    wob = 0.15 * math.sin(2 * math.pi * (ph * 2 + rnd.random()))
+    pos = Vector((x0 + wob, y0, 1.2 + h * ph))
+    fade = seg(t, sc0, sc0 + 0.6)
+    a = math.sin(math.pi * ph) * fade
+    col = lerp3(tier_color(k), (1, 1, 1), 0.1 * rnd.random())
+    return Matrix.Translation(pos) @ Matrix.Scale(0.5 + 0.6 * (1 - ph), 4), col, 4 + k, 0.85 * a
+
+
+def mote_state(tl, j, t):
+    """Lucioles en orbite autour de l'arme sur trois anneaux inclinés (vitesse = tours entiers par boucle)."""
+    k, sc0 = tl["rank"], tl["showcaseStart"]
+    if j >= 10 + 7 * k or t < sc0:
+        return None
+    rnd = random.Random(2000 + j)
+    P = tl["hold"]
+    ring = j % 3
+    radius = [1.25, 1.55, 1.85][ring]
+    turns = [1, -1, 2][ring]
+    ang = 2 * math.pi * (turns * (t - sc0) / P + j / (10 + 7 * k))
+    tilt = Matrix.Rotation(math.radians([20, -35, 60][ring]), 3, "X") @ Matrix.Rotation(math.radians(30 * ring), 3, "Y")
+    pos = HERO_C + tilt @ Vector((radius * math.cos(ang), radius * math.sin(ang), 0.12 * math.sin(3 * ang)))
+    a = seg(t, sc0, sc0 + 0.8) * (0.65 + 0.35 * math.sin(2 * math.pi * ((t - sc0) / P * 2 + rnd.random())))
+    return Matrix.Translation(pos) @ Matrix.Scale(0.7, 4), tier_color(k), 5 + k, a
+
+
+def flare_state(tl, t, cam_m):
+    """Étoile de reflet à la pointe de l'arme à la fin du reflet."""
+    sc0, sd = tl["showcaseStart"], tl["showcase"]
+    t0 = sc0 + 0.72 * sd
+    u = seg(t, t0 - 0.12, t0 + 0.4)
+    if u <= 0 or u >= 1:
+        return None
+    anc = frame_state_cache["WeaponAnchor"]
+    pos = anc @ Vector((0, -0.3, 1.25))
+    sca = math.sin(math.pi * u) ** 1.5 * (0.3 + 0.07 * tl["rank"])
+    rot = cam_m.to_quaternion().to_matrix().to_4x4() @ Matrix.Rotation(math.radians(90), 4, "X")  # face caméra
+    rot = rot @ Matrix.Rotation(math.radians(90 * u), 4, "Y")
+    return Matrix.Translation(pos) @ rot @ Matrix.Scale(sca + 0.001, 4), lerp3((1, 1, 1), tier_color(tl["rank"]), 0.3), 40, 1.0
+
+
+frame_state_cache = {}
 
 
 # ---------------------------------------------------------------- clés
@@ -466,11 +572,31 @@ for r in RARITIES:
     for f in range(1, tl["frames"] + 1):
         t = (f - 1) / FPS
         S = frame_state(tl, t)
+        frame_state_cache.clear(); frame_state_cache.update(S)
+        for pool, fn in ((EMBERS, ember_state), (MOTES, mote_state)):
+            for j, ob in enumerate(pool):
+                st = fn(tl, j, t)
+                if st is None:
+                    if f in (1, tl["frames"]) or fn(tl, j, t + 1 / FPS) is not None:
+                        key_obj(ob, Matrix.Scale(0.0001, 4), f); key_fx(ob, (1, 1, 1), 0, 0, f)
+                else:
+                    m, col, pw, al = st
+                    key_obj(ob, m, f); key_fx(ob, col, pw, al, f)
+        stf = flare_state(tl, t, S["RevealCam"][0])
+        if stf is None:
+            key_obj(FLARE, Matrix.Scale(0.0001, 4), f); key_fx(FLARE, (1, 1, 1), 0, 0, f)
+        else:
+            m, col, pw, al = stf
+            key_obj(FLARE, m, f); key_fx(FLARE, col, pw, al, f)
         for n, v in S.items():
             if n in ("RevealCam",):
                 m, fov = v
                 key_obj(cam, m, f)
                 cam_data.angle = math.radians(fov); cam_data.keyframe_insert("lens", frame=f)
+            elif n == "GlintLight":
+                pos, e = v
+                glint_light.location = pos; glint_light.keyframe_insert("location", frame=f)
+                glint_light.data.energy = e; glint_light.data.keyframe_insert("energy", frame=f)
             elif n in ("CrateLight", "RevealLight"):
                 col, e = v
                 ld = OBJS[n].data; ld.color = col; ld.energy = e

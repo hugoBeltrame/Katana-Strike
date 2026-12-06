@@ -217,6 +217,56 @@ function CrateReveal.Play(opts: Options): Handle
 	sparkHolder.Size = Vector3.new(2, 0.2, 1.4)
 	sparkHolder.Parent = stage
 	local sparks = makeEmitter(sparkHolder, tColor) -- émet vers le haut (+Y) de sparkHolder
+	local rank = ({ Rare = 1, Epique = 2, Legendaire = 3, Mythique = 4 } :: any)[opts.rarity] or 1
+
+	-- présentation de l'arme (mêmes effets que la vidéo Blender) : braises qui montent, lucioles autour de l'arme,
+	-- reflet qui glisse le long de la lame, étoile à la pointe
+	local embers = makeEmitter(sparkHolder, tColor)
+	embers.Color = ColorSequence.new(tColor)
+	embers.Speed = NumberRange.new(1.5, 3)
+	embers.SpreadAngle = Vector2.new(20, 20)
+	embers.Acceleration = Vector3.new(0, 0.4, 0)
+	embers.Drag = 0
+	embers.Lifetime = NumberRange.new(1.4, 2.4)
+	embers.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.07), NumberSequenceKeypoint.new(1, 0) })
+	embers.Squash = NumberSequence.new(0)
+	local auraHolder = Instance.new("Part")
+	auraHolder.Anchored, auraHolder.CanCollide, auraHolder.Transparency = true, false, 1
+	auraHolder.Shape = Enum.PartType.Ball
+	auraHolder.Size = Vector3.one * 3.2
+	auraHolder.Parent = stage
+	local aura = makeEmitter(auraHolder, tColor)
+	aura.Color = ColorSequence.new(tColor)
+	aura.Shape = Enum.ParticleEmitterShape.Sphere
+	aura.ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface
+	aura.ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward
+	aura.Speed = NumberRange.new(0.2, 0.6)
+	aura.Acceleration = Vector3.zero
+	aura.Drag = 0
+	aura.Lifetime = NumberRange.new(1.5, 2.5)
+	aura.RotSpeed = NumberRange.new(-90, 90)
+	aura.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.3, 0.14), NumberSequenceKeypoint.new(1, 0) })
+	aura.Squash = NumberSequence.new(0)
+	local flareFx = makeEmitter(auraHolder, Color3.new(1, 1, 1))
+	flareFx.Color = ColorSequence.new(Color3.new(1, 1, 1), tColor)
+	flareFx.Speed = NumberRange.new(0)
+	flareFx.Lifetime = NumberRange.new(0.45)
+	flareFx.Acceleration = Vector3.zero
+	flareFx.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(0.3, 0.9 + 0.15 * rank), NumberSequenceKeypoint.new(1, 0) })
+	flareFx.Squash = NumberSequence.new(0)
+	flareFx.RotSpeed = NumberRange.new(200)
+	flareFx.LockedToPart = true
+	local glintHolder = Instance.new("Part")
+	glintHolder.Anchored, glintHolder.CanCollide, glintHolder.Transparency = true, false, 1
+	glintHolder.Size = Vector3.one * 0.1
+	glintHolder.Parent = stage
+	local glint = Instance.new("PointLight")
+	glint.Range = 4
+	glint.Brightness = 0
+	glint.Color = Color3.fromRGB(255, 250, 240)
+	glint.Parent = glintHolder
+	local glintStart, glintDur = -1, 1
+	flareFx.Parent = glintHolder -- l'étoile part de la pointe, à la fin du reflet
 
 	-- caméra + post-effets
 	local camera = Workspace.CurrentCamera
@@ -295,6 +345,15 @@ function CrateReveal.Play(opts: Options): Handle
 			playSound("Fakeout")
 		elseif ev.name == "reveal" then
 			playSound("Reveal_" .. opts.rarity)
+			embers.Rate = 4 + 4 * rank
+		elseif ev.name == "showcase" then
+			aura.Rate = 6 + 5 * rank
+			playSound("Showcase")
+		elseif ev.name == "glint" then
+			glintStart, glintDur = ev.t, ev.duration or 1
+			playSound("Glint")
+		elseif ev.name == "flare" then
+			flareFx:Emit(1)
 		end
 		if opts.onEvent then
 			task.spawn(opts.onEvent, ev.name, ev)
@@ -343,6 +402,16 @@ function CrateReveal.Play(opts: Options): Handle
 			end
 			-- repère de boîte de l'arme = WeaponAnchor ; le pivot garde son décalage, mis à l'échelle
 			weapon:PivotTo(anchor * CFrame.new(weaponFit.Position * (scale / weaponOrigScale)) * weaponFit.Rotation)
+		end
+		local anchorCF = STAGE_CF * sampleCF(clip.tracks.WeaponAnchor, f)
+		auraHolder.CFrame = CFrame.new(anchorCF.Position)
+		local gu = math.clamp((tt - glintStart) / glintDur, 0, 1)
+		if glintStart >= 0 and gu > 0 and gu < 1 then
+			local e = gu * gu * (3 - 2 * gu)
+			glintHolder.CFrame = anchorCF * CFrame.new(0, -0.35, -1.4 + 2.8 * e) -- axe long = ZVector de l'ancre, -Y = vers la caméra
+			glint.Brightness = 8 * math.sin(math.pi * gu)
+		else
+			glint.Brightness = 0
 		end
 		-- caméra
 		local cam = clip.camera
@@ -394,7 +463,7 @@ function CrateReveal.Play(opts: Options): Handle
 			-- événements sautés : on ne garde que les effets de l'ouverture
 			while evIndex <= #events and events[evIndex].t <= hold do
 				local ev = events[evIndex]
-				if ev.name == "climax" or ev.name == "reveal" then
+				if ev.name == "climax" or ev.name == "reveal" or ev.name == "showcase" then
 					fire(ev)
 				end
 				evIndex += 1
