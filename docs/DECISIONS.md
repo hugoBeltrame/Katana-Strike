@@ -3,6 +3,22 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-029 — Plus de socles de classe, 1re personne avec la classe du menu K, Éventail calé sur le vent, chiffres de dégâts style BD
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Colin ; menus et HUD : accord de Hugo relayé par Colin) · combat (Colin) + menus (Hugo)
+- **Socles retirés** : les 12 socles (`TrainingArena`, `D_Temple3v3/SalleEntrainement`, `C_Dojo2v2/DojoEntrainement/SalleEntrainement2`)
+  sont rangés dans `ServerStorage/Backup_MAP006/Socles`. `TrainingService` : un joueur qui entre dans une zone `KS_TrainingArena`
+  devient combattant avec la classe de son personnage (attribut `LobbyClass`, choisie au menu K, D-028). Changer de classe au menu K
+  dans la zone change la classe d'entraînement. `CombatConfig.Training.PadHeight` supprimé.
+- **1re personne** : `FirstPersonController` passe en 1re personne verrouillée dès que le personnage a `ClassId` **ou** `LobbyClass`
+  (lobby compris). Le curseur est libéré par un bouton `Modal` visible (ce que fait déjà le menu des classes) : tout menu ouvert doit en avoir un.
+- **Éventail** : l'onde ne touche plus que ce qui est à ±`Gust.HitDepth` (1,6 studs) du front du vent (avant : toute cible devant
+  l'onde, à n'importe quelle distance, dans la largeur). Les dégâts suivent donc la portée (`Gust.Range`) et la durée de l'animation.
+- **Chiffres de dégâts** : `Combat/DamageService/DamagePop` (serveur) est appelé par `DamageService.ApplyDamage` (joueurs) et par
+  `TrainingService.HitDummy` (mannequins), le client anime (`Combat/DamagePopController`). Types : `Hit` (jaune → orange),
+  `Big` (≥ 30), `Crit` (tir à la tête, rouge, « ! »), `Poison` (vert toxique, contour violet), « K.O. ! ». Seul l'attaquant voit le chiffre.
+  `TrainingService.HitDummy(model, amount, attacker, kind?)` et nouveau `TrainingService.PoisonDummy(model, attacker, cfg)` (Sarbacane :
+  poison aussi sur les mannequins, ticks sans pousser le ragdoll). Réglages `TrainingDummyConfig.DamagePop`.
+
 ## D-028 — Menu « Choisissez votre voie », sauvegarde de la classe, réticules par classe
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · systèmes de Hugo (profil, menus)
 - **Profil v2** : nouveau champ `classChosen` (DataService.CURRENT_VERSION = 2). Migration 1 -> 2 : les profils existants passent à
