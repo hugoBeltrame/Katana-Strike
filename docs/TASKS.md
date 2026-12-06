@@ -99,6 +99,8 @@
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 | UI-011 | Menu « Choisissez votre voie » (4 classes), sauvegarde de la classe, réticules par classe | Hugo | haute | En vérification | P3 | FPS-014 |
+| MM-004 | Matchmaking fiable à 2 joueurs : match lancé en Studio, tickets fantômes, échec de téléportation, mode choisi sur la carte (D-033) | Hugo | critique | En vérification | P4 | MM-003 |
+| UI-013 | Menu principal en hub (Jouer, Inventaire, Boutique, Profil, Classement), sélection des modes, barre de file d'attente (D-033) | Hugo | haute | En vérification | P7 | UI-012 |
 | UI-012 | D-029 : HUD minimal du lobby, fenêtre Paramètres (anti-lag, SFX, musique, codes), menus au style du menu des classes, plus d'ouverture auto | Colin (IA, accord de Hugo) | haute | En vérification (Hugo relit UIKit / MainMenuController) | P7 | UI-011 |
 | FPS-014 | Classes Sarbacane et Éventail, Katana plus rapide, costumes Blender des 4 classes, icônes, sons | Hugo | haute | En vérification | P3 | FPS-013 |
 | FPS-013 | Corrections gameplay : Shuriken rééquilibré, glissade, parade complète, sang à l'écran, poussière, marche, costumes, sons | Hugo | haute | En vérification | P3 | FPS-012 |

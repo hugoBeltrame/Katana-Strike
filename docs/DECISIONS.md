@@ -3,6 +3,29 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-033 — Matchmaking fiable à 2 joueurs, menu principal en hub, barre de file d'attente
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · systèmes de Hugo (matchmaking, menus) + 1 ligne dans `TrainingService` (Colin)
+- **Bug du test à 2** : dans Studio, une partie trouvée n'était jamais lancée (la téléportation n'existe pas dans Studio : le serveur
+  annonçait seulement « Match trouvé »). Maintenant `MatchService.StartLocalMatch(spec)` (Studio seulement) joue le match sur le serveur
+  de test : attribut joueur `KS_InMatch`, `LobbyService` « InMatch », sortie de l'entraînement, `RoundService.StartMatch`, résultats
+  appliqués comme en vrai (profils `_Studio`), puis réapparition au lobby. Test à 2 : Studio > Test > Serveur et clients (2 joueurs).
+- **Tickets fantômes** : chaque ticket a un battement `seenAt` (toutes les 8 s, `GameConfig.Matchmaking.HeartbeatSec`). Un ticket sans
+  battement depuis 30 s (`StaleTicketSec` : serveur arrêté, playtest coupé) est ignoré puis retiré : avant, il pouvait être apparié avec
+  un vrai joueur, qui partait seul en match (annulé faute d'adversaire). Deux tickets d'un même joueur ne vont jamais dans le même match.
+- **Téléportation** : un échec signalé après coup par Roblox (`TeleportInitFailed`) rend le joueur disponible et le prévient (avant :
+  bloqué en « Téléportation »). Le verrou du serveur élu est rendu à l'arrêt.
+- **`StartSearch(mode?, format?)`** : la carte cliquée dans le menu règle le mode et le format du groupe (`PartyService.Configure`,
+  mêmes règles que `PartyAction`) puis lance la recherche. Sans argument : comme avant.
+- **Menu principal (hub)** (`UI/MainMenuController`) : plein écran encre + flou, titre calligraphié, JOUER, INVENTAIRE, BOUTIQUE, PROFIL,
+  CLASSEMENT, Paramètres, Fermer ; carte du joueur (niveau, pièces, rang, classe favorite, changer de classe). Chaque entrée ouvre sa page
+  (glissement, en-tête kanji + titre, « Retour », Échap / Retour arrière / B). Entrée en cascade, survol (contour, zoom, trait de pinceau).
+  Le bouton du HUD devient « Menu principal » [M] ; le HUD se cache quand le menu est ouvert.
+- **Jouer = sélection des modes** (`UI/LobbyController`) : 6 cartes (Unranked / Ranked × 1v1 / 2v2 / 3v3) ; un clic lance la recherche.
+  Ranked verrouillé (progression affichée), groupe trop grand, chef seulement. Groupe, invitations et classe restent sur la page.
+- **Barre de file d'attente** (`UI/MatchmakingController`, `KS_QueueBar`) : en haut de l'écran dès que la recherche démarre (le menu se
+  ferme) : mode, chrono en direct `00:00`, « Annuler » + touche X (manette : Select). États Trouvé / Téléportation / Match lancé.
+- **Profil** : classe favorite = classe la plus jouée en match (`stats.classGames`, ajouté aux anciens profils par `reconcile`).
+
 ## D-032 — Nuit moins lumineuse, pluie plus rare, même météo partout, commandes admin d'ambiance
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Colin) · combat / map (Colin) : `EnvironmentService`, `EnvironmentController`, `EnvironmentConfig`
 - **Nuit** : ambiances de nuit plus sombres (luminosité 1,2 → 0,75, exposition 0,32 → 0,05, bloom 0,9 → 0,4, lumière bleutée de lune). Lanternes : `NightBoost` 1,8 → 0,6, portée × 0,8 (`RangeMul`), papier néon assombri (`NeonDim`). Lumières d'intérieur (`KS_Interior`) × 0,55 la nuit (`InteriorNight`), 1 le jour. Lune de sang moins éclatante.

@@ -211,9 +211,9 @@ Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Pa
 ### `Remotes/Competitive` (Hugo)
 | Nom | Type | Sens | Arguments | Limite |
 |---|---|---|---|---|
-| `StartSearch` | RemoteEvent | C→S | — (mode et format pris dans le groupe) | 1/2 s |
+| `StartSearch` | RemoteEvent | C→S | `mode?: Mode, format?: Format` (D-033 : appliqués au groupe avant la recherche ; sans argument = mode et format du groupe) | 1/2 s |
 | `CancelSearch` | RemoteEvent | C→S | — | 1/s |
-| `SearchState` | RemoteEvent | S→C | `{ status: "Idle" \| "Searching" \| "Found" \| "Teleporting" \| "Error", mode?, format?, startedAt?: number (os.time, le client calcule le temps écoulé), reason: string? }` | — |
+| `SearchState` | RemoteEvent | S→C | `{ status: "Idle" \| "Searching" \| "Found" \| "Teleporting" \| "InMatch" \| "Error", mode?, format?, startedAt?: number (os.time ; le client compare à `workspace:GetServerTimeNow()`), reason: string? }` (`InMatch` : match lancé sur le serveur de test Studio, D-033) | — |
 | `GetLeaderboard` | RemoteFunction | C→S | `format: Format` ; renvoie `{ { position, userId, name, mmr, rankId, division } }` (top 50 de la saison, cache 60 s) | 3/5 s |
 | `MatchSummary` | RemoteEvent | S→C | `{ matchId, mode, format, yourTeam, winnerTeam?, score, reason, xpGained, coinsGained, levelsGained, itemsGained, mmrDelta?, rankBefore?, rankAfter?, rankedUnlock, justUnlockedRanked }` (`rank*` = `{ rankId, division }`, Ranked seulement) | — |
 
