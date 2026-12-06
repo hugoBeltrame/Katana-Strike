@@ -3,6 +3,15 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-032 — Nuit moins lumineuse, pluie plus rare, même météo partout, commandes admin d'ambiance
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Colin) · combat / map (Colin) : `EnvironmentService`, `EnvironmentController`, `EnvironmentConfig`
+- **Nuit** : ambiances de nuit plus sombres (luminosité 1,2 → 0,75, exposition 0,32 → 0,05, bloom 0,9 → 0,4, lumière bleutée de lune). Lanternes : `NightBoost` 1,8 → 0,6, portée × 0,8 (`RangeMul`), papier néon assombri (`NeonDim`). Lumières d'intérieur (`KS_Interior`) × 0,55 la nuit (`InteriorNight`), 1 le jour. Lune de sang moins éclatante.
+- **Pluie** : tirage toutes les 300 s, chance 0,08 (environ 5 % du temps au lieu d'environ 23 %).
+- **Même météo partout** : la salle d'entraînement du lobby n'est plus une « zone d'arène » (`EnvironmentConfig.Arena.IncludeTraining = false`) : même pluie, même nuit, même lune que le reste de la map. Les serveurs de match (`KS_Arena`) gardent la visibilité imposée.
+- **Commandes admin** (chat, `TextChatCommand` créées par `EnvironmentService`) : `/heure 22` (ou `22:30`, `auto`), `/meteo pluie | clair | auto`, `/lune rouge | normale | auto`, `/env`. Admins : `EnvironmentConfig.Admin.UserIds` (Colin) + propriétaire du jeu ; tout le monde en test Studio. Le serveur vérifie l'admin, limite à 1 commande/s, valide les arguments.
+  Le choix vaut pour **tous les serveurs** (MessagingService `ks_env_admin`) et pour ceux qui démarrent ensuite (MemoryStore, même nom), pendant 1 h (`OverrideSeconds`), puis retour au cycle normal partout au même instant. Réponse dans le chat via l'attribut joueur `KS_EnvMsg`.
+- **Conséquence pour Hugo** : rien à changer. Pour être admin, ajouter ton UserId dans `EnvironmentConfig.Admin.UserIds`.
+
 ## D-031 — Couleurs de classe dans le menu K et le HUD, HUD plus petit, chiffres de dégâts par classe
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Colin) · combat (Colin) + 3 lignes dans les menus de Hugo (accord D-029)
 - **Menu K** : le cercle (enso) autour de chaque kanji prend l'accent de sa classe (`ClassPresentation.Accent` : Katana rouge, Ninja violet, Sarbacane vert, Éventail bleu). Le cercle de classe du `KS_Hud` aussi.
