@@ -3,6 +3,32 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-034 — Vote de carte, 4 arènes Blender, objets destructibles, mise en scène des manches, écrans de fin
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (chantier combat D-022) · **à relire par Colin** (RoundService, capacités, CombatUI)
+- **Vote de carte** (`Competitive/MapVoteService`, appelé par `MatchService` avant `RoundService.StartMatch`) : 15 s, chaque joueur du match vote
+  (et peut changer d'avis), votes visibles en direct (avatars + pseudos sur chaque carte). Carte la plus votée ; égalité = tirage parmi
+  les cartes en tête ; aucun vote = tirage. Tout le monde a voté = fin 3 s plus tard. Remotes `Competitive/MapVote` (S→C), `Competitive/CastVote` (C→S).
+  Client : `UI/MapVoteController` (plein écran, aperçus = captures Studio envoyées en images). Réglages : `Shared/Config/MapConfig`.
+- **4 arènes** (`ServerStorage/Maps/Foret`, `Village`, `Ruine`, `Port`, ~120 × 120 studs, murs invisibles, `SpawnA1..3` / `SpawnB1..3`) :
+  Forêt de cèdres (collines, falaise, cèdres serrés, rochers, sanctuaire), Village de Hanazono (rue pavée, ruisseau, maisons, toits accessibles
+  par échelles, cours intérieures), Entrepôt abandonné (2 niveaux, mezzanines, passerelle cassée, couloirs, gravats), Port d'Umibe (quais,
+  pontons, barques, cabanes, eau jusqu'à la taille). Modèles faits dans Blender (`blender/arena_ks.py`, 37 modèles, une pièce par matériau
+  comme les kits de Colin) dans `ServerStorage/ArenaKit/<Thème>` ; construction par code avec `ServerStorage/MapTools/ArenaBuilder`.
+  Toutes les arènes sont au même endroit (centre 0, 150, 1500) : une seule est chargée à la fois. Dojo reste la carte de secours.
+- **Objets destructibles** (`Combat/DestructibleService`, tag `KS_Destructible`, attributs `Kind` = Wood | Jar | Paper, `MaxHealth`) :
+  caisses, jarres, shōji, portes en bois, barrières, tonneaux, paravents. Touchés par le sabre (arc), la projection, les shurikens, les
+  fléchettes et l'onde de l'Éventail (`ctx.Destructibles` dans les capacités). Cassés = invisibles et traversables ; éclats, poussière et son
+  chez chaque client (`Combat/DestructibleFxController`, remote `Combat/Destructible`). Tout est remis à neuf au début de chaque manche.
+- **Manches** (`RoundService`) : fondu au noir avant chaque apparition (`RoundEvent.transition`), remise à neuf de la carte, puis décompte.
+  Client `UI/RoundFxController` : « 3, 2, 1 » (kanji, ensō, taiko), « COMBAT ! » (choc de lames, tremblement), bannière de fin de manche,
+  musique de combat dans le SoundGroup `KS_Musique` (réglage Musique des Paramètres). Le bandeau de `CombatUIController` est désactivé.
+- **Fin de match** (`UI/MatchSummaryController`) : plein écran, grand kanji (勝 / 敗 / 引), score animé, manches une par une, statistiques
+  (éliminations, morts, dégâts), récompenses, Ranked ou déblocage, sons victoire / défaite, compte à rebours du retour au lobby.
+  `MatchSummary` contient en plus `rounds`, `stats`, `mapId`.
+- **Sons** (`blender/sfx3_ks.py`) : atlas 3 `81662551782454` (taiko, choc, casses, vote, victoire, défaite, interface) et musique
+  `103654470889584`. **À autoriser pour l'expérience** ; sinon sons de secours publics (tambour APM, casses Pro Sound Effects, musique APM).
+- **Interface** : sons de survol / clic et petit rebond sur tous les boutons `UIKit`, `UIKit.Sound`, `UIKit.Pop` ; le HUD glisse en réapparaissant.
+
 ## D-033 — Matchmaking fiable à 2 joueurs, menu principal en hub, barre de file d'attente
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · systèmes de Hugo (matchmaking, menus) + 1 ligne dans `TrainingService` (Colin)
 - **Bug du test à 2** : dans Studio, une partie trouvée n'était jamais lancée (la téléportation n'existe pas dans Studio : le serveur
