@@ -3,6 +3,13 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-031 — Couleurs de classe dans le menu K et le HUD, HUD plus petit, chiffres de dégâts par classe
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Colin) · combat (Colin) + 3 lignes dans les menus de Hugo (accord D-029)
+- **Menu K** : le cercle (enso) autour de chaque kanji prend l'accent de sa classe (`ClassPresentation.Accent` : Katana rouge, Ninja violet, Sarbacane vert, Éventail bleu). Le cercle de classe du `KS_Hud` aussi.
+- **HUD** : `KS_Hud` et le HUD de combat (`CombatUIController`) réduits (`UIScale` 0,88). Nom de l'arme en bas à gauche retiré (`classText` caché).
+- **Dégâts** : `DamagePop.Show` pose l'attribut `ClassId` (classe de l'attaquant) sur `KS_DamagePop`. `DamagePopController` prend police, couleurs et taille dans `TrainingDummyConfig.DamagePop.Classes` :
+  Katana = Sarpanch Heavy, blanc → rouge ; Éventail = Kalam Bold, bleu ciel → bleu ; Sarbacane = Creepster, vert acide → vert (poison : vert toxique, contour violet) ; Ninja = Permanent Marker, lilas → violet. Le K.O. garde la couleur de la classe. Sans classe : couleurs d'avant.
+
 ## D-030 — Souris libre dans les menus, compétences partout dans le lobby, classe K à l'entraînement, ragdoll des mannequins
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Colin) · combat (Colin) + 2 lignes dans les menus de Hugo (accord D-029)
 - **Souris** : nouveau `Combat/MenuMouseController` (client, Priority 46). Un menu est ouvert quand un bouton `Modal` est affiché
