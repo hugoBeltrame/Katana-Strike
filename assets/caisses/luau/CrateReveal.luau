@@ -26,6 +26,9 @@ local data = require(script:WaitForChild("CrateAnimData")) :: any
 local CrateReveal = {}
 
 local STAGE_CF = CFrame.new(0, 4000, 0)
+-- Les pistes des pièces de la caisse sont « root⁻¹ × monde » converties par to_roblox (qui ajoute la rotation de repère C
+-- à gauche). Pour revenir au monde : root × C⁻¹ × piste. C = Blender -> Roblox = -90° autour de X. (corrigé en Studio)
+local ROOT_BASIS_INV = CFrame.new(0, 0, 0, -0.7071068, 0, 0, 0.7071068):Inverse()
 local LABEL = { Rare = "COMMUN / RARE", Epique = "ÉPIQUE", Legendaire = "LÉGENDAIRE", Mythique = "MYTHIQUE" }
 local SFX_FOLDER = "CrateSounds" -- facultatif : ReplicatedStorage/Assets/Sounds/CrateSounds/<événement> (Sound)
 
@@ -313,7 +316,26 @@ function CrateReveal.Play(opts: Options): Handle
 	local dupLabel = label(opts.duplicateText or "", 0.92, 0.035, Color3.fromRGB(230, 220, 190))
 	local hint = label("Clique pour passer", 0.965, 0.025, Color3.fromRGB(200, 200, 200))
 	hint.TextTransparency = 0.4
-	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	-- pendant la révélation : autres interfaces masquées, bras / arme 1re personne (Camera.KS_Viewmodel) invisibles
+	local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+	local hiddenGuis: { ScreenGui } = {}
+	for _, g in playerGui:GetChildren() do
+		if g:IsA("ScreenGui") and g.Enabled then
+			g.Enabled = false
+			table.insert(hiddenGuis, g)
+		end
+	end
+	local function setViewmodelHidden(hidden: boolean)
+		local vm = camera:FindFirstChild("KS_Viewmodel")
+		if vm then
+			for _, d in vm:GetDescendants() do
+				if d:IsA("BasePart") then
+					d.LocalTransparencyModifier = if hidden then 1 else 0
+				end
+			end
+		end
+	end
+	gui.Parent = playerGui
 
 	-- lecture
 	local fps = data.fps
@@ -376,7 +398,7 @@ function CrateReveal.Play(opts: Options): Handle
 			else
 				pose = cf(data.rest[name], 1)
 			end
-			local parentCF = if data.parents[name] == "CrateRoot" then root else STAGE_CF
+			local parentCF = if data.parents[name] == "CrateRoot" then root * ROOT_BASIS_INV else STAGE_CF
 			p.CFrame = parentCF * pose * offsets[name]
 			local sc = clip.scales[name]
 			if sc then
@@ -484,6 +506,12 @@ function CrateReveal.Play(opts: Options): Handle
 		if inputConn then
 			inputConn:Disconnect()
 		end
+		setViewmodelHidden(false)
+		for _, g in hiddenGuis do
+			if g.Parent then
+				g.Enabled = true
+			end
+		end
 		camera.CameraType = savedType
 		camera.CFrame = savedCF
 		camera.FieldOfView = savedFov
@@ -503,6 +531,7 @@ function CrateReveal.Play(opts: Options): Handle
 			evIndex += 1
 		end
 		render()
+		setViewmodelHidden(true)
 	end)
 	inputConn = UserInputService.InputBegan:Connect(function(input, processed)
 		if processed then
