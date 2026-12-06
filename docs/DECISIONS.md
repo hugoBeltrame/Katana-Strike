@@ -4,7 +4,7 @@
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
 ## D-039 — Caisses de skins : taux, pity, ouverture animée dans Blender
-- **Date** : 2026-12-06 · **Statut** : Proposée · IA de Colin · **à valider par Hugo** (profil, remotes, boutique, inventaire)
+- **Date** : 2026-12-06 · **Statut** : Appliquée à la demande de Colin (place v191), **à valider par Hugo** (profil v3, remotes, boutique, inventaire)
 - **Contexte** : demande de Colin : acheter des caisses, les garder dans l'inventaire, les ouvrir, toujours obtenir un skin
   d'arme (katana, éventail, shuriken, sarbacane), Mythique ≈ 1 sur 300, animations d'ouverture faites dans Blender.
 - **Décision (côté Colin, prête)** :

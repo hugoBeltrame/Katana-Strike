@@ -64,8 +64,8 @@
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | Terminé | P5 | INV-001, COMBAT-006 |
 | COS-002 | Katanas 3D (Blender) pour les skins | Colin | basse | Terminé | P5 | COS-001 |
 | COS-003 | Ajouter `skin_katana_or` dans `ItemConfig` | Hugo | basse | Terminé | P5 | COS-002 |
-| CRATE-001 | Caisses de skins : raretés, probabilités, pity, tirage, animations Blender | Colin | moyenne | En vérification | P5 | COS-004 |
-| CRATE-002 | Caisses de skins : achat, inventaire, ouverture (DataService, boutique, inventaire, remotes) | Hugo | moyenne | En attente | P5 | CRATE-001, COS-005 |
+| CRATE-001 | Caisses de skins : raretés, probabilités, pity, tirage, animations Blender | Colin | moyenne | Terminé | P5 | COS-004 |
+| CRATE-002 | Caisses de skins : achat, inventaire, ouverture (DataService, boutique, inventaire, remotes) | Hugo | moyenne | En vérification | P5 | CRATE-001, COS-005 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
@@ -542,7 +542,7 @@
 - **Description** : acheter des caisses en pièces, les garder dans l'inventaire (avec quantité), les ouvrir depuis l'inventaire
   (caisse retirée, skin tiré et donné dans la même mise à jour), taux affichés avant l'achat. Code proposé par l'IA de Colin
   dans `assets/caisses/hugo/` : **rien n'est posé dans les dossiers de Hugo sans son accord**.
-- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En attente — accord de Hugo sur le schéma du profil
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En vérification — **posé dans Studio le 2026-12-06 par l'IA de Colin, à la demande de Colin, sans l'accord préalable de Hugo : Hugo doit relire** (place v191, copies de ses 7 scripts dans `ServerStorage/_Backup_CRATE002`). Testé en Play : boutique avec taux, achat ×1/×5/×10, refus de pièces, ouverture depuis l'inventaire avec animation, pity, doublon remboursé, double clic refusé. Ancien texte : En attente — accord de Hugo sur le schéma du profil
   (`inventory.crates`, `crateState`), les remotes `Progression/BuyCrate`, `OpenCrate`, `GetCrateOdds`, le prix des caisses
   et les pages Boutique / Inventaire. Les 16 skins sont déjà dans `ItemConfig` (COS-005, D-036).
 - **Dépendances** : CRATE-001, COS-005
