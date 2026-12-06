@@ -3,6 +3,23 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-030 — Souris libre dans les menus, compétences partout dans le lobby, classe K à l'entraînement, ragdoll des mannequins
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Colin) · combat (Colin) + 2 lignes dans les menus de Hugo (accord D-029)
+- **Souris** : nouveau `Combat/MenuMouseController` (client, Priority 46). Un menu est ouvert quand un bouton `Modal` est affiché
+  (ScreenGui active, tous les parents visibles). Menu ouvert : `MouseBehavior.Default` + curseur visible, appliqué après la caméra
+  à chaque image. Plus aucun menu : retour au verrouillage au centre, curseur caché en 1re personne (le réticule le remplace).
+  Avant, la souris était bien libérée par le Modal, mais le curseur restait caché par `CrosshairController`. Tout nouveau menu doit avoir un bouton Modal.
+- **Compétences partout** : `CombatConfig.Training.CombatEverywhere = true`. Sur le serveur lobby, tout joueur qui a une classe
+  (attribut `LobbyClass`, menu K) devient combattant de l'équipe `Training` partout (plus seulement dans une salle). Pas de PvP au lobby
+  (même équipe), les mannequins restent les seules cibles. `false` = ancien comportement (salles seulement).
+- **Classe K à l'entraînement** : `TrainingService.Enter` remet aussi `LobbyClass` à la nouvelle classe. Avant, `LoadoutService`
+  ne changeait `LobbyClass` que hors entraînement, et la boucle de `TrainingService` remettait l'ancienne classe une seconde après (bloqué en Katana).
+- **Menus** : `MainMenuController` et `HudController` ne se cachent plus pour le combat du lobby (équipe `Training…`), seulement pour un vrai combat.
+- **Ragdoll des mannequins** : les `AlignOrientation` (« Redresse », « RedresseTorse ») avaient pour cible l'orientation de la pièce,
+  alors que leur attache est tournée autrement (kit Blender, face -Z). Au lancement, le ressort faisait pivoter chaque mannequin
+  de 90° à 180° (mesuré : 179° dans `TrainingArena`, 131° au temple 3v3) : il tournait le dos au joueur, et tombait donc du mauvais côté.
+  `DummyRagdoll.Setup` prend maintenant comme cible l'orientation de repos de l'attache (mesuré après : 0° pour les 11 mannequins).
+
 ## D-029 — Plus de socles de classe, 1re personne avec la classe du menu K, Éventail calé sur le vent, chiffres de dégâts style BD
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Colin ; menus et HUD : accord de Hugo relayé par Colin) · combat (Colin) + menus (Hugo)
 - **Socles retirés** : les 12 socles (`TrainingArena`, `D_Temple3v3/SalleEntrainement`, `C_Dojo2v2/DojoEntrainement/SalleEntrainement2`)
