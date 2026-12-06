@@ -64,6 +64,7 @@
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | Terminé | P5 | INV-001, COMBAT-006 |
 | COS-002 | Katanas 3D (Blender) pour les skins | Colin | basse | Terminé | P5 | COS-001 |
 | COS-003 | Ajouter `skin_katana_or` dans `ItemConfig` | Hugo | basse | Terminé | P5 | COS-002 |
+| COS-004 | 16 skins d'armes par rareté (Blender, en stock, non branchés) | Colin | basse | En vérification | P5 | COS-002 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
@@ -516,6 +517,15 @@
 - **Dossiers / fichiers** : `ReplicatedStorage/Shared/Config/ItemConfig`
 - **Validation** : le katana Or apparaît dans la boutique et s'équipe.
 - **Date** : 2026-12-05
+
+#### COS-004 — 16 skins d'armes par rareté (Blender, en stock)
+- **Description** : demande de Colin (2026-12-06). 4 classes (Katana, Éventail, Sarbacane, Ninja = Shuriken) × 4 raretés (Commun/Rare, Épique, Légendaire, Mythique). Géométrie propre à chaque skin (aucun recolor), rig à os rigides et 4 animations par skin (Equip, Idle en boucle, Attack, Inspect ; 30 i/s, position + rotation seulement). Katana : `skin_katana_shirasaya`, `_oni`, `_homura`, `_tenku`. Éventail : `skin_fan_tessen`, `_karasu`, `_raijin`, `_fujin`. Sarbacane : `skin_blowgun_bambou`, `_vipere`, `_jade`, `_mukade`. Shuriken : `skin_shuriken_hira`, `_fuma`, `_lotus`, `_eclipse`. **Pas encore importés ni branchés** (HUD, inventaire, boutique, `ItemConfig` inchangés).
+- **Responsable** : Colin · **Priorité** : basse · **Statut** : En vérification — modèles et animations vérifiés dans Blender (rendus + vidéos par classe, relecture FBX : os et clés présents) ; import Studio à faire par Colin
+- **Dépendances** : COS-002
+- **Dossiers / fichiers** : fichiers du projet `combat/skins-armes/` (README, `.blend` rangé Classe > Rareté > Skin, FBX modèle + 1 FBX par animation, `skins_meta.json` / `.csv`, `WeaponSkinsStock.luau`, rendus, vidéos, scripts). Cible à l'import : `Assets/Cosmetics/<ItemId>` et `Assets/Animations/WeaponSkins/<ItemId>` (Colin).
+- **Pour Hugo (plus tard)** : ItemId à ajouter dans `ItemConfig` ; types `FanSkin` / `BlowgunSkin` et emplacements équipés correspondants à créer (changement de contrat).
+- **Validation** : chaque skin s'importe comme rig dans Studio, les 4 animations se jouent sur l'arme, `Handle` présent.
+- **Date** : 2026-12-06
 
 ### P6 — Compétition (Hugo)
 
