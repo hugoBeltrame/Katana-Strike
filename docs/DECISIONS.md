@@ -18,6 +18,19 @@
   `Big` (≥ 30), `Crit` (tir à la tête, rouge, « ! »), `Poison` (vert toxique, contour violet), « K.O. ! ». Seul l'attaquant voit le chiffre.
   `TrainingService.HitDummy(model, amount, attacker, kind?)` et nouveau `TrainingService.PoisonDummy(model, attacker, cfg)` (Sarbacane :
   poison aussi sur les mannequins, ticks sans pousser le ragdoll). Réglages `TrainingDummyConfig.DamagePop`.
+- **Menu de partie** (`UI/MainMenuController`, Hugo, avec son accord) : ne s'ouvre plus à la connexion ni après un combat.
+  Il s'ouvre par le bouton « Lancer une partie » du HUD, la touche M ou un autel. Bouton « Fermer » ajouté, bouton `Modal` (souris libre).
+  Thème `UIKit.Theme` passé à la palette du menu des classes (encre, papier, rouge cramoisi `#C41824`, bords 1,5, coins 6) ;
+  boutons en police Black et majuscules (`UIKit.Upper`, accents gérés), contour rouge et léger zoom au survol. Tous les menus de Hugo suivent.
+- **HUD minimal du lobby** (`UI/HudController`, Priority 48) : carte « Classe [K] » cliquable (menu des classes), « Lancer une partie » [M],
+  « Paramètres » [P]. Masqué en combat / entraînement et sur un serveur de match. En 1re personne, **maintenir Alt** libère la souris pour cliquer.
+- **Paramètres** (`UI/SettingsController` + `Progression/SettingsService`, `Shared/Config/SettingsConfig`) : anti-lag (ombres, post-effets,
+  particules du décor ; attribut joueur `KS_AntiLag`), volume SFX (SoundGroup `KS_SFX`), volume musique (SoundGroup `KS_Musique`).
+  Sauvegardés dans le profil : `settings.antiLag`, `settings.sfx`, `settings.music` (bornés par le serveur).
+- **Codes récompense** (`Progression/CodeService`, `Shared/Config/CodeConfig`) : champ texte + « Valider » dans Paramètres.
+  Le serveur décide de tout : code inconnu ou déjà pris = « Code invalide ou déjà utilisé ». Codes pris dans `redeemedCodes[code] = os.time()`.
+  Codes actuels : `KATANA` (100 pièces), `BIENVENUE` (250 pièces). Ajouter un code = une ligne dans `CodeConfig.Codes`.
+- **Nouveaux remotes** `Remotes/Progression` : `GetSettings`, `SaveSettings`, `RedeemCode` (voir API_CONTRACTS).
 
 ## D-028 — Menu « Choisissez votre voie », sauvegarde de la classe, réticules par classe
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · systèmes de Hugo (profil, menus)

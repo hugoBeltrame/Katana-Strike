@@ -225,6 +225,9 @@ Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Pa
 | `Unequip` | RemoteEvent | C→S | `slot: "katanaSkin" \| "shurikenSkin" \| "effect" \| "title"` | 4/s |
 | `Equip` | RemoteEvent | C→S | `itemId: string` | 4/s |
 | `SelectClass` | RemoteEvent | C→S | `classId: ClassId` | 2/s (`Progression/LoadoutService` → `ClassService.SetClass` ; refus affiché par `Core/Notify`) |
+| `GetSettings` | RemoteFunction | C→S | — ; renvoie `{ antiLag: boolean, sfx: number, music: number }` (D-029, `Progression/SettingsService`) | 2/s |
+| `SaveSettings` | RemoteEvent | C→S | `{ antiLag: boolean?, sfx: number? (0..1), music: number? (0..1) }` | 4/s |
+| `RedeemCode` | RemoteFunction | C→S | `code: string` (≤ 64) ; renvoie `{ ok: boolean, message: string }` (`Progression/CodeService`) | 3/10 s |
 
 ### `Remotes/Combat` (Colin)
 | Nom | Type | Sens | Arguments | Limite |
