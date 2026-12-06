@@ -3,6 +3,7 @@
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
 ## 2026-12-06
+- **Colin (IA)** · MAP-007 · Bandes de sable de l'ancienne côte (entre l'île et les montagnes, et à l'est de la cascade) remplacées par de l'herbe ; plages au bord de la mer et berges de la rivière gardées. Points d'annulation « Avant MAP-007 sable », « sable 2/3/4 ». Captures `docs/screenshots/map007-sans-sable-est.jpg`, `map007-sans-sable-ouest.jpg`.
 - **Colin (IA)** · MAP-007 · Bande d'eau entre le cercle de l'île et les montagnes remplie d'herbe (4 323 colonnes, sol Ground dessous) : l'herbe va jusqu'au pied des montagnes. Point d'annulation Studio « Avant MAP-007 herbe montagnes ». Capture `docs/screenshots/map007-herbe-montagnes.jpg`.
 - **Colin (IA)** · MAP-007 · Côte refaite en cercle : elle suit le cercle d'herbe de l'île (centre (-5, 3), rayon 400) avec une petite plage d'environ 18 studs, montagnes et grotte gardées ; mer prolongée jusqu'à ±6 144 studs (plus de bord visible à l'horizon). Capture `docs/screenshots/map007-cote-ronde.jpg`.
 - **Colin (IA)** · MAP-007 · Mer tout autour de l'île : terrain creusé hors de l'île (marge naturelle de 20 à 80 studs, plages en pente douce, fond jusqu'à 56 studs sous l'eau), eau jusqu'à l'horizon (±2 048 studs), montagnes gardées. Baseplate à damier retirée (rangée dans `ServerStorage/Backup_MAP007`). Points d'annulation Studio « Avant MAP-007 mer ». Captures `docs/screenshots/map007-mer-vue.jpg`, `map007-mer-plage.jpg`.
