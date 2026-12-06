@@ -64,6 +64,8 @@
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | Terminé | P5 | INV-001, COMBAT-006 |
 | COS-002 | Katanas 3D (Blender) pour les skins | Colin | basse | Terminé | P5 | COS-001 |
 | COS-003 | Ajouter `skin_katana_or` dans `ItemConfig` | Hugo | basse | Terminé | P5 | COS-002 |
+| CRATE-001 | Caisses de skins : raretés, probabilités, pity, tirage, animations Blender | Colin | moyenne | En cours | P5 | COS-004 |
+| CRATE-002 | Caisses de skins : achat, inventaire, ouverture (DataService, boutique, inventaire, remotes) | Hugo | moyenne | En attente | P5 | CRATE-001, COS-005 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
@@ -519,6 +521,26 @@
 - **Dossiers / fichiers** : `ReplicatedStorage/Shared/Config/ItemConfig`
 - **Validation** : le katana Or apparaît dans la boutique et s'équipe.
 - **Date** : 2026-12-05
+
+#### CRATE-001 — Caisses de skins : tirage et animations (Colin)
+- **Description** : config des raretés et des taux (Mythique ≈ 1 sur 300 en moyenne, pity), module de tirage pur et testé,
+  animations d'ouverture faites dans Blender (caisse, montée en tension, ouverture, révélation selon la rareté), lecteur
+  client de l'animation. Brouillons dans `assets/caisses/` (voir son README).
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : En cours
+- **Dépendances** : COS-004 (les 16 skins)
+- **Dossiers / fichiers** : `Assets/Cosmetics/Crates`, `Assets/VFX/CrateReveal`, `Shared/Config/CrateConfig` (dossier à confirmer avec Hugo)
+- **Date** : 2026-12-06
+
+#### CRATE-002 — Caisses de skins : achat, inventaire, ouverture (Hugo)
+- **Description** : acheter des caisses en pièces, les garder dans l'inventaire (avec quantité), les ouvrir depuis l'inventaire
+  (caisse retirée, skin tiré et donné dans la même mise à jour), taux affichés avant l'achat. Code proposé par l'IA de Colin
+  dans `assets/caisses/hugo/` : **rien n'est posé dans les dossiers de Hugo sans son accord**.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En attente — accord de Hugo sur le schéma du profil
+  (`inventory.crates`, `crateState`), les remotes `Progression/BuyCrate`, `OpenCrate`, `GetCrateOdds`, le prix des caisses
+  et les pages Boutique / Inventaire. Dépend aussi de COS-005 (les 16 skins dans `ItemConfig`).
+- **Dépendances** : CRATE-001, COS-005
+- **Dossiers / fichiers** : `Core/DataService`, `Progression/CrateService` (nouveau), `ShopService`, `InventoryService`, `Remotes/Progression`, `UI/ShopController`, `UI/InventoryController`
+- **Date** : 2026-12-06
 
 ### P6 — Compétition (Hugo)
 
