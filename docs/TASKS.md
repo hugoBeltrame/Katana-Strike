@@ -64,7 +64,8 @@
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | Terminé | P5 | INV-001, COMBAT-006 |
 | COS-002 | Katanas 3D (Blender) pour les skins | Colin | basse | Terminé | P5 | COS-001 |
 | COS-003 | Ajouter `skin_katana_or` dans `ItemConfig` | Hugo | basse | Terminé | P5 | COS-002 |
-| COS-004 | 16 skins d'armes par rareté (Blender, en stock, non branchés) | Colin | basse | En vérification | P5 | COS-002 |
+| COS-004 | 16 skins d'armes par rareté (Blender, en stock, non branchés) | Colin | basse | En cours | P5 | COS-002 |
+| COS-005 | ItemConfig + types `FanSkin` / `BlowgunSkin` pour les 16 skins COS-004 | Hugo | basse | En attente | P5 | COS-004 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
@@ -525,6 +526,38 @@
 - **Dossiers / fichiers** : fichiers du projet `combat/skins-armes/` (README, `.blend` rangé Classe > Rareté > Skin, FBX modèle + 1 FBX par animation, `skins_meta.json` / `.csv`, `WeaponSkinsStock.luau`, rendus, vidéos, scripts). Cible à l'import : `Assets/Cosmetics/<ItemId>` et `Assets/Animations/WeaponSkins/<ItemId>` (Colin).
 - **Pour Hugo (plus tard)** : ItemId à ajouter dans `ItemConfig` ; types `FanSkin` / `BlowgunSkin` et emplacements équipés correspondants à créer (changement de contrat).
 - **Validation** : chaque skin s'importe comme rig dans Studio, les 4 animations se jouent sur l'arme, `Handle` présent.
+- **Date** : 2026-12-06
+
+#### COS-005 — ItemConfig pour les 16 skins COS-004 (Hugo)
+- **Description** : demande de Colin (2026-12-06). Ajouter les 16 ItemId de COS-004 dans `ItemConfig` et créer les types `FanSkin` / `BlowgunSkin` avec leurs emplacements équipés (`fanSkin`, `blowgunSkin` dans `GetEquipped`, `Unequip`, profil). C'est un **changement de contrat** (`API_CONTRACTS.md` §5–6 + entrée `DECISIONS.md`) : accord de Hugo requis. Colin ne touche ni `ItemConfig`, ni `InventoryService`, ni les contrats.
+- **Responsable** : Hugo · **Priorité** : basse · **Statut** : En attente (accord de Hugo)
+- **Dépendances** : COS-004 (modèles dans `Assets/Cosmetics/<ItemId>` ; un ItemId sans modèle donne l'arme par défaut, sans erreur)
+- **Remarque** : Éventail et Sarbacane ne sont pas des classes jouables en V1 (CLAUDE.md §1). Les 8 skins `FanSkin` / `BlowgunSkin` peuvent rester hors vente (`price = nil`) tant que ces classes n'existent pas ; à décider par Hugo.
+- **Bloc proposé** (prix indicatifs, repère : `skin_katana_or` Légendaire = 2000 ; format `[ItemId] = { type, classId?, price, rarity, displayName, assetPath }`) :
+```lua
+-- COS-004 · Katana
+skin_katana_shirasaya = { type = "KatanaSkin", classId = "Katana", price = 500,  rarity = "Rare",       displayName = "Shirasaya de Cerisier",           assetPath = "Assets/Cosmetics/skin_katana_shirasaya" },
+skin_katana_oni       = { type = "KatanaSkin", classId = "Katana", price = 1000, rarity = "Epique",     displayName = "Kiba de l'Oni",                    assetPath = "Assets/Cosmetics/skin_katana_oni" },
+skin_katana_homura    = { type = "KatanaSkin", classId = "Katana", price = 2000, rarity = "Legendaire", displayName = "Homura, la Lame Brisée",           assetPath = "Assets/Cosmetics/skin_katana_homura" },
+skin_katana_tenku     = { type = "KatanaSkin", classId = "Katana", price = 3500, rarity = "Mythique",   displayName = "Tenkū, la Lame Céleste",           assetPath = "Assets/Cosmetics/skin_katana_tenku" },
+-- COS-004 · Shuriken (classe « Ninja » du stock)
+skin_shuriken_hira    = { type = "ShurikenSkin", classId = "Shuriken", price = 500,  rarity = "Rare",       displayName = "Hira-Shuriken d'Argent",     assetPath = "Assets/Cosmetics/skin_shuriken_hira" },
+skin_shuriken_fuma    = { type = "ShurikenSkin", classId = "Shuriken", price = 1000, rarity = "Epique",     displayName = "Fūma Démoniaque",            assetPath = "Assets/Cosmetics/skin_shuriken_fuma" },
+skin_shuriken_lotus   = { type = "ShurikenSkin", classId = "Shuriken", price = 2000, rarity = "Legendaire", displayName = "Lotus Tournoyant",           assetPath = "Assets/Cosmetics/skin_shuriken_lotus" },
+skin_shuriken_eclipse = { type = "ShurikenSkin", classId = "Shuriken", price = 3500, rarity = "Mythique",   displayName = "Éclipse Noire",              assetPath = "Assets/Cosmetics/skin_shuriken_eclipse" },
+-- COS-004 · Éventail (nouveau type, classe non jouable en V1 : hors vente proposé)
+skin_fan_tessen       = { type = "FanSkin", classId = "Fan", price = nil, rarity = "Rare",       displayName = "Tessen Laqué",               assetPath = "Assets/Cosmetics/skin_fan_tessen" },
+skin_fan_karasu       = { type = "FanSkin", classId = "Fan", price = nil, rarity = "Epique",     displayName = "Aile du Tengu Corbeau",      assetPath = "Assets/Cosmetics/skin_fan_karasu" },
+skin_fan_raijin       = { type = "FanSkin", classId = "Fan", price = nil, rarity = "Legendaire", displayName = "Roue du Raijin",             assetPath = "Assets/Cosmetics/skin_fan_raijin" },
+skin_fan_fujin        = { type = "FanSkin", classId = "Fan", price = nil, rarity = "Mythique",   displayName = "Fūjin, l'Œil du Typhon",     assetPath = "Assets/Cosmetics/skin_fan_fujin" },
+-- COS-004 · Sarbacane (nouveau type, classe non jouable en V1 : hors vente proposé)
+skin_blowgun_bambou   = { type = "BlowgunSkin", classId = "Blowgun", price = nil, rarity = "Rare",       displayName = "Fukiya de Bambou Noble",           assetPath = "Assets/Cosmetics/skin_blowgun_bambou" },
+skin_blowgun_vipere   = { type = "BlowgunSkin", classId = "Blowgun", price = nil, rarity = "Epique",     displayName = "Crochet de la Vipère",             assetPath = "Assets/Cosmetics/skin_blowgun_vipere" },
+skin_blowgun_jade     = { type = "BlowgunSkin", classId = "Blowgun", price = nil, rarity = "Legendaire", displayName = "Souffle de Jade",                  assetPath = "Assets/Cosmetics/skin_blowgun_jade" },
+skin_blowgun_mukade   = { type = "BlowgunSkin", classId = "Blowgun", price = nil, rarity = "Mythique",   displayName = "Ōmukade, le Mille-Pattes Céleste", assetPath = "Assets/Cosmetics/skin_blowgun_mukade" },
+```
+  Vérifier les noms de rareté déjà utilisés dans `ItemConfig` (le stock utilise `Rare` / `Epique` / `Legendaire` / `Mythique`) et les aligner.
+- **Validation** : les 8 skins Katana / Shuriken achetables (ou donnés en test) et équipables ; `GetEquipped` inchangé pour les emplacements existants.
 - **Date** : 2026-12-06
 
 ### P6 — Compétition (Hugo)
