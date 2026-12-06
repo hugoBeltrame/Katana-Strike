@@ -3,6 +3,17 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-036 — Skins d'Éventail et de Sarbacane, 16 skins COS-004 en vente (COS-005)
+- **Date** : 2026-12-06 · **Statut** : Acceptée (Hugo, demande de Colin) · systèmes de Hugo (`ItemConfig`, `InventoryService`, profil, menus)
+- **Nouveaux types** `FanSkin` et `BlowgunSkin`, emplacements équipés `fanSkin` et `blowgunSkin` (`ItemConfig.Slots` ; `InventoryService.Equip`,
+  `Unequip`, `GetEquipped` et le remote `Unequip` les acceptent ; profil : `inventory.equipped.fanSkin / blowgunSkin`, sans migration, champs optionnels).
+- **Rareté** `Mythique` ajoutée (`RarityOrder`, couleur rouge dans Inventaire / Boutique). Noms de rareté accentués comme les autres objets (Épique, Légendaire).
+- **16 skins en vente** (l'Éventail et la Sarbacane sont jouables depuis D-027) : Rare 500, Épique 1000, Légendaire 2000, Mythique 3500 pièces.
+  Katana : Shirasaya de cerisier, Kiba de l'Oni, Homura la lame brisée, Tenkū la lame céleste ; Shuriken : Hira-shuriken d'argent, Fūma démoniaque,
+  Lotus tournoyant, Éclipse noire ; Éventail : Tessen laqué, Aile du tengu corbeau, Roue du Raijin, Fūjin l'œil du typhon ; Sarbacane : Fukiya de
+  bambou noble, Crochet de la vipère, Souffle de jade, Ōmukade le mille-pattes céleste.
+- **Pour Colin** : brancher `SLOT_BY_CLASS` (Fan = `fanSkin`, Blowgun = `blowgunSkin`) dans `CosmeticService`.
+
 ## D-035 — Arènes refaites (intérieurs ouverts, verticalité, asymétrie), changement de côté à chaque manche, serveurs de match allégés, écran de chargement
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo · **à relire par Colin** (RoundService : spawns)
 - **Kit 2 Blender** (`blender/arena2_ks.py`, `ServerStorage/ArenaKit/Kit2`) : `OpenHouse1` (maison basse ouverte, 2 portes en façade, 1 à l'arrière,

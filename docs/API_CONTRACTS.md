@@ -67,7 +67,7 @@ Schéma `PlayerData` v1 :
 {
 	version = 1,
 	level = 1, xp = 0, coins = 0,
-	inventory = { owned = { [ItemId]: true }, equipped = { katanaSkin = ItemId?, shurikenSkin = ItemId?, title = ItemId?, effect = ItemId? } },
+	inventory = { owned = { [ItemId]: true }, equipped = { katanaSkin = ItemId?, shurikenSkin = ItemId?, fanSkin = ItemId?, blowgunSkin = ItemId?, title = ItemId?, effect = ItemId? } (D-036) },
 	stats = { matchesPlayed = 0, wins = 0, losses = 0, roundsWon = 0, roundsLost = 0, kills = 0, deaths = 0 },
 	rankedUnlock = { wins = 0, unlocked = false },
 	unrankedMMR = { ["1v1"] = { rating = 1500, deviation = 350, games = 0 }, ["2v2"] = ..., ["3v3"] = ... },
@@ -162,7 +162,7 @@ sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de class
 | `RankedService` | `IsUnlocked(player): boolean`, `GetRank(player, format): (rankId, division, mmr)` (division 3 = la plus basse), `GetTeamMMR(players, format)`, `RegisterWin(player, result, spec): (counted, reason?)` (règles D-009, appelé par MatchService pour chaque gagnant Unranked), `ApplyResult(result, spec, snapshot?): ({ [userId]: Change }, absentUpdates)` (Ranked, idempotent, absents = défaite D-018 ; `Change` = mmr et rang avant / après pour `MatchSummary`), `RankFromMMR(mmr)`, `GetLeaderboard(format)`, `UpdateLeaderboard(userId, format, mmr)`, `RolloverSeason(player)` (appelé au chargement du profil). |
 | `ProgressionService` | `AddXP(player, amount, source): { levelsGained, coins, items }?` (récompenses de niveau données dans la même mise à jour), `GetLevel(player): (level, xp, xpToNext)`, `XPToNext(level)`, `GetLevelRewards(level)`, `LevelUp: Signal(player, newLevel, rewards)` |
 | `RewardService` | `GrantMatchRewards(result, spec): { [userId]: { xp, coins, levelsGained, items } }` (idempotent, rien si `Aborted`), `ComputeMatchRewards(result, spec, userId)`. Les récompenses de niveau sont dans ProgressionService. |
-| `InventoryService` | `Owns(player, itemId)`, `Grant(player, itemId, source)`, `Equip(player, itemId): (ok, reason?)`, `Unequip(player, slot)`, `GetOwned(player)`, `GetEquipped(player): { katanaSkin, shurikenSkin, title, effect }`, `EquippedChanged: Signal(player, equipped)` |
+| `InventoryService` | `Owns(player, itemId)`, `Grant(player, itemId, source)`, `Equip(player, itemId): (ok, reason?)`, `Unequip(player, slot)`, `GetOwned(player)`, `GetEquipped(player): { katanaSkin, shurikenSkin, fanSkin, blowgunSkin, title, effect }` (D-036), `EquippedChanged: Signal(player, equipped)` |
 | `ShopService` | `Purchase(player, itemId): (boolean, string?)`, `GetCatalog()` (lobby uniquement) |
 
 **Cosmétiques en combat** : Colin lit `InventoryService.GetEquipped(player)` au spawn pour appliquer le skin.
@@ -224,7 +224,7 @@ Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Pa
 |---|---|---|---|---|
 | `Purchase` | RemoteFunction | C→S | `itemId: string` ; renvoie `{ ok, reason? }` | 2/s |
 | `GetCatalog` | RemoteFunction | C→S | — ; renvoie `{ { id, name, type, price, rarity } }` | 2/s |
-| `Unequip` | RemoteEvent | C→S | `slot: "katanaSkin" \| "shurikenSkin" \| "effect" \| "title"` | 4/s |
+| `Unequip` | RemoteEvent | C→S | `slot: "katanaSkin" | "shurikenSkin" | "fanSkin" | "blowgunSkin" | "effect" | "title"` (D-036)\| "shurikenSkin" \| "effect" \| "title"` | 4/s |
 | `Equip` | RemoteEvent | C→S | `itemId: string` | 4/s |
 | `SelectClass` | RemoteEvent | C→S | `classId: ClassId` | 2/s (`Progression/LoadoutService` → `ClassService.SetClass` ; refus affiché par `Core/Notify`) |
 | `GetSettings` | RemoteFunction | C→S | — ; renvoie `{ antiLag: boolean, sfx: number, music: number }` (D-029, `Progression/SettingsService`) | 2/s |
