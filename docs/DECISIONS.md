@@ -3,6 +3,22 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-040 — Panneau des coéquipiers, boutique en caisses uniquement avec aperçus 3D, inventaire en 3D avec arme de base
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Coéquipiers** (`UI/TeamHudController`) : pendant les manches, panneau au-dessus de la tête de chaque allié (icône + nom de classe, pseudo,
+  barre de vie colorée et PV en chiffres, visible à travers les murs, 260 studs max). Construit par le client de chaque joueur pour ses seuls
+  alliés et rangé dans son PlayerGui : rien n'est répliqué, un adversaire ne peut jamais le voir.
+- **Boutique** (`UI/ShopController`, `Progression/ShopService`) : seules les caisses se vendent (le serveur refuse tout autre achat, le catalogue
+  ne contient que les caisses ; les prix des skins dans ItemConfig ne servent plus). Page simplifiée : modèle 3D de la caisse qui tourne, prix,
+  achat ×1 / ×5 / ×10, « Voir les skins » (tous les skins de la caisse en 3D, du plus rare au plus courant, « possédé » indiqué) et « Taux de drop »
+  (uniquement le taux global par rareté, `CrateConfig.DisplayOdds`, + garanties de la pity).
+- **Inventaire** (`UI/InventoryController`) : chaque skin en 3D avec cadre et badge de rareté, trié du plus rare au plus courant ; l'**arme de
+  base** de chaque classe est toujours en premier (`Assets/Cosmetics/_Default<Classe>`) : « Équiper » retire le skin de l'emplacement.
+  Caisses non ouvertes : aperçu 3D + bouton Ouvrir.
+- **Aperçus 3D** : bibliothèque `UI/ViewportPreview` (cadrage automatique, armes couchées en diagonale, objets plats vus de face, rotation
+  continue ou au survol).
+- **Effets et titres** : plus en vente non plus (boutique = caisses uniquement) ; toujours donnés par les niveaux et les saisons.
+
 ## D-039 — Déplacements plus vifs, sang réaliste, bandeau des équipes, attaque lourde du Katana, projectiles plus rapides
 - **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (chantier combat D-022) · **à relire par Colin** (MovementService, CombatService, Abilities/Katana, InputController, configs des classes)
 - **Déplacements** (`CombatConfig.Movement`) : marche 16 -> 18, course 26 -> 30 ; glissade 16 studs en 0,6 s -> 28 studs en 0,75 s (recharge 1 s),

@@ -3,6 +3,7 @@
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
 ## 2026-12-07
+- **Hugo (IA)** · UI-019, SHOP-002 (D-040) · Panneau classe + PV au-dessus des coéquipiers en match (invisible pour les adversaires) ; boutique refaite : caisses uniquement, caisse en 3D qui tourne, liste des skins en 3D par rareté, taux de drop par rareté seulement ; inventaire en 3D avec badges de rareté et arme de base toujours équipable. Testé en Studio : boutique, liste des skins, taux, inventaire, aucune erreur ; panneau des coéquipiers pas encore testé à plusieurs. Place v198.
 - **Hugo (IA)** · COMBAT-012, UI-018 (D-039) · Course et marche plus rapides, glissade plus longue avec lignes de vent, accroupi sur la touche de glissade ; Katana plus vif + attaque lourde chargée ; shurikens et fléchettes plus rapides ; sang réaliste à l'écran, sur les personnages et au sol ; bandeau des équipes avec avatars, classes et éliminés. Testé en Studio (1 joueur) : charge et frappe lourde (relâchée et automatique), glissade, sang à l'écran, taches et gouttes créées, bandeau (vivant puis éliminé), aucune erreur. Pas encore testé à plusieurs. Place v195.
 
 ## 2026-12-06
