@@ -2,6 +2,9 @@
 
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
+## 2026-12-07
+- **Hugo (IA)** · COMBAT-012, UI-018 (D-039) · Course et marche plus rapides, glissade plus longue avec lignes de vent, accroupi sur la touche de glissade ; Katana plus vif + attaque lourde chargée ; shurikens et fléchettes plus rapides ; sang réaliste à l'écran, sur les personnages et au sol ; bandeau des équipes avec avatars, classes et éliminés. Testé en Studio (1 joueur) : charge et frappe lourde (relâchée et automatique), glissade, sang à l'écran, taches et gouttes créées, bandeau (vivant puis éliminé), aucune erreur. Pas encore testé à plusieurs. Place v195.
+
 ## 2026-12-06
 - **Hugo (IA)** · MAP-011, UI-017 (D-038) · Nouveau kit Blender pour le Centre d'entraînement (hangars, mannequins, bannières, rideaux de camp, braseros, tentes, paille) et carte enrichie ; enceinte du Village refaite bien droite avec piliers d'angle, murs du Port redressés ; écran de chargement : logo qui s'abat, coups de sabre qui le fendent, étincelles, braises, tremblements. Testé en Studio : cartes en images, écran de chargement (impact et coup de sabre), aucune erreur. Place v181.
 - **Hugo (IA)** · MAP-010, UI-016 (D-037) · Entrées de bâtiments dégagées, rivières naturelles qui ne coupent plus les cartes, bordures naturelles (murs, falaises, rochers, bambous, palissades) avec murs invisibles alignés dessus, Port d'Umibe beaucoup plus grand côté terre. Entrepôt abandonné supprimé et remplacé par le Centre d'entraînement (hangars, stand de tir, parcours d'obstacles, maison tactique). Logo officiel sur le menu principal et l'écran de chargement. Testé en Studio : cartes en images, vote avec les 4 nouvelles cartes, aucune erreur. Place v178.

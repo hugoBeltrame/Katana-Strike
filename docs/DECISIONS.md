@@ -3,6 +3,27 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-039 — Déplacements plus vifs, sang réaliste, bandeau des équipes, attaque lourde du Katana, projectiles plus rapides
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (chantier combat D-022) · **à relire par Colin** (MovementService, CombatService, Abilities/Katana, InputController, configs des classes)
+- **Déplacements** (`CombatConfig.Movement`) : marche 16 -> 18, course 26 -> 30 ; glissade 16 studs en 0,6 s -> 28 studs en 0,75 s (recharge 1 s),
+  avec lignes de vent à l'écran et champ de vision élargi pendant toute la glissade (`ParkourController`). **Accroupi** : même touche que la
+  glissade (C / Ctrl gauche / R3) maintenue sans courir -> vitesse `CrouchSpeed` = 9 fixée par le serveur (`MovementService.SetCrouch`, remote
+  `Combat/Crouch`), caméra abaissée, posture accroupie vue par tous (attribut `KS_Crouching`, `BodyMotionController`).
+- **Katana** : coups normaux plus rapides (Windup 0,09, Recovery 0,14, Cooldown 0,4 ; dégâts 32 inchangés). **Attaque lourde chargée** : maintenir
+  l'attaque -> coup normal puis charge (capacité `Charge`, état Attacking, joueur ralenti à 7, attribut `KS_Charging`) ; relâcher (`HeavySlash`)
+  après 0,4 s frappe à 46-72 dégâts selon la charge (pleine à 1,1 s), portée 11,5, arc 120°, petit bond avant, recharge 1,1 s ; relâcher trop tôt
+  annule ; à 2,2 s la frappe part seule. Événements `ChargeStart` / `HeavySlash` / `ChargeCancel`. Vue FPS et corps : poses procédurales (pas
+  d'animation Blender nécessaire : toutes les animations du jeu sont procédurales).
+- **Shuriken** : tir simple 0,28 -> 0,2 s, vitesse 260 -> 340 ; triple tir 0,65 -> 0,5 s, vitesse 230 -> 300 ; état après lancer 0,15 -> 0,1 s.
+  **Sarbacane** : fléchette 420 -> 620 studs/s.
+- **Sang** (`blender/blood2_ks.py`, `ScreenEffectsConfig`) : écran = 3 niveaux d'éclaboussures sur les bords (sous 80 %, 55 %, 30 % de vie),
+  éclaboussure à chaque coup reçu (taille selon les dégâts) qui coule et s'efface, battement de cœur à basse vie (`DamageScreenController`).
+  Personnages (vus par tous, `Combat/BloodFxController`) : taches de sang sur le corps, une de plus sous chaque seuil de vie ; gouttes au sol
+  derrière un joueur blessé (< 60 %) qui bouge ; gouttes recyclées (70 au plus), effacées après 7 s.
+- **Bandeau des équipes** (`UI/TeamHudController`) pendant les manches : ton équipe à gauche, adversaires à droite, avatar + icône de classe
+  + barre de vie ; éliminé = portrait grisé, tête de mort, trait rouge (remis à zéro à chaque manche) ; score et manche au centre (le score de
+  `CombatUIController` est masqué).
+
 ## D-038 — Centre d'entraînement enrichi (kit 3 Blender), murs du Village alignés, animation guerrière de l'écran de chargement
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
 - **Kit 3 Blender** (`blender/arena3_ks.py` -> `ServerStorage/ArenaKit/Kit3`, modèle 127646838832440) : `Hangar` (ouvert devant, toit de tuiles,
