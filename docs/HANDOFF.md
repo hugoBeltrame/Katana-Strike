@@ -17,7 +17,7 @@
 - **Colin, 2026-12-06 (D-032)** : commandes admin d'ambiance dans le chat (`/heure 22`, `/meteo pluie|clair|auto`, `/lune rouge|normale|auto`, `/env`), pour tous les serveurs pendant 1 h. **Hugo** : ajoute ton UserId dans `EnvironmentConfig.Admin.UserIds` pour les utiliser.
 - **Colin, 2026-12-06 (D-031)** : les chiffres de dégâts suivent la classe de l'attaquant (attribut `ClassId` sur `KS_DamagePop`). **Hugo** : 3 petites lignes dans tes menus (accent de classe sur l'enso de `ClassPickerController` et de `HudController`, `UIScale` 0,88 sur `KS_Hud`).
 - **Colin, 2026-12-06 (D-030)** : avec une classe choisie, le joueur est combattant (équipe `Training`) partout dans le lobby, pas seulement dans les salles (`CombatConfig.Training.CombatEverywhere`). **Hugo** : `KS_Hud` et le menu de partie restent visibles pendant ce combat de lobby ; la souris des menus est gérée par `Combat/MenuMouseController` (il suffit d'un bouton `Modal` visible dans le menu).
-- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 203.
+- Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 208.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 
 ## Ce qui existe dans Studio (côté Hugo)

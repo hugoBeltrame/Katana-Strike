@@ -3,6 +3,22 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-043 — Inspections spectaculaires : l'arme vole, lévite, orbite (30 chorégraphies vérifiées en FPS)
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Moteur** (`FirstPersonController`) : nouvelles clés F / FB / FS / FR = arme **libre** placée dans le repère de la caméra (centre de
+  l'arme, poids par rapport à la main, rotation autour de son centre). Permet de lancer, faire léviter, graviter, passer d'une main à l'autre.
+- **30 inspections** (`FirstPersonController/Choreo`) : 4 armes de base + 26 skins, de 3,5 à 6 s, toutes différentes et liées au thème
+  (Katana de base lancé en l'air et rattrapé + chiburi ; Clair de lune en orbite ; Obsidienne qui s'écrase et lévite ; Oni arraché de la main
+  et tournoyant ; Homura qui trace un huit enflammé ; Tenkū en orbite puis météore ; shuriken jonglé d'une main à l'autre ; Braise brûlante
+  qui saute de main en main puis boomerang ; Fūma qui vrombit ; Lotus en feuille morte ; Éclipse rappelée par à-coups magnétiques ; éventail
+  de base en boomerang ; Karasu qui bat des ailes ; Raijin frappé comme un tambour ; Fūjin en spirale ; sarbacane en moulinet ; Vipère qui
+  ondule et mord ; Mukade qui rampe le long de l'écran…). Lisibilité : main droite baissée quand l'arme vole, distances minimales à la caméra.
+- **Attaques / lancers / tirs** : geste d'accompagnement propre au skin APRÈS l'impact (visuel, interrompu par l'attaque suivante) ;
+  les durées avant l'impact ne changent pas (cadence et hitbox identiques).
+- **Vérification** : chaque inspection figée à un instant clé et regardée en vue FPS en Studio (Katana 10/10, Shuriken 8, Éventail 6,
+  Sarbacane 6 : 25 captures, 5 corrigées : bras qui masquaient l'arme, shurikens trop petits).
+- Animations procédurales (même système que tout le jeu), pas de fichier Blender.
+
 ## D-042 — Gestuelle unique par skin (inspections, frappes, lancers, tirs)
 - **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo, carte blanche) · IA de Hugo
 - **Inspections** : une chorégraphie écrite pour chacun des 24 skins (`FirstPersonController`, `ACTIONS.<Classe>.Inspect_<ItemId>`), selon son thème

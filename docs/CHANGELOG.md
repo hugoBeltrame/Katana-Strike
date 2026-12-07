@@ -3,6 +3,7 @@
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
 ## 2026-12-07
+- **Hugo (IA)** · COS-009 (D-043) · 30 inspections longues et spectaculaires (arme qui vole, lévite, orbite, passe d'une main à l'autre), une par arme de base et par skin ; gestes d'accompagnement après l'impact. Vérifiées en vue FPS en Studio, aucune erreur. Place v208.
 - **Hugo (IA)** · COS-008 (D-042) · Chaque skin a sa propre inspection et sa propre gestuelle d'attaque / lancer / tir (mêmes timings de jeu). Testé en Studio : inspection Lotus, coup d'Oni, aucune erreur. Place v203.
 - **Hugo (IA)** · COS-006 (D-041) · Skins d'Éventail et de Sarbacane enfin appliqués ; rareté Commun séparée avec 4 nouveaux skins sobres et taux recalculés ; shurikens et fléchettes au skin équipé ; particules des skins spéciaux (aura, attaques, impacts) ; inspections des armes de base refaites et propres aux skins Communs. Testé en Studio : skins Éventail / Sarbacane / Lame de fer brut / Lotus en main, lancer avec le skin, aura, inspection, aucune erreur. Place v202.
 - **Hugo (IA)** · UI-019, SHOP-002 (D-040) · Panneau classe + PV au-dessus des coéquipiers en match (invisible pour les adversaires) ; boutique refaite : caisses uniquement, caisse en 3D qui tourne, liste des skins en 3D par rareté, taux de drop par rareté seulement ; inventaire en 3D avec badges de rareté et arme de base toujours équipable. Testé en Studio : boutique, liste des skins, taux, inventaire, aucune erreur ; panneau des coéquipiers pas encore testé à plusieurs. Place v198.
