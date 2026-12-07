@@ -3,6 +3,17 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-042 — Gestuelle unique par skin (inspections, frappes, lancers, tirs)
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo, carte blanche) · IA de Hugo
+- **Inspections** : une chorégraphie écrite pour chacun des 24 skins (`FirstPersonController`, `ACTIONS.<Classe>.Inspect_<ItemId>`), selon son thème
+  (Lotus tournoie au bout du doigt, Fūma vrombit, Oni frappe le sol, Tenkū flotte en orbite, Raijin frappe l'éventail comme un tambour, Vipère
+  ondule et mord…). Garde-fou `safeArm` : les bras restent dans le cadre.
+- **Attaques, lancers, tirs** (`SKIN_STYLE`) : la chorégraphie de base est transformée selon le caractère du skin (amplitude, angle de frappe,
+  roulis du poignet, poussée, hauteur, secousse de caméra, courbes d'accélération). **Les durées des clés ne changent jamais** : l'impact reste
+  calé sur la hitbox serveur, cadence et équilibrage identiques. Concerne Attack1-4, HeavySlash, Throw, ThrowTriple, Shoot (vue FPS).
+- Les animations restent procédurales (même système que tout le jeu, pas de fichier Blender) ; la vue troisième personne garde les mouvements
+  de corps communs.
+
 ## D-041 — Skins : bug Éventail / Sarbacane, rareté Commun, projectiles au skin, particules, inspections
 - **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo, qui autorise son IA dans les dossiers de Colin pour ce chantier) · IA de Hugo · **à relire par Colin**
 - **Bug corrigé** (`Combat/CosmeticService`) : seuls Katana et Shuriken avaient un emplacement de skin ; l'Éventail et la Sarbacane gardaient
