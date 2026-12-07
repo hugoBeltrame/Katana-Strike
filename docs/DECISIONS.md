@@ -3,6 +3,25 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-041 — Skins : bug Éventail / Sarbacane, rareté Commun, projectiles au skin, particules, inspections
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo, qui autorise son IA dans les dossiers de Colin pour ce chantier) · IA de Hugo · **à relire par Colin**
+- **Bug corrigé** (`Combat/CosmeticService`) : seuls Katana et Shuriken avaient un emplacement de skin ; l'Éventail et la Sarbacane gardaient
+  toujours l'arme de base. Les 4 classes sont maintenant gérées.
+- **Rareté Commun** séparée de Rare (`CrateConfig`, rangs 1 à 5) ; 4 skins Communs sobres (`blender/common_skins_ks.py`) : Lame de fer brut,
+  Shuriken de fer brut, Éventail de bois, Bambou simple (`Assets/Cosmetics/skin_*_tetsu|ita|take`, uniquement dans les caisses).
+  Pity Rare (garanti au plus tard à la 4e caisse). Taux affichés recalculés par simulation de 300 000 ouvertures : Commun 50,57 %,
+  Rare 36,93 %, Épique 10,49 %, Légendaire 1,67 %, Mythique 0,33 %. **Colin** : reporter ces valeurs dans `assets/caisses/config/crate_config.json`
+  (`CrateConfig` est normalement généré). `CrateReveal` : la rareté Commun reprend la mise en scène Rare (texte et couleur propres).
+- **Projectiles** (`Combat/VFXController`) : shurikens lancés et plantés = modèle du skin équipé du tireur ; fléchettes aux couleurs du skin
+  de sarbacane (tige, plume, poison, traînée), en vol et plantées.
+- **Particules** (`Combat/SkinFxController`) : aura sur l'arme des skins Épiques, Légendaires et Mythiques (braises d'Homura, étoiles de Tenkū,
+  éclairs de Raijin, plumes noires de Karasu, pétales de Lotus…), en troisième personne et en vue FPS ; bouffée à chaque attaque ; gerbe aux
+  couleurs du skin à l'impact (coups au corps à corps et projectiles), éclat de flammes + lumière pour Homura.
+- **Inspections** : armes de base refaites (Katana : moulinet en deux tours puis chiburi ; Shuriken : jonglage puis roulé entre les doigts ;
+  Sarbacane : moulinet de bâton puis mise en joue ; Éventail : tourbillons et fermeture sèche). Inspections propres aux 4 skins Communs
+  (`ACTIONS.<Classe>.Inspect_<ItemId>`). Les 16 autres skins gardent leurs inspections propres de Colin (`Animations/WeaponSkins`).
+- **Pas fait** : retravailler les 16 skins de Colin dans Blender (leurs fichiers sources ne sont pas sur le PC de Hugo).
+
 ## D-040 — Panneau des coéquipiers, boutique en caisses uniquement avec aperçus 3D, inventaire en 3D avec arme de base
 - **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
 - **Coéquipiers** (`UI/TeamHudController`) : pendant les manches, panneau au-dessus de la tête de chaque allié (icône + nom de classe, pseudo,
