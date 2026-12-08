@@ -3,6 +3,17 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-044 — Animations liées au skin : gerbes d'effets synchronisées, traînées et lueur aux couleurs du skin
+- **Date** : 2026-12-08 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Effets synchronisés** : aux moments forts des inspections (lancer, rattrapage, grand mouvement de caméra, rotation rapide) et à
+  l'impact des attaques, l'arme émet une gerbe de particules du skin (flammes pour Homura, pétales pour Lotus, etc.). Les clés
+  reçoivent un champ `Burst` (posé automatiquement au chargement des chorégraphies et sur la clé d'impact des attaques stylées).
+- **Traînées** : la traînée de lame prend les couleurs du skin ; elle s'allume aussi pendant les phases où l'arme vole en inspection.
+- **Aura renforcée** pendant l'inspection (débit x3,5), remise à la normale ensuite.
+- **Lueur discrète** ajoutée aux skins Communs et Rares (12 skins qui n'avaient pas d'aura), aux couleurs de leur matière.
+- **Code** : `SkinFxController` (Colors, BurstOn, SetBoost, nouvelles entrées FX) et `FirstPersonController` (Burst, traînée colorée,
+  boost). Aucun changement de timing de jeu. Testé en FPS : Homura, Lotus, Shirasaya, attaque ; aucune erreur. Place v212.
+
 ## D-043 — Inspections spectaculaires : l'arme vole, lévite, orbite (30 chorégraphies vérifiées en FPS)
 - **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
 - **Moteur** (`FirstPersonController`) : nouvelles clés F / FB / FS / FR = arme **libre** placée dans le repère de la caméra (centre de

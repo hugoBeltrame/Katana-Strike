@@ -2,6 +2,9 @@
 
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
+## 2026-12-08
+- **Hugo (IA)** · COS-010 (D-044) · Les animations sont liées au skin : gerbes d'effets du skin aux moments forts des inspections et à l'impact des attaques, traînées aux couleurs du skin, aura renforcée pendant l'inspection, lueur ajoutée aux skins Communs et Rares. Testé en FPS (Homura, Lotus, Shirasaya), aucune erreur. Place v212.
+
 ## 2026-12-07
 - **Hugo (IA)** · COS-009 (D-043) · 30 inspections longues et spectaculaires (arme qui vole, lévite, orbite, passe d'une main à l'autre), une par arme de base et par skin ; gestes d'accompagnement après l'impact. Vérifiées en vue FPS en Studio, aucune erreur. Place v208.
 - **Hugo (IA)** · COS-008 (D-042) · Chaque skin a sa propre inspection et sa propre gestuelle d'attaque / lancer / tir (mêmes timings de jeu). Testé en Studio : inspection Lotus, coup d'Oni, aucune erreur. Place v203.
