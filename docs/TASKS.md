@@ -1,6 +1,6 @@
 # TASKS — Katana Strike
 
-> Dernière mise à jour du fichier : 2026-12-05 (fin des fondations CORE)
+> Dernière mise à jour du fichier : 2026-12-06 (CRATE-001, CRATE-002, CRATE-003 le 2026-12-11)
 > **Avant de commencer une tâche** : `git pull`, vérifier les dépendances, passer le statut à « En cours », commit + push.
 > **Après** : tester, passer à « En vérification » ou « Terminé », mettre à jour la date, `CHANGELOG.md`, et `HANDOFF.md` si important.
 
@@ -64,6 +64,10 @@
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | Terminé | P5 | INV-001, COMBAT-006 |
 | COS-002 | Katanas 3D (Blender) pour les skins | Colin | basse | Terminé | P5 | COS-001 |
 | COS-003 | Ajouter `skin_katana_or` dans `ItemConfig` | Hugo | basse | Terminé | P5 | COS-002 |
+| CRATE-001 | Caisses de skins : raretés, probabilités, pity, tirage, animations Blender | Colin | moyenne | Terminé | P5 | COS-004 |
+| CRATE-002 | Caisses de skins : achat, inventaire, ouverture (DataService, boutique, inventaire, remotes) | Hugo | moyenne | En vérification | P5 | CRATE-001, COS-005 |
+| CRATE-003 | Une caisse par sorte : Katana, Éventail, Sarbacane, Shuriken, Titres, Effets ; 15 titres et 9 effets nouveaux ; pity par caisse (D-046). Posé par l'IA de Colin dans `ItemConfig`, `ShopController`, `AdminCommandService` : **Hugo, à relire** | Colin (IA) | moyenne | En vérification | P5 | CRATE-002, COS-006 |
+| CRATE-004 | Menus sans saut ni attaque ; titre au centre de l'écran ; effet montré et porté sur l'arme équipée, trajectoires et textures Blender (D-047). `InventoryController` (Hugo) modifié à la demande de Colin : **Hugo, à relire** | Colin (IA) | moyenne | En vérification | P5 | CRATE-003 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
@@ -532,6 +536,29 @@
 - **Dossiers / fichiers** : `ReplicatedStorage/Shared/Config/ItemConfig`
 - **Validation** : le katana Or apparaît dans la boutique et s'équipe.
 - **Date** : 2026-12-05
+
+#### CRATE-001 — Caisses de skins : tirage et animations (Colin)
+- **Description** : config des raretés et des taux (Mythique ≈ 1 sur 300 en moyenne, pity), module de tirage pur et testé,
+  animations d'ouverture faites dans Blender (caisse, montée en tension, ouverture, révélation selon la rareté), lecteur
+  client de l'animation. Brouillons dans `assets/caisses/` (voir son README).
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : En vérification — fait hors Studio : config, tirage,
+  calibrage + simulation (4,5 M d'ouvertures, tous les contrôles OK), caisse et 4 animations Blender, export FBX + données,
+  vidéos d'aperçu, `CrateReveal`, `PrepareCrate`. **Reste à faire dans Studio** : Import 3D de `Caisse_Ronin.fbx`,
+  `PrepareCrate`, poser `CrateReveal` + `CrateAnimData`, lancer `_TestCrateRoll`, jouer les 4 raretés (D-045).
+- **Dépendances** : COS-004 (les 16 skins)
+- **Dossiers / fichiers** : `Assets/Cosmetics/Crates`, `Assets/VFX/CrateReveal`, `Shared/Config/CrateConfig` (dossier à confirmer avec Hugo)
+- **Date** : 2026-12-06
+
+#### CRATE-002 — Caisses de skins : achat, inventaire, ouverture (Hugo)
+- **Description** : acheter des caisses en pièces, les garder dans l'inventaire (avec quantité), les ouvrir depuis l'inventaire
+  (caisse retirée, skin tiré et donné dans la même mise à jour), taux affichés avant l'achat. Code proposé par l'IA de Colin
+  dans `assets/caisses/hugo/` : **rien n'est posé dans les dossiers de Hugo sans son accord**.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En vérification — **posé dans Studio le 2026-12-06 par l'IA de Colin, à la demande de Colin, sans l'accord préalable de Hugo : Hugo doit relire** (place v191, copies de ses 7 scripts dans `ServerStorage/_Backup_CRATE002`). Testé en Play : boutique avec taux, achat ×1/×5/×10, refus de pièces, ouverture depuis l'inventaire avec animation, pity, doublon remboursé, double clic refusé. Ancien texte : En attente — accord de Hugo sur le schéma du profil
+  (`inventory.crates`, `crateState`), les remotes `Progression/BuyCrate`, `OpenCrate`, `GetCrateOdds`, le prix des caisses
+  et les pages Boutique / Inventaire. Les 16 skins sont déjà dans `ItemConfig` (COS-005, D-036).
+- **Dépendances** : CRATE-001, COS-005
+- **Dossiers / fichiers** : `Core/DataService`, `Progression/CrateService` (nouveau), `ShopService`, `InventoryService`, `Remotes/Progression`, `UI/ShopController`, `UI/InventoryController`
+- **Date** : 2026-12-06
 
 ### P6 — Compétition (Hugo)
 

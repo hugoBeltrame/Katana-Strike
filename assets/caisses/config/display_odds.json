@@ -1,0 +1,51 @@
+{
+  "crate_ronin": {
+    "Mythique": 0.33,
+    "Legendaire": 1.66,
+    "Epique": 10.48,
+    "Rare": 32.98,
+    "Commun": 54.55
+  },
+  "crate_katana": {
+    "Mythique": 0.33,
+    "Legendaire": 1.66,
+    "Epique": 10.48,
+    "Rare": 32.98,
+    "Commun": 54.55
+  },
+  "crate_eventail": {
+    "Mythique": 0.33,
+    "Legendaire": 1.66,
+    "Epique": 10.48,
+    "Rare": 32.98,
+    "Commun": 54.55
+  },
+  "crate_sarbacane": {
+    "Mythique": 0.33,
+    "Legendaire": 1.66,
+    "Epique": 10.48,
+    "Rare": 32.98,
+    "Commun": 54.55
+  },
+  "crate_shuriken": {
+    "Mythique": 0.33,
+    "Legendaire": 1.66,
+    "Epique": 10.48,
+    "Rare": 32.98,
+    "Commun": 54.55
+  },
+  "crate_titres": {
+    "Mythique": 0.33,
+    "Legendaire": 1.66,
+    "Epique": 10.48,
+    "Rare": 32.98,
+    "Commun": 54.55
+  },
+  "crate_effets": {
+    "Mythique": 0.33,
+    "Legendaire": 1.66,
+    "Epique": 10.48,
+    "Rare": 32.98,
+    "Commun": 54.55
+  }
+}

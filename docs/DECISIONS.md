@@ -3,6 +3,49 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-047 — Menus sans saut ni attaque, titre au centre, effets portés par l'arme (CRATE-004)
+- **Date** : 2026-12-12 · **Statut** : Appliquée à la demande de Colin (place v221) · `InventoryController` (Hugo) **à relire par Hugo**
+- **Entrées** : Inventaire / Boutique visibles ou `KS_CrateReveal` présent → attribut joueur `KS_MenuNoInput` ; `InputController` ignore attaques et capacités, saut bloqué (ContextActionService prioritaire + Jumping désactivé localement), `ParkourController` ignore double saut, wall jump et vol plané.
+- **Effets** : un effet équipé n'est plus posé sur la HumanoidRootPart quand une arme est portée ; `Combat/EquippedEffectController` (client) copie les émetteurs de l'effet (`EffectId`) sur l'arme 3e personne et l'arme FPS. Textures de particules faites dans Blender (`blender/effect_textures.py`), ids dans `luau/studio/CreateCrateCosmetics.luau`.
+- **Ouverture** : effet montré sur l'arme équipée (`weaponItemId` passé par l'inventaire), émetteurs sur trajectoires Blender (`EffectShowcase`, unités = longueur de l'arme) ; titre en carte au centre de l'écran.
+- Sources Studio : `assets/caisses/studio_export/crate004/` ; copies d'avant dans `ServerStorage/_Backup_CRATE004`.
+
+## D-046 — Une caisse par sorte d'objet, pity par caisse, nouveaux titres et effets (CRATE-003)
+- **Date** : 2026-12-11 · **Statut** : Appliquée à la demande de Colin (place v218), **à valider par Hugo** (ItemConfig, ShopController, AdminCommandService)
+- **Contexte** : Colin veut une caisse par arme (Katana, Éventail, Sarbacane, Shuriken), une pour les titres et une pour les effets.
+- **Décision** :
+  - 7 caisses à 300 pièces : `crate_ronin` (toutes armes), `crate_katana`, `crate_eventail`, `crate_sarbacane`, `crate_shuriken`,
+    `crate_titres`, `crate_effets`. Chaque caisse a sa couleur (`color`), sa sorte (`kind` = weapon / title / effect),
+    son onglet (`shortName`) et **sa propre pity** (`pityGroup` = id de la caisse, compteurs non partagés).
+  - 5 raretés depuis D-041 : Commun, Rare, Épique, Légendaire, Mythique. Pity Rare ajoutée (moyenne 2,2, garantie à la 4e).
+    Taux affichés identiques pour les 7 caisses : 54,55 / 32,98 / 10,48 / 1,66 / 0,33 %. Garanties : Rare 4e, Épique 10e,
+    Légendaire 72e, Mythique 420e.
+  - Contenu : skins de chaque arme sauf l'Obsidienne (récompense du niveau 20) ; **15 nouveaux titres** (3 par rareté) et
+    **9 nouveaux effets** de particules (2 par rareté, 1 en Mythique), non vendus à l'unité. Les titres et effets de niveau
+    et de saison (Apprenti, Sensei, Foudre, Vétéran, Champion) restent exclusifs.
+  - Ouverture : la caisse prend sa couleur ; un titre s'affiche en texte face caméra, un effet en orbe avec ses particules.
+  - Admin : `/caisses <n> [caisse] [pseudo]`.
+- **Conséquences** : copies Studio dans `assets/caisses/studio_export/` ; anciennes versions dans `ServerStorage/_Backup_CRATE003`.
+
+## D-045 — Caisses de skins : taux, pity, ouverture animée dans Blender
+- **Date** : 2026-12-06 · **Statut** : Appliquée à la demande de Colin (place v191), **à valider par Hugo** (profil v3, remotes, boutique, inventaire)
+- **Contexte** : demande de Colin : acheter des caisses, les garder dans l'inventaire, les ouvrir, toujours obtenir un skin
+  d'arme (katana, éventail, shuriken, sarbacane), Mythique ≈ 1 sur 300, animations d'ouverture faites dans Blender.
+- **Décision (côté Colin, prête)** :
+  - 4 raretés = celles des 16 skins COS-004 : `Rare` (Commun / Rare), `Epique`, `Legendaire`, `Mythique`. Une caisse
+    `crate_ronin` contient les 16 skins (un par arme et par rareté).
+  - Tirage : `p_T(n) = 1` si `n >= hardPity`, sinon `min(1, base + max(0, n - softStart) × softStep)`, un seul nombre
+    aléatoire, `P(T ou mieux) = max(p_T, palier au-dessus)`. Moyennes visées : Mythique **300** (garanti au 420e),
+    Légendaire ou mieux 50 (72e), Épique ou mieux 8 (10e). `base` calibrée par `tools/calibrate.py`, vérifié par
+    simulation (4,5 M d'ouvertures). Taux affichés : 87,51 / 10,49 / 1,67 / 0,33 %.
+  - Source des taux : `assets/caisses/config/crate_config.json` → `Shared/Config/CrateConfig` généré. Prix dans `ItemConfig`.
+  - Animation : `assets/caisses/blender/` (bpy 5.3). Données cuites image par image → `Assets/VFX/CrateReveal/CrateAnimData`,
+    jouées par `CrateReveal` dans une scène locale (pas d'animation à publier).
+- **Proposé à Hugo** (`assets/caisses/hugo/PROPOSITION.md`) : `inventory.crates`, `crateState` dans le profil ;
+  `Progression/CrateService` ; remotes `BuyCrate`, `OpenCrate`, `GetCrateOdds` ; achat et ouverture chacun dans un seul
+  `DataService.Update` ; verrou + 1 s entre deux ouvertures ; doublon = pièces rendues ; taux affichés avant achat ;
+  `PolicyService.ArePaidRandomItemsRestricted` respecté.
+- **Conséquences** : contrat Progression à passer en v1.11 si Hugo accepte. Les 16 skins sont déjà dans `ItemConfig` (COS-005).
 ## D-044 — Animations liées au skin : gerbes d'effets synchronisées, traînées et lueur aux couleurs du skin
 - **Date** : 2026-12-08 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
 - **Effets synchronisés** : aux moments forts des inspections (lancer, rattrapage, grand mouvement de caméra, rotation rapide) et à
@@ -137,7 +180,6 @@
   Lotus tournoyant, Éclipse noire ; Éventail : Tessen laqué, Aile du tengu corbeau, Roue du Raijin, Fūjin l'œil du typhon ; Sarbacane : Fukiya de
   bambou noble, Crochet de la vipère, Souffle de jade, Ōmukade le mille-pattes céleste.
 - **Pour Colin** : brancher `SLOT_BY_CLASS` (Fan = `fanSkin`, Blowgun = `blowgunSkin`) dans `CosmeticService`.
-
 ## D-035 — Arènes refaites (intérieurs ouverts, verticalité, asymétrie), changement de côté à chaque manche, serveurs de match allégés, écran de chargement
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo · **à relire par Colin** (RoundService : spawns)
 - **Kit 2 Blender** (`blender/arena2_ks.py`, `ServerStorage/ArenaKit/Kit2`) : `OpenHouse1` (maison basse ouverte, 2 portes en façade, 1 à l'arrière,
