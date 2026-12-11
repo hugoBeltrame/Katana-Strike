@@ -11,6 +11,24 @@ def load(path=CONFIG):
         return json.load(f)
 
 
+def crate_view(cfg, crate):
+    """Vue « une caisse » : pity = celle de la caisse (paliers présents dans sa réserve seulement, base calibrée
+    pour CETTE caisse par calibrate.py). Chaque caisse a ses propres compteurs (pityGroup = id de la caisse)."""
+    v = dict(cfg)
+    v["pity"] = crate_pity(cfg, crate)
+    return v
+
+
+def crate_pity(cfg, crate):
+    if "pity" in crate:
+        return crate["pity"]
+    out = {}
+    for tier, t in cfg["pity"].items():
+        if tier != "_doc" and crate["pool"].get(tier):
+            out[tier] = dict(t)
+    return out
+
+
 def chance(t, n):
     """Probabilité d'obtenir le palier (ou mieux) au n-ième tirage depuis le dernier (n >= 1)."""
     if n >= t["hardPity"]:

@@ -218,7 +218,13 @@ function CrateService.Start()
 			price = item.price,
 			maxPerPurchase = crate.maxPerPurchase,
 			odds = odds,
-			pity = { mythique = CrateConfig.Pity.Mythique.hardPity, legendaire = CrateConfig.Pity.Legendaire.hardPity, epique = CrateConfig.Pity.Epique.hardPity },
+			pity = (function()
+				local out = {}
+				for tier, t in crate.pity do
+					out[tier] = t.hardPity -- garanti au plus tard à la N-ième ouverture
+				end
+				return out
+			end)(),
 		}
 	end)
 

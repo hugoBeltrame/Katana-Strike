@@ -33,16 +33,21 @@ end
 table.sort(byRankDesc, function(a, b)
 	return rankOf[a] > rankOf[b]
 end)
-local pityOrder: { string } = {}
-for _, id in byRankDesc do
-	if CrateConfig.Pity[id] then
-		table.insert(pityOrder, id)
+-- paliers avec pity d'une caisse, du plus rare au moins rare (chaque caisse a sa pity, calibrée pour sa réserve)
+local function pityOrder(crate: any): { string }
+	local out = {}
+	for _, id in byRankDesc do
+		if crate.pity[id] then
+			table.insert(out, id)
+		end
 	end
+	return out
 end
 
--- Probabilité d'obtenir le palier (ou mieux) à la n-ième ouverture depuis le dernier (n >= 1).
-function CrateRoll.Chance(tier: string, n: number): number
-	local t = CrateConfig.Pity[tier]
+-- Probabilité d'obtenir le palier (ou mieux) à la n-ième ouverture depuis le dernier (n >= 1), pour une caisse.
+function CrateRoll.Chance(crateId: string, tier: string, n: number): number
+	local crate = CrateConfig.Crates[crateId]
+	local t = crate and crate.pity[tier]
 	if not t then
 		return 0
 	end
@@ -65,8 +70,9 @@ function CrateRoll.Roll(crateId: string, counters: Counters?, rng: Random): Roll
 	local c: Counters = counters or {}
 	local u = rng:NextNumber()
 	local chosen, cum = lowest, 0
-	for _, tier in pityOrder do
-		cum = math.max(cum, CrateRoll.Chance(tier, (c[tier] or 0) + 1))
+	local order = pityOrder(crate)
+	for _, tier in order do
+		cum = math.max(cum, CrateRoll.Chance(crateId, tier, (c[tier] or 0) + 1))
 		if u < cum then
 			chosen = tier
 			break
@@ -88,13 +94,13 @@ function CrateRoll.Roll(crateId: string, counters: Counters?, rng: Random): Roll
 	end
 	local itemId = pool[math.floor(rng:NextNumber() * #pool) + 1]
 	local nextCounters: Counters = {}
-	for _, tier in pityOrder do
+	for _, tier in order do
 		nextCounters[tier] = if rankOf[chosen] >= rankOf[tier] then 0 else (c[tier] or 0) + 1
 	end
 	return { itemId = itemId, rarity = chosen, counters = nextCounters }
 end
 
--- Taux à afficher avant l'achat (moyennes à long terme, pity comprise), lus dans CrateConfig.DisplayOdds.
+-- Taux à afficher avant l'achat (moyennes à long terme, pity comprise), lus dans CrateConfig.Crates[id].displayOdds.
 function CrateRoll.GetOdds(crateId: string): { { rarity: string, label: string, percent: number, items: { { itemId: string, percent: number } } } }?
 	local crate = CrateConfig.Crates[crateId]
 	if not crate then
@@ -103,7 +109,7 @@ function CrateRoll.GetOdds(crateId: string): { { rarity: string, label: string, 
 	local out = {}
 	for _, id in byRankDesc do
 		local pool = crate.pool[id] or {}
-		local pct = CrateConfig.DisplayOdds[id] or 0
+		local pct = crate.displayOdds[id] or 0
 		local items = {}
 		for _, itemId in pool do
 			table.insert(items, { itemId = itemId, percent = if #pool > 0 then pct / #pool else 0 })
@@ -127,10 +133,10 @@ function CrateRoll.Validate(): { string }
 		if total == 0 then
 			table.insert(problems, `{crateId} : aucune récompense`)
 		end
-	end
-	for tier, t in CrateConfig.Pity do
-		if t.softStart >= t.hardPity or t.base <= 0 or t.base > 1 then
-			table.insert(problems, `pity {tier} invalide`)
+		for tier, t in crate.pity do
+			if t.softStart >= t.hardPity or t.base <= 0 or t.base > 1 then
+				table.insert(problems, `{crateId} : pity {tier} invalide`)
+			end
 		end
 	end
 	return problems

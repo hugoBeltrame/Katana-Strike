@@ -3,15 +3,14 @@ Palier le plus rare : calcul exact (somme des probabilités de survie). Paliers 
 remettent aussi leur compteur à zéro, donc base est cherchée par simulation (mêmes nombres aléatoires à chaque essai,
 600 000'ouvertures). Usage : python3 tools/calibrate.py"""
 import json, random
-from crate_model import CONFIG, load, chance, ordered_pity, roll
+from crate_model import CONFIG, load, chance, ordered_pity, roll, crate_view, crate_pity
 
 MC_ROLLS = 600_000
 
 
-def mc_mean(cfg, tier):
+def mc_mean(cfg, tier, crate):
     rank = {r["id"]: r["rank"] for r in cfg["rarities"]}
     rng, c, hits = random.Random(12345), {}, 0
-    crate = cfg["crates"][0]
     for _ in range(MC_ROLLS):
         _, r, c = roll(cfg, crate, c, rng)
         hits += rank[r] >= rank[tier]
@@ -41,13 +40,13 @@ def solve(t):
     t["base"] = round((lo + hi) / 2, 8)
 
 
-def solve_mc(cfg, name):
+def solve_mc(cfg, name, crate):
     t = cfg["pity"][name]
     solve(t)  # départ : calcul exact du palier seul (moyenne un peu trop courte avec les paliers au-dessus)
     lo, hi = t["base"] * 0.3, min(1.0, t["base"] * 1.6 + 0.001)
     for _ in range(16):
         t["base"] = (lo + hi) / 2
-        if mc_mean(cfg, name) > t["targetMean"]:
+        if mc_mean(cfg, name, crate) > t["targetMean"]:
             lo = t["base"]
         else:
             hi = t["base"]
@@ -55,17 +54,22 @@ def solve_mc(cfg, name):
 
 
 if __name__ == "__main__":
-    cfg = load()
-    for i, name in enumerate(ordered_pity(cfg)):
-        t = cfg["pity"][name]
-        if t["softStart"] >= t["hardPity"] or stats(dict(t, base=0.0))[0] < t["targetMean"]:
-            raise SystemExit(f"{name} : targetMean {t['targetMean']} impossible avec softStart/softStep/hardPity")
-        if i == 0:
-            solve(t)
-        else:
-            solve_mc(cfg, name)
-        m, med, p90 = stats(t)
-        print(f"{name:11s} base = {t['base']*100:.4f} %  moyenne (palier seul) = {m:.2f}  médiane = {med}  90 % avant {p90}  garanti à {t['hardPity']}")
+    full = load()
+    for crate in full["crates"]:
+        crate.pop("pity", None)
+        crate["pity"] = crate_pity(full, crate)  # paliers présents dans la réserve, modèles = pity globale
+        cfg = crate_view(full, crate)
+        print(f"--- {crate['id']} ({crate['name']})")
+        for i, name in enumerate(ordered_pity(cfg)):
+            t = cfg["pity"][name]
+            if t["softStart"] >= t["hardPity"] or stats(dict(t, base=0.0))[0] < t["targetMean"]:
+                raise SystemExit(f"{name} : targetMean {t['targetMean']} impossible avec softStart/softStep/hardPity")
+            if i == 0:
+                solve(t)
+            else:
+                solve_mc(cfg, name, crate)
+            m, med, p90 = stats(t)
+            print(f"{name:11s} base = {t['base']*100:.4f} %  moyenne (palier seul) = {m:.2f}  médiane = {med}  90 % avant {p90}  garanti à {t['hardPity']}")
     with open(CONFIG, "w", encoding="utf-8") as f:
-        json.dump(cfg, f, ensure_ascii=False, indent=2)
+        json.dump(full, f, ensure_ascii=False, indent=2)
         f.write("\n")

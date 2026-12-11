@@ -5,7 +5,7 @@
 
 export type Rarity = { id: string, rank: number, label: string, color: Color3, duplicateRefund: number }
 export type Pity = { targetMean: number, softStart: number, softStep: number, hardPity: number, base: number }
-export type Crate = { id: string, name: string, description: string, pityGroup: string, maxPerPurchase: number, pool: { [string]: { string } } }
+export type Crate = { id: string, name: string, description: string, kind: string, color: Color3, pityGroup: string, maxPerPurchase: number, pool: { [string]: { string } }, pity: { [string]: Pity }, displayOdds: { [string]: number } }
 
 local CrateConfig = {}
 
@@ -27,6 +27,7 @@ for _, r in CrateConfig.Rarities do
 	CrateConfig.RarityById[r.id] = r
 end
 
+-- Modèles de pity (chaque caisse a sa propre copie calibrée dans Crates[id].pity, paliers présents seulement)
 -- p_T(n) = 1 si n >= hardPity, sinon min(1, base + max(0, n - softStart) * softStep) ; base calibrée pour targetMean
 CrateConfig.Pity = {
 	Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
@@ -34,19 +35,13 @@ CrateConfig.Pity = {
 	Epique = { targetMean = 8, softStart = 8, softStep = 0.3, hardPity = 10, base = 0.0337267 },
 } :: { [string]: Pity }
 
--- Taux affichés avant l'achat, en % (part à long terme, pity comprise ; tools/simulate.py)
-CrateConfig.DisplayOdds = {
-	Rare = 87.51,
-	Epique = 10.49,
-	Legendaire = 1.67,
-	Mythique = 0.33,
-} :: { [string]: number }
-
 CrateConfig.Crates = {
 	crate_ronin = {
 		id = "crate_ronin",
 		name = "Caisse du Ronin",
 		description = "Un skin d'arme garanti : katana, éventail, shuriken ou sarbacane.",
+		kind = "weapon", -- weapon | title | effect (animation de révélation)
+		color = Color3.fromRGB(70, 14, 18), -- laque de la caisse
 		pityGroup = "skins_armes",
 		maxPerPurchase = 10,
 		pool = {
@@ -54,6 +49,10 @@ CrateConfig.Crates = {
 			Epique = { "skin_katana_oni", "skin_fan_karasu", "skin_shuriken_fuma", "skin_blowgun_vipere" },
 			Legendaire = { "skin_katana_homura", "skin_fan_raijin", "skin_shuriken_lotus", "skin_blowgun_jade" },
 			Mythique = { "skin_katana_tenku", "skin_fan_fujin", "skin_shuriken_eclipse", "skin_blowgun_mukade" },
+		},
+		pity = {
+		},
+		displayOdds = { -- % affichés avant l'achat (simulate.py)
 		},
 	},
 } :: { [string]: Crate }

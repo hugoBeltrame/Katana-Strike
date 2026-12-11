@@ -126,7 +126,10 @@ function CrateReveal.Play(opts: Options): Handle
 	assert(clip, "CrateReveal : rareté inconnue " .. tostring(opts.rarity))
 	local crateId = opts.crateId or "crate_ronin"
 	local assets = ReplicatedStorage:WaitForChild("Assets")
-	local template = assets:WaitForChild("Cosmetics"):WaitForChild("Crates"):WaitForChild(crateId) :: Model
+	-- toutes les caisses utilisent le même modèle Blender (crate_ronin) sauf si un modèle propre existe ; la laque prend
+	-- la couleur de la caisse (CrateConfig.Crates[id].color)
+	local cratesFolder = assets:WaitForChild("Cosmetics"):WaitForChild("Crates")
+	local template = (cratesFolder:FindFirstChild(crateId) or cratesFolder:WaitForChild("crate_ronin")) :: Model
 	mirror = template:GetAttribute("MirrorX") == true
 
 	local finished = Instance.new("BindableEvent")
@@ -149,8 +152,69 @@ function CrateReveal.Play(opts: Options): Handle
 		baseSize[name] = p.Size
 	end
 
-	-- arme révélée
+	local crateCfg: any = nil
+	pcall(function()
+		local shared = ReplicatedStorage:FindFirstChild("Shared")
+		local cfgModule = shared and shared:FindFirstChild("Config") and shared.Config:FindFirstChild("CrateConfig")
+		crateCfg = cfgModule and (require(cfgModule) :: any).Crates[crateId]
+	end)
+	if crateCfg and crateCfg.color then
+		for _, n in { "Body", "Lid" } do
+			if parts[n] then
+				parts[n].Color = crateCfg.color
+			end
+		end
+	end
+
+	-- objet révélé : arme (modèle), ou « pièce de présentation » pour un titre (texte) ou un effet (orbe + particules)
 	local weaponTemplate = assets:WaitForChild("Cosmetics"):FindFirstChild(opts.itemId)
+	local showpiece: BasePart? = nil
+	local showSize = Vector3.one
+	local hasParts = weaponTemplate ~= nil and weaponTemplate:IsA("Model") and weaponTemplate:FindFirstChildWhichIsA("BasePart", true) ~= nil
+	local isTitle = (crateCfg and crateCfg.kind == "title") or (not hasParts and string.sub(opts.itemId, 1, 6) == "title_")
+	if isTitle or not hasParts then
+		local p = Instance.new("Part")
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
+		if isTitle then
+			p.Transparency = 1
+			showSize = Vector3.new(4.2, 1.1, 0.05)
+			local sg = Instance.new("SurfaceGui")
+			sg.Face = Enum.NormalId.Back -- face tournée vers la caméra (lookAt)
+			sg.LightInfluence = 0
+			sg.Brightness = 2
+			sg.PixelsPerStud = 80
+			local t = Instance.new("TextLabel")
+			t.Size = UDim2.fromScale(1, 1)
+			t.BackgroundTransparency = 1
+			t.Font = Enum.Font.GothamBlack
+			t.TextScaled = true
+			t.Text = "« " .. (opts.displayName or opts.itemId) .. " »"
+			t.TextColor3 = Color3.new(1, 1, 1)
+			local st = Instance.new("UIStroke")
+			st.Color = tierColor(opts.rarity)
+			st.Thickness = 4
+			st.Parent = t
+			t.Parent = sg
+			sg.Parent = p
+		else -- effet : orbe lumineux qui porte les particules de l'effet
+			p.Shape = Enum.PartType.Ball
+			p.Material = Enum.Material.Neon
+			p.Color = tierColor(opts.rarity)
+			p.Transparency = 0.35
+			showSize = Vector3.one * 1.1
+			if weaponTemplate then
+				for _, d in weaponTemplate:GetDescendants() do
+					if d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") then
+						d:Clone().Parent = p
+					end
+				end
+			end
+		end
+		p.Size = showSize
+		p.Parent = stage
+		showpiece = p
+		weaponTemplate = nil
+	end
 	local weapon: Model? = nil
 	local weaponFit: CFrame = CFrame.identity -- pivot de l'arme par rapport à son « repère de boîte » aligné
 	local weaponScale0 = 1
@@ -185,7 +249,7 @@ function CrateReveal.Play(opts: Options): Handle
 		weaponScale0 = weaponOrigScale * (data.revealSize / axes[1].s)
 		w.Parent = stage
 		weapon = w
-	else
+	elseif not showpiece then
 		warn("CrateReveal : modèle introuvable Assets/Cosmetics/" .. opts.itemId)
 	end
 	local lastScale = -1
@@ -427,6 +491,11 @@ function CrateReveal.Play(opts: Options): Handle
 		end
 		local anchorCF = STAGE_CF * sampleCF(clip.tracks.WeaponAnchor, f)
 		auraHolder.CFrame = CFrame.new(anchorCF.Position)
+		if showpiece then -- titre / effet : toujours face à la caméra, même échelle que l'arme
+			local s = math.max(sampleN(clip.scales.WeaponAnchor, 1, f, 1), 0.01)
+			showpiece.Size = showSize * s
+			showpiece.CFrame = CFrame.lookAt(anchorCF.Position, camera.CFrame.Position)
+		end
 		local gu = math.clamp((tt - glintStart) / glintDur, 0, 1)
 		if glintStart >= 0 and gu > 0 and gu < 1 then
 			local e = gu * gu * (3 - 2 * gu)
