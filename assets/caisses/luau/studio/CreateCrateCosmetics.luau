@@ -97,6 +97,30 @@ for id, list in effects do
 	f.Parent = cos
 end
 
+-- CRATE-004 : textures faites dans Blender (blender/effect_textures.py), envoyées sur Roblox
+local BLENDER_TEX = {
+	flame = "rbxassetid://74025517160448", leaf = "rbxassetid://101622641941402", snow = "rbxassetid://107689404581751",
+	drop = "rbxassetid://74027750500327", glow = "rbxassetid://137928642184459", mist = "rbxassetid://110535147263483",
+	scale = "rbxassetid://126106782050311", star = "rbxassetid://90230122178220", petal = "rbxassetid://116399084122189",
+}
+-- effet -> { [nom de l'émetteur] = texture } ; "*" = les autres émetteurs (effect_sakura / effect_thunder : effets de niveau)
+local TEX_MAP: { [string]: { [string]: string } } = {
+	effect_poussiere = { ["*"] = "mist" }, effect_lucioles = { ["*"] = "glow" }, effect_rosee = { ["*"] = "drop" },
+	effect_brume = { ["*"] = "mist" }, effect_kitsunebi = { ["*"] = "flame" }, effect_momiji = { ["*"] = "leaf" },
+	effect_hinotama = { Braises = "star", ["*"] = "flame" }, effect_yuki = { Givre = "mist", ["*"] = "snow" },
+	effect_ryujin = { Ecailles = "scale", ["*"] = "flame" }, effect_sakura = { ["*"] = "petal" }, effect_thunder = { ["*"] = "star" },
+}
+for id, map in TEX_MAP do
+	local f = cos:FindFirstChild(id)
+	if f then
+		for _, e in f:GetDescendants() do
+			if e:IsA("ParticleEmitter") then
+				e.Texture = BLENDER_TEX[map[e.Name] or map["*"]]
+			end
+		end
+	end
+end
+
 -- modèles des caisses : copie de crate_ronin, laque (Body, Lid), intérieur (Inner) et ferrures (shuriken : argent)
 local crates = cos.Crates
 local base = crates.crate_ronin

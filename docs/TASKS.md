@@ -67,6 +67,7 @@
 | CRATE-001 | Caisses de skins : raretés, probabilités, pity, tirage, animations Blender | Colin | moyenne | Terminé | P5 | COS-004 |
 | CRATE-002 | Caisses de skins : achat, inventaire, ouverture (DataService, boutique, inventaire, remotes) | Hugo | moyenne | En vérification | P5 | CRATE-001, COS-005 |
 | CRATE-003 | Une caisse par sorte : Katana, Éventail, Sarbacane, Shuriken, Titres, Effets ; 15 titres et 9 effets nouveaux ; pity par caisse (D-046). Posé par l'IA de Colin dans `ItemConfig`, `ShopController`, `AdminCommandService` : **Hugo, à relire** | Colin (IA) | moyenne | En vérification | P5 | CRATE-002, COS-006 |
+| CRATE-004 | Menus sans saut ni attaque ; titre au centre de l'écran ; effet montré et porté sur l'arme équipée, trajectoires et textures Blender (D-047). `InventoryController` (Hugo) modifié à la demande de Colin : **Hugo, à relire** | Colin (IA) | moyenne | En vérification | P5 | CRATE-003 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |

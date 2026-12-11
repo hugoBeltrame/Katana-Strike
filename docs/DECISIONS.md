@@ -3,6 +3,13 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-047 — Menus sans saut ni attaque, titre au centre, effets portés par l'arme (CRATE-004)
+- **Date** : 2026-12-12 · **Statut** : Appliquée à la demande de Colin (place v221) · `InventoryController` (Hugo) **à relire par Hugo**
+- **Entrées** : Inventaire / Boutique visibles ou `KS_CrateReveal` présent → attribut joueur `KS_MenuNoInput` ; `InputController` ignore attaques et capacités, saut bloqué (ContextActionService prioritaire + Jumping désactivé localement), `ParkourController` ignore double saut, wall jump et vol plané.
+- **Effets** : un effet équipé n'est plus posé sur la HumanoidRootPart quand une arme est portée ; `Combat/EquippedEffectController` (client) copie les émetteurs de l'effet (`EffectId`) sur l'arme 3e personne et l'arme FPS. Textures de particules faites dans Blender (`blender/effect_textures.py`), ids dans `luau/studio/CreateCrateCosmetics.luau`.
+- **Ouverture** : effet montré sur l'arme équipée (`weaponItemId` passé par l'inventaire), émetteurs sur trajectoires Blender (`EffectShowcase`, unités = longueur de l'arme) ; titre en carte au centre de l'écran.
+- Sources Studio : `assets/caisses/studio_export/crate004/` ; copies d'avant dans `ServerStorage/_Backup_CRATE004`.
+
 ## D-046 — Une caisse par sorte d'objet, pity par caisse, nouveaux titres et effets (CRATE-003)
 - **Date** : 2026-12-11 · **Statut** : Appliquée à la demande de Colin (place v218), **à valider par Hugo** (ItemConfig, ShopController, AdminCommandService)
 - **Contexte** : Colin veut une caisse par arme (Katana, Éventail, Sarbacane, Shuriken), une pour les titres et une pour les effets.
