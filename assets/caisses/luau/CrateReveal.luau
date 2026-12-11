@@ -11,7 +11,8 @@
 -- Le RÉSULTAT vient du serveur (Progression/OpenCrate) : ce module ne tire rien, il ne fait que montrer itemId / rarity.
 -- API :
 --   local handle = CrateReveal.Play({ itemId = "skin_katana_tenku", rarity = "Mythique", crateId = "crate_ronin",
---                                     displayName = "Tenkū, la Lame Céleste", duplicateText = nil, onEvent = fn? })
+--                                     displayName = "Tenkū, la Lame Céleste", duplicateText = nil, onEvent = fn?,
+--                                     weaponItemId = "skin_katana_homura" -- effet seulement : l'arme équipée })
 --   handle:Skip()      -- saute à la pose finale (2e clic)
 --   handle:Close()     -- ferme et rend la caméra
 --   handle.Finished    -- RBXScriptSignal (BindableEvent.Event), déclenché à la fermeture
@@ -22,6 +23,8 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local data = require(script:WaitForChild("CrateAnimData")) :: any
+-- trajectoires des émetteurs d'un effet autour de l'arme (générées dans Blender par blender/effect_showcase.py)
+local showcase = require(script:WaitForChild("EffectShowcase")) :: any
 
 local CrateReveal = {}
 
@@ -30,6 +33,9 @@ local STAGE_CF = CFrame.new(0, 4000, 0)
 -- à gauche). Pour revenir au monde : root × C⁻¹ × piste. C = Blender -> Roblox = -90° autour de X. (corrigé en Studio)
 local ROOT_BASIS_INV = CFrame.new(0, 0, 0, -0.7071068, 0, 0, 0.7071068):Inverse()
 local LABEL = { Commun = "COMMUN", Rare = "RARE", Epique = "ÉPIQUE", Legendaire = "LÉGENDAIRE", Mythique = "MYTHIQUE" }
+local EFFECT_FALLBACK_WEAPON = "skin_katana_tetsu" -- arme montrée avec un effet si l'arme équipée est inconnue
+-- débit de chaque trajectoire (multiplie le Rate d'origine de l'effet, réparti sur les émetteurs)
+local EFFECT_TRACKS = { SpiralA = 0.9, SpiralB = 0.9, Edge = 0.5, Tip = 0.6, Ring = 0.25 }
 local SFX_FOLDER = "CrateSounds" -- facultatif : ReplicatedStorage/Assets/Sounds/CrateSounds/<événement> (Sound)
 
 export type Options = {
@@ -38,8 +44,10 @@ export type Options = {
 	crateId: string?,
 	displayName: string?,
 	duplicateText: string?,
+	weaponItemId: string?, -- effet : skin d'arme équipé (Assets/Cosmetics/<id>) sur lequel montrer l'effet
 	onEvent: ((name: string, ev: any) -> ())?,
 }
+type EffectFx = { track: string, holder: BasePart, ringAngle: number?, rates: { [ParticleEmitter]: number }, lights: { [Light]: number } }
 export type Handle = {
 	Skip: (self: Handle) -> (),
 	Close: (self: Handle) -> (),
@@ -170,54 +178,24 @@ function CrateReveal.Play(opts: Options): Handle
 		end
 	end
 
-	-- objet révélé : arme (modèle), ou « pièce de présentation » pour un titre (texte) ou un effet (orbe + particules)
-	local weaponTemplate = assets:WaitForChild("Cosmetics"):FindFirstChild(opts.itemId)
-	local showpiece: BasePart? = nil
-	local showSize = Vector3.one
+	-- objet révélé : arme (modèle) ; pour un EFFET, l'arme équipée du joueur portant l'effet (trajectoires faites dans
+	-- Blender : EffectShowcase) ; pour un TITRE, une carte au centre de l'écran (voir titleCard plus bas)
+	local cosmetics = assets:WaitForChild("Cosmetics")
+	local weaponTemplate = cosmetics:FindFirstChild(opts.itemId)
 	local hasParts = weaponTemplate ~= nil and weaponTemplate:IsA("Model") and weaponTemplate:FindFirstChildWhichIsA("BasePart", true) ~= nil
 	local isTitle = (crateCfg and crateCfg.kind == "title") or (not hasParts and string.sub(opts.itemId, 1, 6) == "title_")
-	if isTitle or not hasParts then
-		local p = Instance.new("Part")
-		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
-		if isTitle then
-			p.Transparency = 1
-			showSize = Vector3.new(4.2, 1.1, 0.05)
-			local sg = Instance.new("SurfaceGui")
-			sg.Face = Enum.NormalId.Back -- face tournée vers la caméra (lookAt)
-			sg.LightInfluence = 0
-			sg.Brightness = 2
-			sg.PixelsPerStud = 80
-			local t = Instance.new("TextLabel")
-			t.Size = UDim2.fromScale(1, 1)
-			t.BackgroundTransparency = 1
-			t.Font = Enum.Font.GothamBlack
-			t.TextScaled = true
-			t.Text = "« " .. (opts.displayName or opts.itemId) .. " »"
-			t.TextColor3 = Color3.new(1, 1, 1)
-			local st = Instance.new("UIStroke")
-			st.Color = tierColor(opts.rarity)
-			st.Thickness = 4
-			st.Parent = t
-			t.Parent = sg
-			sg.Parent = p
-		else -- effet : orbe lumineux qui porte les particules de l'effet
-			p.Shape = Enum.PartType.Ball
-			p.Material = Enum.Material.Neon
-			p.Color = tierColor(opts.rarity)
-			p.Transparency = 0.35
-			showSize = Vector3.one * 1.1
-			if weaponTemplate then
-				for _, d in weaponTemplate:GetDescendants() do
-					if d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") then
-						d:Clone().Parent = p
-					end
-				end
-			end
-		end
-		p.Size = showSize
-		p.Parent = stage
-		showpiece = p
+	local isEffect = not isTitle and ((crateCfg and crateCfg.kind == "effect") or (not hasParts and string.sub(opts.itemId, 1, 7) == "effect_"))
+	local effectTemplate: Instance? = nil
+	if isTitle then
 		weaponTemplate = nil
+	elseif isEffect then
+		effectTemplate = weaponTemplate
+		-- arme équipée (opts.weaponItemId, fourni par l'inventaire), sinon une lame simple
+		local w = opts.weaponItemId and cosmetics:FindFirstChild(opts.weaponItemId) or nil
+		if not (w and w:IsA("Model") and w:FindFirstChildWhichIsA("BasePart", true)) then
+			w = cosmetics:FindFirstChild(EFFECT_FALLBACK_WEAPON)
+		end
+		weaponTemplate = w
 	end
 	local weapon: Model? = nil
 	local weaponFit: CFrame = CFrame.identity -- pivot de l'arme par rapport à son « repère de boîte » aligné
@@ -253,10 +231,47 @@ function CrateReveal.Play(opts: Options): Handle
 		weaponScale0 = weaponOrigScale * (data.revealSize / axes[1].s)
 		w.Parent = stage
 		weapon = w
-	elseif not showpiece then
+	elseif not isTitle then
 		warn("CrateReveal : modèle introuvable Assets/Cosmetics/" .. opts.itemId)
 	end
 	local lastScale = -1
+
+	-- effet sur l'arme : un porteur invisible par trajectoire (+ 6 pour l'anneau), chacun avec une copie des émetteurs
+	local effectFx: { EffectFx }? = nil
+	if isEffect and effectTemplate then
+		local list: { EffectFx } = {}
+		local function add(track: string, ringAngle: number?, withLight: boolean)
+			local h = Instance.new("Part")
+			h.Anchored, h.CanCollide, h.CanQuery, h.CanTouch, h.Transparency = true, false, false, false, 1
+			h.Size = Vector3.one * 0.15
+			h.Parent = stage
+			local fx: EffectFx = { track = track, holder = h, ringAngle = ringAngle, rates = {}, lights = {} }
+			local share = EFFECT_TRACKS[track] or 0.5
+			for _, d in (effectTemplate :: Instance):GetDescendants() do
+				if d:IsA("ParticleEmitter") then
+					local c = d:Clone()
+					c.Enabled = true
+					c.Rate = 0
+					c.LockedToPart = false
+					c.Parent = h
+					fx.rates[c] = d.Rate * share
+				elseif d:IsA("Light") and withLight then
+					local c = d:Clone()
+					c.Parent = h
+					fx.lights[c] = d.Brightness * 1.5
+				end
+			end
+			table.insert(list, fx)
+		end
+		add("SpiralA", nil, false)
+		add("SpiralB", nil, false)
+		add("Edge", nil, false)
+		add("Tip", nil, true)
+		for j = 0, showcase.ringCount - 1 do
+			add("Ring", 2 * math.pi * j / showcase.ringCount, false)
+		end
+		effectFx = list
+	end
 
 	-- lumières (PointLight dans les pièces Glow et Core)
 	local crateLight = Instance.new("PointLight")
@@ -383,6 +398,116 @@ function CrateReveal.Play(opts: Options): Handle
 	local nameLabel = label(opts.displayName or opts.itemId, 0.86, 0.06, Color3.new(1, 1, 1))
 	local dupLabel = label(opts.duplicateText or "", 0.92, 0.035, Color3.fromRGB(230, 220, 190))
 	local hint = label("Clique pour passer", 0.965, 0.025, Color3.fromRGB(200, 200, 200))
+	if isTitle or isEffect then
+		nameLabel.Text = if isEffect then "Effet : " .. (opts.displayName or opts.itemId) else ""
+	end
+
+	-- TITRE : carte au centre de l'écran (pop, bandeau lumineux, lignes qui s'étirent, reflet qui balaie le texte)
+	local titleCard: ((tt: number, final: boolean) -> ())? = nil
+	if isTitle then
+		local card = Instance.new("Frame")
+		card.Name = "TitleCard"
+		card.AnchorPoint = Vector2.new(0.5, 0.5)
+		card.Position = UDim2.fromScale(0.5, 0.47)
+		card.Size = UDim2.fromScale(0.86, 0.34)
+		card.BackgroundTransparency = 1
+		card.Parent = gui
+		local scale = Instance.new("UIScale")
+		scale.Scale = 0
+		scale.Parent = card
+		local band = Instance.new("Frame") -- bandeau lumineux derrière le texte
+		band.AnchorPoint = Vector2.new(0.5, 0.5)
+		band.Position = UDim2.fromScale(0.5, 0.56)
+		band.Size = UDim2.fromScale(1, 0.62)
+		band.BorderSizePixel = 0
+		band.BackgroundColor3 = tColor
+		band.Parent = card
+		local bandGrad = Instance.new("UIGradient")
+		bandGrad.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(0.5, 0.45),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		bandGrad.Parent = band
+		local function line(y: number): Frame
+			local l = Instance.new("Frame")
+			l.AnchorPoint = Vector2.new(0.5, 0.5)
+			l.Position = UDim2.fromScale(0.5, y)
+			l.Size = UDim2.new(0, 0, 0, 3)
+			l.BorderSizePixel = 0
+			l.BackgroundColor3 = tColor:Lerp(Color3.new(1, 1, 1), 0.35)
+			local g = Instance.new("UIGradient")
+			g.Transparency = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 1),
+				NumberSequenceKeypoint.new(0.5, 0),
+				NumberSequenceKeypoint.new(1, 1),
+			})
+			g.Parent = l
+			l.Parent = card
+			return l
+		end
+		local lineTop, lineBottom = line(0.25), line(0.87)
+		local kicker = Instance.new("TextLabel")
+		kicker.AnchorPoint = Vector2.new(0.5, 0.5)
+		kicker.Position = UDim2.fromScale(0.5, 0.12)
+		kicker.Size = UDim2.fromScale(0.6, 0.16)
+		kicker.BackgroundTransparency = 1
+		kicker.Font = Enum.Font.GothamBold
+		kicker.TextScaled = true
+		kicker.Text = "N O U V E A U   T I T R E"
+		kicker.TextColor3 = tColor:Lerp(Color3.new(1, 1, 1), 0.4)
+		kicker.TextTransparency = 1
+		kicker.Parent = card
+		local main = Instance.new("TextLabel")
+		main.AnchorPoint = Vector2.new(0.5, 0.5)
+		main.Position = UDim2.fromScale(0.5, 0.56)
+		main.Size = UDim2.fromScale(0.95, 0.5)
+		main.BackgroundTransparency = 1
+		main.Font = Enum.Font.GothamBlack
+		main.TextScaled = true
+		main.Text = "« " .. (opts.displayName or opts.itemId) .. " »"
+		main.TextColor3 = Color3.new(1, 1, 1)
+		main.TextTransparency = 1
+		main.Parent = card
+		local mainStroke = Instance.new("UIStroke")
+		mainStroke.Color = tColor:Lerp(Color3.new(0, 0, 0), 0.35)
+		mainStroke.Thickness = 3
+		mainStroke.Transparency = 1
+		mainStroke.Parent = main
+		local shine = Instance.new("UIGradient") -- reflet : bande claire qui traverse le texte
+		shine.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, tColor:Lerp(Color3.new(1, 1, 1), 0.55)),
+			ColorSequenceKeypoint.new(0.45, tColor:Lerp(Color3.new(1, 1, 1), 0.55)),
+			ColorSequenceKeypoint.new(0.5, Color3.new(1, 1, 1)),
+			ColorSequenceKeypoint.new(0.55, tColor:Lerp(Color3.new(1, 1, 1), 0.55)),
+			ColorSequenceKeypoint.new(1, tColor:Lerp(Color3.new(1, 1, 1), 0.55)),
+		})
+		shine.Rotation = 15
+		shine.Parent = main
+		titleCard = function(tt: number, final: boolean)
+			local since = tt - clip.revealStart
+			if final then
+				since = math.max(since, 1.2)
+			end
+			if since < 0 then
+				scale.Scale = 0
+				return
+			end
+			local u = math.clamp(since / 0.55, 0, 1)
+			local c1, c3 = 1.70158, 2.70158 -- easeOutBack : grossit un peu trop puis se pose
+			scale.Scale = 1 + c3 * (u - 1) ^ 3 + c1 * (u - 1) ^ 2
+			local fade = math.clamp(since / 0.3, 0, 1)
+			main.TextTransparency = 1 - fade
+			mainStroke.Transparency = 1 - fade
+			kicker.TextTransparency = 1 - math.clamp((since - 0.25) / 0.4, 0, 1)
+			local w = math.clamp((since - 0.15) / 0.6, 0, 1)
+			w = 1 - (1 - w) ^ 3
+			lineTop.Size = UDim2.new(0.8 * w, 0, 0, 3)
+			lineBottom.Size = UDim2.new(0.8 * w, 0, 0, 3)
+			band.BackgroundTransparency = 1 - fade * (0.75 + 0.25 * math.sin(since * 2.4))
+			shine.Offset = Vector2.new(-1 + 2 * ((since * 0.45) % 1), 0) -- un passage toutes les 2,2 s
+		end
+	end
 	hint.TextTransparency = 0.4
 	-- pendant la révélation : autres interfaces masquées, bras / arme 1re personne (Camera.KS_Viewmodel) invisibles
 	local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
@@ -503,10 +628,33 @@ function CrateReveal.Play(opts: Options): Handle
 		end
 		local anchorCF = STAGE_CF * sampleCF(clip.tracks.WeaponAnchor, f)
 		auraHolder.CFrame = CFrame.new(anchorCF.Position)
-		if showpiece then -- titre / effet : toujours face à la caméra, même échelle que l'arme
-			local s = math.max(sampleN(clip.scales.WeaponAnchor, 1, f, 1), 0.01)
-			showpiece.Size = showSize * s
-			showpiece.CFrame = CFrame.lookAt(anchorCF.Position, camera.CFrame.Position)
+		if effectFx then -- effet : émetteurs sur les trajectoires Blender, dans le repère de boîte de l'arme (unités L)
+			local L = data.revealSize * math.max(sampleN(clip.scales.WeaponAnchor, 1, f, 1), 0.01)
+			local since = tt - clip.revealStart
+			if t >= clip.duration then
+				since = math.max(since, showcase.intro)
+			end
+			local k = (math.floor(math.max(since, 0) * showcase.fps) % showcase.frames) + 1
+			local gain = if since < 0 then 0 else 1 + (showcase.introGain - 1) * (1 - math.clamp(since / showcase.intro, 0, 1)) ^ 2
+			for _, fx in effectFx do
+				local e = showcase.emitters[fx.track]
+				local o = (k - 1) * 3
+				local pos = Vector3.new(e.pos[o + 1], e.pos[o + 2], e.pos[o + 3])
+				if fx.ringAngle then
+					pos = CFrame.Angles(0, 0, fx.ringAngle) * pos
+				end
+				fx.holder.CFrame = anchorCF * CFrame.new(pos * L)
+				local m = gain * e.intensity[k]
+				for em, rate in fx.rates do
+					em.Rate = rate * m
+				end
+				for li, b in fx.lights do
+					li.Brightness = b * math.min(m, 2)
+				end
+			end
+		end
+		if titleCard then
+			titleCard(tt, t >= clip.duration)
 		end
 		local gu = math.clamp((tt - glintStart) / glintDur, 0, 1)
 		if glintStart >= 0 and gu > 0 and gu < 1 then
