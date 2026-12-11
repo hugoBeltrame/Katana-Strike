@@ -1,6 +1,6 @@
 # TASKS — Katana Strike
 
-> Dernière mise à jour du fichier : 2026-12-06 (CRATE-001, CRATE-002)
+> Dernière mise à jour du fichier : 2026-12-06 (CRATE-001, CRATE-002, CRATE-003 le 2026-12-11)
 > **Avant de commencer une tâche** : `git pull`, vérifier les dépendances, passer le statut à « En cours », commit + push.
 > **Après** : tester, passer à « En vérification » ou « Terminé », mettre à jour la date, `CHANGELOG.md`, et `HANDOFF.md` si important.
 
@@ -66,6 +66,7 @@
 | COS-003 | Ajouter `skin_katana_or` dans `ItemConfig` | Hugo | basse | Terminé | P5 | COS-002 |
 | CRATE-001 | Caisses de skins : raretés, probabilités, pity, tirage, animations Blender | Colin | moyenne | Terminé | P5 | COS-004 |
 | CRATE-002 | Caisses de skins : achat, inventaire, ouverture (DataService, boutique, inventaire, remotes) | Hugo | moyenne | En vérification | P5 | CRATE-001, COS-005 |
+| CRATE-003 | Une caisse par sorte : Katana, Éventail, Sarbacane, Shuriken, Titres, Effets ; 15 titres et 9 effets nouveaux ; pity par caisse (D-046). Posé par l'IA de Colin dans `ItemConfig`, `ShopController`, `AdminCommandService` : **Hugo, à relire** | Colin (IA) | moyenne | En vérification | P5 | CRATE-002, COS-006 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
@@ -101,6 +102,15 @@
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 | UI-011 | Menu « Choisissez votre voie » (4 classes), sauvegarde de la classe, réticules par classe | Hugo | haute | En vérification | P3 | FPS-014 |
+| COS-010 | Animations liées au skin : gerbes synchronisées, traînées et lueur aux couleurs du skin (D-044) | Hugo (IA) | haute | En vérification | P8 | COS-009 |
+| COS-009 | 30 inspections spectaculaires (arme libre devant la caméra), vérifiées en FPS (D-043) | Hugo (IA) | haute | En vérification | P8 | COS-008 |
+| COS-008 | Gestuelle unique par skin : 24 inspections + attaques / lancers / tirs stylés (D-042) | Hugo (IA) | haute | En vérification | P8 | COS-006 |
+| COS-006 | Skins : bug Éventail / Sarbacane, rareté Commun + 4 skins, projectiles au skin, particules, inspections (D-041) | Hugo (IA) | haute | En vérification (relecture Colin) | P8 | COS-005 |
+| COS-007 | Retravailler les 16 skins existants dans Blender (sources chez Colin) | Colin | moyenne | À faire | P8 | COS-006 |
+| UI-019 | Panneau classe + PV au-dessus des coéquipiers (alliés seulement) (D-040) | Hugo (IA) | haute | En vérification (test à plusieurs à faire) | P7 | UI-018 |
+| SHOP-002 | Boutique en caisses uniquement : aperçu 3D, liste des skins, taux par rareté ; inventaire en 3D avec arme de base (D-040) | Hugo (IA) | haute | En vérification | P8 | CRATE-002 |
+| COMBAT-012 | Déplacements plus vifs (course, glissade longue + effet de vitesse, accroupi), attaque lourde chargée du Katana, cadences et projectiles plus rapides (D-039) | Hugo (IA) | haute | En vérification (relecture Colin) | P5 | FPS-012 |
+| UI-018 | Sang réaliste (écran, taches sur le corps, gouttes au sol) et bandeau des équipes en haut (D-039) | Hugo | haute | En vérification | P7 | UI-014 |
 | MAP-011 | Centre d'entraînement enrichi (kit 3 Blender), murs du Village et du Port alignés (D-038) | Hugo (IA) | moyenne | En vérification | P5 | MAP-010 |
 | UI-017 | Animation guerrière du logo sur l'écran de chargement (D-038) | Hugo | moyenne | En vérification | P7 | UI-016 |
 | MAP-010 | Level design : accès aux bâtiments, rivières naturelles, bordures naturelles alignées sur les murs invisibles, Port agrandi, Centre d'entraînement à la place de l'Entrepôt (D-037) | Hugo (IA) | haute | En vérification | P5 | MAP-009 |
@@ -533,7 +543,7 @@
 - **Responsable** : Colin · **Priorité** : moyenne · **Statut** : En vérification — fait hors Studio : config, tirage,
   calibrage + simulation (4,5 M d'ouvertures, tous les contrôles OK), caisse et 4 animations Blender, export FBX + données,
   vidéos d'aperçu, `CrateReveal`, `PrepareCrate`. **Reste à faire dans Studio** : Import 3D de `Caisse_Ronin.fbx`,
-  `PrepareCrate`, poser `CrateReveal` + `CrateAnimData`, lancer `_TestCrateRoll`, jouer les 4 raretés (D-039).
+  `PrepareCrate`, poser `CrateReveal` + `CrateAnimData`, lancer `_TestCrateRoll`, jouer les 4 raretés (D-045).
 - **Dépendances** : COS-004 (les 16 skins)
 - **Dossiers / fichiers** : `Assets/Cosmetics/Crates`, `Assets/VFX/CrateReveal`, `Shared/Config/CrateConfig` (dossier à confirmer avec Hugo)
 - **Date** : 2026-12-06

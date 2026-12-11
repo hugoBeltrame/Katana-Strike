@@ -3,7 +3,24 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
-## D-039 — Caisses de skins : taux, pity, ouverture animée dans Blender
+## D-046 — Une caisse par sorte d'objet, pity par caisse, nouveaux titres et effets (CRATE-003)
+- **Date** : 2026-12-11 · **Statut** : Appliquée à la demande de Colin (place v218), **à valider par Hugo** (ItemConfig, ShopController, AdminCommandService)
+- **Contexte** : Colin veut une caisse par arme (Katana, Éventail, Sarbacane, Shuriken), une pour les titres et une pour les effets.
+- **Décision** :
+  - 7 caisses à 300 pièces : `crate_ronin` (toutes armes), `crate_katana`, `crate_eventail`, `crate_sarbacane`, `crate_shuriken`,
+    `crate_titres`, `crate_effets`. Chaque caisse a sa couleur (`color`), sa sorte (`kind` = weapon / title / effect),
+    son onglet (`shortName`) et **sa propre pity** (`pityGroup` = id de la caisse, compteurs non partagés).
+  - 5 raretés depuis D-041 : Commun, Rare, Épique, Légendaire, Mythique. Pity Rare ajoutée (moyenne 2,2, garantie à la 4e).
+    Taux affichés identiques pour les 7 caisses : 54,55 / 32,98 / 10,48 / 1,66 / 0,33 %. Garanties : Rare 4e, Épique 10e,
+    Légendaire 72e, Mythique 420e.
+  - Contenu : skins de chaque arme sauf l'Obsidienne (récompense du niveau 20) ; **15 nouveaux titres** (3 par rareté) et
+    **9 nouveaux effets** de particules (2 par rareté, 1 en Mythique), non vendus à l'unité. Les titres et effets de niveau
+    et de saison (Apprenti, Sensei, Foudre, Vétéran, Champion) restent exclusifs.
+  - Ouverture : la caisse prend sa couleur ; un titre s'affiche en texte face caméra, un effet en orbe avec ses particules.
+  - Admin : `/caisses <n> [caisse] [pseudo]`.
+- **Conséquences** : copies Studio dans `assets/caisses/studio_export/` ; anciennes versions dans `ServerStorage/_Backup_CRATE003`.
+
+## D-045 — Caisses de skins : taux, pity, ouverture animée dans Blender
 - **Date** : 2026-12-06 · **Statut** : Appliquée à la demande de Colin (place v191), **à valider par Hugo** (profil v3, remotes, boutique, inventaire)
 - **Contexte** : demande de Colin : acheter des caisses, les garder dans l'inventaire, les ouvrir, toujours obtenir un skin
   d'arme (katana, éventail, shuriken, sarbacane), Mythique ≈ 1 sur 300, animations d'ouverture faites dans Blender.
@@ -21,7 +38,100 @@
   `Progression/CrateService` ; remotes `BuyCrate`, `OpenCrate`, `GetCrateOdds` ; achat et ouverture chacun dans un seul
   `DataService.Update` ; verrou + 1 s entre deux ouvertures ; doublon = pièces rendues ; taux affichés avant achat ;
   `PolicyService.ArePaidRandomItemsRestricted` respecté.
-- **Conséquences** : contrat Progression à passer en v1.11 si Hugo accepte. Les 16 skins sont déjà dans `ItemConfig` (COS-005, D-036).
+- **Conséquences** : contrat Progression à passer en v1.11 si Hugo accepte. Les 16 skins sont déjà dans `ItemConfig` (COS-005).
+## D-044 — Animations liées au skin : gerbes d'effets synchronisées, traînées et lueur aux couleurs du skin
+- **Date** : 2026-12-08 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Effets synchronisés** : aux moments forts des inspections (lancer, rattrapage, grand mouvement de caméra, rotation rapide) et à
+  l'impact des attaques, l'arme émet une gerbe de particules du skin (flammes pour Homura, pétales pour Lotus, etc.). Les clés
+  reçoivent un champ `Burst` (posé automatiquement au chargement des chorégraphies et sur la clé d'impact des attaques stylées).
+- **Traînées** : la traînée de lame prend les couleurs du skin ; elle s'allume aussi pendant les phases où l'arme vole en inspection.
+- **Aura renforcée** pendant l'inspection (débit x3,5), remise à la normale ensuite.
+- **Lueur discrète** ajoutée aux skins Communs et Rares (12 skins qui n'avaient pas d'aura), aux couleurs de leur matière.
+- **Code** : `SkinFxController` (Colors, BurstOn, SetBoost, nouvelles entrées FX) et `FirstPersonController` (Burst, traînée colorée,
+  boost). Aucun changement de timing de jeu. Testé en FPS : Homura, Lotus, Shirasaya, attaque ; aucune erreur. Place v212.
+
+## D-043 — Inspections spectaculaires : l'arme vole, lévite, orbite (30 chorégraphies vérifiées en FPS)
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Moteur** (`FirstPersonController`) : nouvelles clés F / FB / FS / FR = arme **libre** placée dans le repère de la caméra (centre de
+  l'arme, poids par rapport à la main, rotation autour de son centre). Permet de lancer, faire léviter, graviter, passer d'une main à l'autre.
+- **30 inspections** (`FirstPersonController/Choreo`) : 4 armes de base + 26 skins, de 3,5 à 6 s, toutes différentes et liées au thème
+  (Katana de base lancé en l'air et rattrapé + chiburi ; Clair de lune en orbite ; Obsidienne qui s'écrase et lévite ; Oni arraché de la main
+  et tournoyant ; Homura qui trace un huit enflammé ; Tenkū en orbite puis météore ; shuriken jonglé d'une main à l'autre ; Braise brûlante
+  qui saute de main en main puis boomerang ; Fūma qui vrombit ; Lotus en feuille morte ; Éclipse rappelée par à-coups magnétiques ; éventail
+  de base en boomerang ; Karasu qui bat des ailes ; Raijin frappé comme un tambour ; Fūjin en spirale ; sarbacane en moulinet ; Vipère qui
+  ondule et mord ; Mukade qui rampe le long de l'écran…). Lisibilité : main droite baissée quand l'arme vole, distances minimales à la caméra.
+- **Attaques / lancers / tirs** : geste d'accompagnement propre au skin APRÈS l'impact (visuel, interrompu par l'attaque suivante) ;
+  les durées avant l'impact ne changent pas (cadence et hitbox identiques).
+- **Vérification** : chaque inspection figée à un instant clé et regardée en vue FPS en Studio (Katana 10/10, Shuriken 8, Éventail 6,
+  Sarbacane 6 : 25 captures, 5 corrigées : bras qui masquaient l'arme, shurikens trop petits).
+- Animations procédurales (même système que tout le jeu), pas de fichier Blender.
+
+## D-042 — Gestuelle unique par skin (inspections, frappes, lancers, tirs)
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo, carte blanche) · IA de Hugo
+- **Inspections** : une chorégraphie écrite pour chacun des 24 skins (`FirstPersonController`, `ACTIONS.<Classe>.Inspect_<ItemId>`), selon son thème
+  (Lotus tournoie au bout du doigt, Fūma vrombit, Oni frappe le sol, Tenkū flotte en orbite, Raijin frappe l'éventail comme un tambour, Vipère
+  ondule et mord…). Garde-fou `safeArm` : les bras restent dans le cadre.
+- **Attaques, lancers, tirs** (`SKIN_STYLE`) : la chorégraphie de base est transformée selon le caractère du skin (amplitude, angle de frappe,
+  roulis du poignet, poussée, hauteur, secousse de caméra, courbes d'accélération). **Les durées des clés ne changent jamais** : l'impact reste
+  calé sur la hitbox serveur, cadence et équilibrage identiques. Concerne Attack1-4, HeavySlash, Throw, ThrowTriple, Shoot (vue FPS).
+- Les animations restent procédurales (même système que tout le jeu, pas de fichier Blender) ; la vue troisième personne garde les mouvements
+  de corps communs.
+
+## D-041 — Skins : bug Éventail / Sarbacane, rareté Commun, projectiles au skin, particules, inspections
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo, qui autorise son IA dans les dossiers de Colin pour ce chantier) · IA de Hugo · **à relire par Colin**
+- **Bug corrigé** (`Combat/CosmeticService`) : seuls Katana et Shuriken avaient un emplacement de skin ; l'Éventail et la Sarbacane gardaient
+  toujours l'arme de base. Les 4 classes sont maintenant gérées.
+- **Rareté Commun** séparée de Rare (`CrateConfig`, rangs 1 à 5) ; 4 skins Communs sobres (`blender/common_skins_ks.py`) : Lame de fer brut,
+  Shuriken de fer brut, Éventail de bois, Bambou simple (`Assets/Cosmetics/skin_*_tetsu|ita|take`, uniquement dans les caisses).
+  Pity Rare (garanti au plus tard à la 4e caisse). Taux affichés recalculés par simulation de 300 000 ouvertures : Commun 50,57 %,
+  Rare 36,93 %, Épique 10,49 %, Légendaire 1,67 %, Mythique 0,33 %. **Colin** : reporter ces valeurs dans `assets/caisses/config/crate_config.json`
+  (`CrateConfig` est normalement généré). `CrateReveal` : la rareté Commun reprend la mise en scène Rare (texte et couleur propres).
+- **Projectiles** (`Combat/VFXController`) : shurikens lancés et plantés = modèle du skin équipé du tireur ; fléchettes aux couleurs du skin
+  de sarbacane (tige, plume, poison, traînée), en vol et plantées.
+- **Particules** (`Combat/SkinFxController`) : aura sur l'arme des skins Épiques, Légendaires et Mythiques (braises d'Homura, étoiles de Tenkū,
+  éclairs de Raijin, plumes noires de Karasu, pétales de Lotus…), en troisième personne et en vue FPS ; bouffée à chaque attaque ; gerbe aux
+  couleurs du skin à l'impact (coups au corps à corps et projectiles), éclat de flammes + lumière pour Homura.
+- **Inspections** : armes de base refaites (Katana : moulinet en deux tours puis chiburi ; Shuriken : jonglage puis roulé entre les doigts ;
+  Sarbacane : moulinet de bâton puis mise en joue ; Éventail : tourbillons et fermeture sèche). Inspections propres aux 4 skins Communs
+  (`ACTIONS.<Classe>.Inspect_<ItemId>`). Les 16 autres skins gardent leurs inspections propres de Colin (`Animations/WeaponSkins`).
+- **Pas fait** : retravailler les 16 skins de Colin dans Blender (leurs fichiers sources ne sont pas sur le PC de Hugo).
+
+## D-040 — Panneau des coéquipiers, boutique en caisses uniquement avec aperçus 3D, inventaire en 3D avec arme de base
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Coéquipiers** (`UI/TeamHudController`) : pendant les manches, panneau au-dessus de la tête de chaque allié (icône + nom de classe, pseudo,
+  barre de vie colorée et PV en chiffres, visible à travers les murs, 260 studs max). Construit par le client de chaque joueur pour ses seuls
+  alliés et rangé dans son PlayerGui : rien n'est répliqué, un adversaire ne peut jamais le voir.
+- **Boutique** (`UI/ShopController`, `Progression/ShopService`) : seules les caisses se vendent (le serveur refuse tout autre achat, le catalogue
+  ne contient que les caisses ; les prix des skins dans ItemConfig ne servent plus). Page simplifiée : modèle 3D de la caisse qui tourne, prix,
+  achat ×1 / ×5 / ×10, « Voir les skins » (tous les skins de la caisse en 3D, du plus rare au plus courant, « possédé » indiqué) et « Taux de drop »
+  (uniquement le taux global par rareté, `CrateConfig.DisplayOdds`, + garanties de la pity).
+- **Inventaire** (`UI/InventoryController`) : chaque skin en 3D avec cadre et badge de rareté, trié du plus rare au plus courant ; l'**arme de
+  base** de chaque classe est toujours en premier (`Assets/Cosmetics/_Default<Classe>`) : « Équiper » retire le skin de l'emplacement.
+  Caisses non ouvertes : aperçu 3D + bouton Ouvrir.
+- **Aperçus 3D** : bibliothèque `UI/ViewportPreview` (cadrage automatique, armes couchées en diagonale, objets plats vus de face, rotation
+  continue ou au survol).
+- **Effets et titres** : plus en vente non plus (boutique = caisses uniquement) ; toujours donnés par les niveaux et les saisons.
+
+## D-039 — Déplacements plus vifs, sang réaliste, bandeau des équipes, attaque lourde du Katana, projectiles plus rapides
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (chantier combat D-022) · **à relire par Colin** (MovementService, CombatService, Abilities/Katana, InputController, configs des classes)
+- **Déplacements** (`CombatConfig.Movement`) : marche 16 -> 18, course 26 -> 30 ; glissade 16 studs en 0,6 s -> 28 studs en 0,75 s (recharge 1 s),
+  avec lignes de vent à l'écran et champ de vision élargi pendant toute la glissade (`ParkourController`). **Accroupi** : même touche que la
+  glissade (C / Ctrl gauche / R3) maintenue sans courir -> vitesse `CrouchSpeed` = 9 fixée par le serveur (`MovementService.SetCrouch`, remote
+  `Combat/Crouch`), caméra abaissée, posture accroupie vue par tous (attribut `KS_Crouching`, `BodyMotionController`).
+- **Katana** : coups normaux plus rapides (Windup 0,09, Recovery 0,14, Cooldown 0,4 ; dégâts 32 inchangés). **Attaque lourde chargée** : maintenir
+  l'attaque -> coup normal puis charge (capacité `Charge`, état Attacking, joueur ralenti à 7, attribut `KS_Charging`) ; relâcher (`HeavySlash`)
+  après 0,4 s frappe à 46-72 dégâts selon la charge (pleine à 1,1 s), portée 11,5, arc 120°, petit bond avant, recharge 1,1 s ; relâcher trop tôt
+  annule ; à 2,2 s la frappe part seule. Événements `ChargeStart` / `HeavySlash` / `ChargeCancel`. Vue FPS et corps : poses procédurales (pas
+  d'animation Blender nécessaire : toutes les animations du jeu sont procédurales).
+- **Shuriken** : tir simple 0,28 -> 0,2 s, vitesse 260 -> 340 ; triple tir 0,65 -> 0,5 s, vitesse 230 -> 300 ; état après lancer 0,15 -> 0,1 s.
+  **Sarbacane** : fléchette 420 -> 620 studs/s.
+- **Sang** (`blender/blood2_ks.py`, `ScreenEffectsConfig`) : écran = 3 niveaux d'éclaboussures sur les bords (sous 80 %, 55 %, 30 % de vie),
+  éclaboussure à chaque coup reçu (taille selon les dégâts) qui coule et s'efface, battement de cœur à basse vie (`DamageScreenController`).
+  Personnages (vus par tous, `Combat/BloodFxController`) : taches de sang sur le corps, une de plus sous chaque seuil de vie ; gouttes au sol
+  derrière un joueur blessé (< 60 %) qui bouge ; gouttes recyclées (70 au plus), effacées après 7 s.
+- **Bandeau des équipes** (`UI/TeamHudController`) pendant les manches : ton équipe à gauche, adversaires à droite, avatar + icône de classe
+  + barre de vie ; éliminé = portrait grisé, tête de mort, trait rouge (remis à zéro à chaque manche) ; score et manche au centre (le score de
+  `CombatUIController` est masqué).
 
 ## D-038 — Centre d'entraînement enrichi (kit 3 Blender), murs du Village alignés, animation guerrière de l'écran de chargement
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
