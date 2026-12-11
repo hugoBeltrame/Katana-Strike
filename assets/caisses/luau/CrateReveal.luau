@@ -235,6 +235,7 @@ function CrateReveal.Play(opts: Options): Handle
 		warn("CrateReveal : modèle introuvable Assets/Cosmetics/" .. opts.itemId)
 	end
 	local lastScale = -1
+	local weaponShown = true
 
 	-- effet sur l'arme : un porteur invisible par trajectoire (+ 6 pour l'anneau), chacun avec une copie des émetteurs
 	local effectFx: { EffectFx }? = nil
@@ -614,8 +615,15 @@ function CrateReveal.Play(opts: Options): Handle
 				p.Transparency = 1 - math.clamp(alpha * math.clamp(power / 3, 0.25, 1), 0, 1)
 			end
 		end
-		-- arme
-		if weapon then
+		-- arme ; caisse d'effets : l'arme équipée reste cachée tant que la caisse n'est pas ouverte (révélation)
+		if weapon and isEffect then
+			local shown = t >= clip.duration or tt >= clip.revealStart
+			if shown ~= weaponShown then
+				weaponShown = shown
+				weapon.Parent = if shown then stage else nil
+			end
+		end
+		if weapon and (not isEffect or weaponShown) then
 			local anchor = STAGE_CF * sampleCF(clip.tracks.WeaponAnchor, f)
 			local s = math.max(sampleN(clip.scales.WeaponAnchor, 1, f, 1), 0.001)
 			local scale = weaponScale0 * s
