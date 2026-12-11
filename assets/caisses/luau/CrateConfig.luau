@@ -5,7 +5,7 @@
 
 export type Rarity = { id: string, rank: number, label: string, color: Color3, duplicateRefund: number }
 export type Pity = { targetMean: number, softStart: number, softStep: number, hardPity: number, base: number }
-export type Crate = { id: string, name: string, description: string, kind: string, color: Color3, pityGroup: string, maxPerPurchase: number, pool: { [string]: { string } }, pity: { [string]: Pity }, displayOdds: { [string]: number } }
+export type Crate = { id: string, name: string, shortName: string?, description: string, kind: string, color: Color3, pityGroup: string, maxPerPurchase: number, pool: { [string]: { string } }, pity: { [string]: Pity }, displayOdds: { [string]: number } }
 
 local CrateConfig = {}
 
@@ -16,10 +16,11 @@ CrateConfig.OpenCooldown = 1.0 -- secondes entre deux ouvertures (anti double cl
 CrateConfig.HistorySize = 20 -- dernières ouvertures gardées dans le profil
 
 CrateConfig.Rarities = {
-	{ id = "Rare", rank = 1, label = "Commun / Rare", color = Color3.fromRGB(110, 170, 235), duplicateRefund = 15 },
-	{ id = "Epique", rank = 2, label = "Épique", color = Color3.fromRGB(170, 90, 235), duplicateRefund = 60 },
-	{ id = "Legendaire", rank = 3, label = "Légendaire", color = Color3.fromRGB(245, 180, 50), duplicateRefund = 250 },
-	{ id = "Mythique", rank = 4, label = "Mythique", color = Color3.fromRGB(235, 50, 70), duplicateRefund = 1000 },
+	{ id = "Commun", rank = 1, label = "Commun", color = Color3.fromRGB(165, 170, 182), duplicateRefund = 8 },
+	{ id = "Rare", rank = 2, label = "Rare", color = Color3.fromRGB(95, 160, 255), duplicateRefund = 15 },
+	{ id = "Epique", rank = 3, label = "Épique", color = Color3.fromRGB(170, 90, 235), duplicateRefund = 60 },
+	{ id = "Legendaire", rank = 4, label = "Légendaire", color = Color3.fromRGB(245, 180, 50), duplicateRefund = 250 },
+	{ id = "Mythique", rank = 5, label = "Mythique", color = Color3.fromRGB(235, 50, 70), duplicateRefund = 1000 },
 } :: { Rarity }
 
 CrateConfig.RarityById = {} :: { [string]: Rarity }
@@ -33,26 +34,218 @@ CrateConfig.Pity = {
 	Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
 	Legendaire = { targetMean = 50, softStart = 58, softStep = 0.06, hardPity = 72, base = 0.00575182 },
 	Epique = { targetMean = 8, softStart = 8, softStep = 0.3, hardPity = 10, base = 0.0337267 },
+	Rare = { targetMean = 2.2, softStart = 2, softStep = 0.2, hardPity = 4, base = 0.4 },
 } :: { [string]: Pity }
 
 CrateConfig.Crates = {
 	crate_ronin = {
 		id = "crate_ronin",
 		name = "Caisse du Ronin",
+		shortName = "Ronin", -- onglet de la boutique
 		description = "Un skin d'arme garanti : katana, éventail, shuriken ou sarbacane.",
 		kind = "weapon", -- weapon | title | effect (animation de révélation)
 		color = Color3.fromRGB(70, 14, 18), -- laque de la caisse
 		pityGroup = "skins_armes",
 		maxPerPurchase = 10,
 		pool = {
+			Commun = { "skin_katana_tetsu", "skin_fan_ita", "skin_shuriken_tetsu", "skin_blowgun_take" },
 			Rare = { "skin_katana_shirasaya", "skin_fan_tessen", "skin_shuriken_hira", "skin_blowgun_bambou" },
 			Epique = { "skin_katana_oni", "skin_fan_karasu", "skin_shuriken_fuma", "skin_blowgun_vipere" },
 			Legendaire = { "skin_katana_homura", "skin_fan_raijin", "skin_shuriken_lotus", "skin_blowgun_jade" },
 			Mythique = { "skin_katana_tenku", "skin_fan_fujin", "skin_shuriken_eclipse", "skin_blowgun_mukade" },
 		},
 		pity = {
+			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
+			Legendaire = { targetMean = 50, softStart = 58, softStep = 0.06, hardPity = 72, base = 0.00575182 },
+			Epique = { targetMean = 8, softStart = 8, softStep = 0.3, hardPity = 10, base = 0.0337267 },
+			Rare = { targetMean = 2.2, softStart = 2, softStep = 0.2, hardPity = 4, base = 0.34040416 },
 		},
 		displayOdds = { -- % affichés avant l'achat (simulate.py)
+			Mythique = 0.33,
+			Legendaire = 1.66,
+			Epique = 10.48,
+			Rare = 32.98,
+			Commun = 54.55,
+		},
+	},
+	crate_katana = {
+		id = "crate_katana",
+		name = "Caisse du Katana",
+		shortName = "Katana", -- onglet de la boutique
+		description = "Un skin de katana garanti.",
+		kind = "weapon", -- weapon | title | effect (animation de révélation)
+		color = Color3.fromRGB(18, 18, 22), -- laque de la caisse
+		pityGroup = "crate_katana",
+		maxPerPurchase = 10,
+		pool = {
+			Commun = { "skin_katana_tetsu" },
+			Rare = { "skin_katana_shirasaya", "skin_katana_crimson" },
+			Epique = { "skin_katana_oni", "skin_katana_moonlight" },
+			Legendaire = { "skin_katana_homura", "skin_katana_or" },
+			Mythique = { "skin_katana_tenku" },
+		},
+		pity = {
+			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
+			Legendaire = { targetMean = 50, softStart = 58, softStep = 0.06, hardPity = 72, base = 0.00575182 },
+			Epique = { targetMean = 8, softStart = 8, softStep = 0.3, hardPity = 10, base = 0.0337267 },
+			Rare = { targetMean = 2.2, softStart = 2, softStep = 0.2, hardPity = 4, base = 0.34040416 },
+		},
+		displayOdds = { -- % affichés avant l'achat (simulate.py)
+			Mythique = 0.33,
+			Legendaire = 1.66,
+			Epique = 10.48,
+			Rare = 32.98,
+			Commun = 54.55,
+		},
+	},
+	crate_eventail = {
+		id = "crate_eventail",
+		name = "Caisse de l'Éventail",
+		shortName = "Éventail", -- onglet de la boutique
+		description = "Un skin d'éventail garanti.",
+		kind = "weapon", -- weapon | title | effect (animation de révélation)
+		color = Color3.fromRGB(46, 22, 78), -- laque de la caisse
+		pityGroup = "crate_eventail",
+		maxPerPurchase = 10,
+		pool = {
+			Commun = { "skin_fan_ita" },
+			Rare = { "skin_fan_tessen" },
+			Epique = { "skin_fan_karasu" },
+			Legendaire = { "skin_fan_raijin" },
+			Mythique = { "skin_fan_fujin" },
+		},
+		pity = {
+			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
+			Legendaire = { targetMean = 50, softStart = 58, softStep = 0.06, hardPity = 72, base = 0.00575182 },
+			Epique = { targetMean = 8, softStart = 8, softStep = 0.3, hardPity = 10, base = 0.0337267 },
+			Rare = { targetMean = 2.2, softStart = 2, softStep = 0.2, hardPity = 4, base = 0.34040416 },
+		},
+		displayOdds = { -- % affichés avant l'achat (simulate.py)
+			Mythique = 0.33,
+			Legendaire = 1.66,
+			Epique = 10.48,
+			Rare = 32.98,
+			Commun = 54.55,
+		},
+	},
+	crate_sarbacane = {
+		id = "crate_sarbacane",
+		name = "Caisse de la Sarbacane",
+		shortName = "Sarbacane", -- onglet de la boutique
+		description = "Un skin de sarbacane garanti.",
+		kind = "weapon", -- weapon | title | effect (animation de révélation)
+		color = Color3.fromRGB(18, 58, 36), -- laque de la caisse
+		pityGroup = "crate_sarbacane",
+		maxPerPurchase = 10,
+		pool = {
+			Commun = { "skin_blowgun_take" },
+			Rare = { "skin_blowgun_bambou" },
+			Epique = { "skin_blowgun_vipere" },
+			Legendaire = { "skin_blowgun_jade" },
+			Mythique = { "skin_blowgun_mukade" },
+		},
+		pity = {
+			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
+			Legendaire = { targetMean = 50, softStart = 58, softStep = 0.06, hardPity = 72, base = 0.00575182 },
+			Epique = { targetMean = 8, softStart = 8, softStep = 0.3, hardPity = 10, base = 0.0337267 },
+			Rare = { targetMean = 2.2, softStart = 2, softStep = 0.2, hardPity = 4, base = 0.34040416 },
+		},
+		displayOdds = { -- % affichés avant l'achat (simulate.py)
+			Mythique = 0.33,
+			Legendaire = 1.66,
+			Epique = 10.48,
+			Rare = 32.98,
+			Commun = 54.55,
+		},
+	},
+	crate_shuriken = {
+		id = "crate_shuriken",
+		name = "Caisse du Shuriken",
+		shortName = "Shuriken", -- onglet de la boutique
+		description = "Un skin de shuriken garanti.",
+		kind = "weapon", -- weapon | title | effect (animation de révélation)
+		color = Color3.fromRGB(26, 40, 64), -- laque de la caisse
+		pityGroup = "crate_shuriken",
+		maxPerPurchase = 10,
+		pool = {
+			Commun = { "skin_shuriken_tetsu" },
+			Rare = { "skin_shuriken_hira", "skin_shuriken_jade" },
+			Epique = { "skin_shuriken_fuma", "skin_shuriken_ember" },
+			Legendaire = { "skin_shuriken_lotus" },
+			Mythique = { "skin_shuriken_eclipse" },
+		},
+		pity = {
+			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
+			Legendaire = { targetMean = 50, softStart = 58, softStep = 0.06, hardPity = 72, base = 0.00575182 },
+			Epique = { targetMean = 8, softStart = 8, softStep = 0.3, hardPity = 10, base = 0.0337267 },
+			Rare = { targetMean = 2.2, softStart = 2, softStep = 0.2, hardPity = 4, base = 0.34040416 },
+		},
+		displayOdds = { -- % affichés avant l'achat (simulate.py)
+			Mythique = 0.33,
+			Legendaire = 1.66,
+			Epique = 10.48,
+			Rare = 32.98,
+			Commun = 54.55,
+		},
+	},
+	crate_titres = {
+		id = "crate_titres",
+		name = "Caisse des Titres",
+		shortName = "Titres", -- onglet de la boutique
+		description = "Un titre garanti, affiché sous ton pseudo.",
+		kind = "title", -- weapon | title | effect (animation de révélation)
+		color = Color3.fromRGB(96, 70, 18), -- laque de la caisse
+		pityGroup = "crate_titres",
+		maxPerPurchase = 10,
+		pool = {
+			Commun = { "title_ashigaru", "title_kohai", "title_vagabond" },
+			Rare = { "title_kenshi", "title_shinobi", "title_yojimbo" },
+			Epique = { "title_hatamoto", "title_kage", "title_tengu" },
+			Legendaire = { "title_daimyo", "title_kensei", "title_oni_gari" },
+			Mythique = { "title_shogun", "title_kami", "title_ryu" },
+		},
+		pity = {
+			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
+			Legendaire = { targetMean = 50, softStart = 58, softStep = 0.06, hardPity = 72, base = 0.00575182 },
+			Epique = { targetMean = 8, softStart = 8, softStep = 0.3, hardPity = 10, base = 0.0337267 },
+			Rare = { targetMean = 2.2, softStart = 2, softStep = 0.2, hardPity = 4, base = 0.34040416 },
+		},
+		displayOdds = { -- % affichés avant l'achat (simulate.py)
+			Mythique = 0.33,
+			Legendaire = 1.66,
+			Epique = 10.48,
+			Rare = 32.98,
+			Commun = 54.55,
+		},
+	},
+	crate_effets = {
+		id = "crate_effets",
+		name = "Caisse des Effets",
+		shortName = "Effets", -- onglet de la boutique
+		description = "Un effet de particules garanti autour de ton personnage.",
+		kind = "effect", -- weapon | title | effect (animation de révélation)
+		color = Color3.fromRGB(16, 62, 70), -- laque de la caisse
+		pityGroup = "crate_effets",
+		maxPerPurchase = 10,
+		pool = {
+			Commun = { "effect_poussiere", "effect_lucioles" },
+			Rare = { "effect_rosee", "effect_brume" },
+			Epique = { "effect_kitsunebi", "effect_momiji" },
+			Legendaire = { "effect_hinotama", "effect_yuki" },
+			Mythique = { "effect_ryujin" },
+		},
+		pity = {
+			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
+			Legendaire = { targetMean = 50, softStart = 58, softStep = 0.06, hardPity = 72, base = 0.00575182 },
+			Epique = { targetMean = 8, softStart = 8, softStep = 0.3, hardPity = 10, base = 0.0337267 },
+			Rare = { targetMean = 2.2, softStart = 2, softStep = 0.2, hardPity = 4, base = 0.34040416 },
+		},
+		displayOdds = { -- % affichés avant l'achat (simulate.py)
+			Mythique = 0.33,
+			Legendaire = 1.66,
+			Epique = 10.48,
+			Rare = 32.98,
+			Commun = 54.55,
 		},
 	},
 } :: { [string]: Crate }

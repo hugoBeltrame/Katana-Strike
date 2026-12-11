@@ -25,7 +25,7 @@ w("-- Le prix des caisses n'est PAS ici : il est dans ItemConfig (Hugo), ItemId 
 w("")
 w("export type Rarity = { id: string, rank: number, label: string, color: Color3, duplicateRefund: number }")
 w("export type Pity = { targetMean: number, softStart: number, softStep: number, hardPity: number, base: number }")
-w("export type Crate = { id: string, name: string, description: string, kind: string, color: Color3, pityGroup: string, maxPerPurchase: number, pool: { [string]: { string } }, pity: { [string]: Pity }, displayOdds: { [string]: number } }")
+w("export type Crate = { id: string, name: string, shortName: string?, description: string, kind: string, color: Color3, pityGroup: string, maxPerPurchase: number, pool: { [string]: { string } }, pity: { [string]: Pity }, displayOdds: { [string]: number } }")
 w("")
 w("local CrateConfig = {}")
 w("")
@@ -60,6 +60,8 @@ for c in cfg["crates"]:
     w(f"\t{c['id']} = {{")
     w(f"\t\tid = {lstr(c['id'])},")
     w(f"\t\tname = {lstr(c['name'])},")
+    if c.get("shortName"):
+        w(f"\t\tshortName = {lstr(c['shortName'])}, -- onglet de la boutique")
     w(f"\t\tdescription = {lstr(c['description'])},")
     w(f"\t\tkind = {lstr(c.get('kind', 'weapon'))}, -- weapon | title | effect (animation de révélation)")
     col = c.get("color", [70, 14, 18])

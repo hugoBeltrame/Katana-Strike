@@ -29,7 +29,7 @@ local STAGE_CF = CFrame.new(0, 4000, 0)
 -- Les pistes des pièces de la caisse sont « root⁻¹ × monde » converties par to_roblox (qui ajoute la rotation de repère C
 -- à gauche). Pour revenir au monde : root × C⁻¹ × piste. C = Blender -> Roblox = -90° autour de X. (corrigé en Studio)
 local ROOT_BASIS_INV = CFrame.new(0, 0, 0, -0.7071068, 0, 0, 0.7071068):Inverse()
-local LABEL = { Rare = "COMMUN / RARE", Epique = "ÉPIQUE", Legendaire = "LÉGENDAIRE", Mythique = "MYTHIQUE" }
+local LABEL = { Commun = "COMMUN", Rare = "RARE", Epique = "ÉPIQUE", Legendaire = "LÉGENDAIRE", Mythique = "MYTHIQUE" }
 local SFX_FOLDER = "CrateSounds" -- facultatif : ReplicatedStorage/Assets/Sounds/CrateSounds/<événement> (Sound)
 
 export type Options = {
@@ -54,6 +54,9 @@ local function color(r: number, g: number, b: number): Color3
 	return Color3.new(toSRGB(r), toSRGB(g), toSRGB(b))
 end
 local function tierColor(rarity: string): Color3
+	if rarity == "Commun" then
+		return Color3.fromRGB(165, 170, 182) -- D-041
+	end
 	local c = data.tierColors[rarity] or { 255, 255, 255 }
 	return Color3.fromRGB(c[1], c[2], c[3])
 end
@@ -122,7 +125,8 @@ local function makeEmitter(parent: Instance, col: Color3): ParticleEmitter
 end
 
 function CrateReveal.Play(opts: Options): Handle
-	local clip = data.clips[opts.rarity]
+	-- D-041 : la rareté Commun reprend la mise en scène du palier Rare (couleur et texte propres)
+	local clip = data.clips[opts.rarity] or (if opts.rarity == "Commun" then data.clips.Rare else nil)
 	assert(clip, "CrateReveal : rareté inconnue " .. tostring(opts.rarity))
 	local crateId = opts.crateId or "crate_ronin"
 	local assets = ReplicatedStorage:WaitForChild("Assets")
@@ -389,6 +393,14 @@ function CrateReveal.Play(opts: Options): Handle
 			table.insert(hiddenGuis, g)
 		end
 	end
+	-- flou des menus (ex. Lighting.KS_MenuBlur) coupé pendant la révélation, remis à la fermeture
+	local hiddenBlurs: { BlurEffect } = {}
+	for _, e in game:GetService("Lighting"):GetChildren() do
+		if e:IsA("BlurEffect") and e.Enabled then
+			e.Enabled = false
+			table.insert(hiddenBlurs, e)
+		end
+	end
 	local function setViewmodelHidden(hidden: boolean)
 		local vm = camera:FindFirstChild("KS_Viewmodel")
 		if vm then
@@ -426,11 +438,11 @@ function CrateReveal.Play(opts: Options): Handle
 			sparks.Color = ColorSequence.new(Color3.new(1, 0.95, 0.85), tColor)
 			sparks:Emit(ev.burst or 40)
 			flashT = t
-			playSound("Open_" .. opts.rarity)
+			playSound("Open_" .. (if opts.rarity == "Commun" then "Rare" else opts.rarity))
 		elseif ev.name == "fakeout" then
 			playSound("Fakeout")
 		elseif ev.name == "reveal" then
-			playSound("Reveal_" .. opts.rarity)
+			playSound("Reveal_" .. (if opts.rarity == "Commun" then "Rare" else opts.rarity))
 			embers.Rate = 4 + 4 * rank
 		elseif ev.name == "showcase" then
 			aura.Rate = 6 + 5 * rank
@@ -576,6 +588,11 @@ function CrateReveal.Play(opts: Options): Handle
 			inputConn:Disconnect()
 		end
 		setViewmodelHidden(false)
+		for _, e in hiddenBlurs do
+			if e.Parent then
+				e.Enabled = true
+			end
+		end
 		for _, g in hiddenGuis do
 			if g.Parent then
 				g.Enabled = true

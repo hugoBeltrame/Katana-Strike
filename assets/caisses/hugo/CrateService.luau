@@ -1,6 +1,7 @@
 --!strict
--- ServerScriptService/Progression/CrateService — CRATE-002. PROPOSITION de l'IA de Colin pour Hugo (dossier de Hugo) :
--- à relire, adapter et poser par Hugo. Rien n'est posé dans Studio sans son accord.
+-- ServerScriptService/Progression/CrateService — CRATE-002. Propriétaire : Hugo (dossier Progression).
+-- Écrit par l'IA de Colin (proposition hugo/PROPOSITION.md), posé avec l'accord de Colin le 06/12/2026 : à relire par Hugo.
+-- Chargé par ServerMain (Progression, RunOn = "Lobby" comme ShopService).
 --
 -- Achat de caisses en pièces, stock dans le profil (avec quantité), ouverture sûre :
 --   * tout se passe dans UN SEUL DataService.Update (débit + ajout ; ou retrait de la caisse + tirage + skin + pity),
@@ -14,22 +15,26 @@
 -- Profil (changement de schéma, version + migration dans DataService) :
 --   inventory.crates = { [crateId]: number }                      -- caisses non ouvertes
 --   crateState = { [pityGroup]: { counters = { [rarity]: number }, opened = number }, history = { {crateId, itemId, rarity, duplicate, t} } }
--- Prix : ItemConfig[crateId] = { type = "Crate", price = 300, displayName = "Caisse du Ronin", assetPath = "Crates/crate_ronin" }
+-- Prix : ItemConfig.Items[crateId] = { type = "Crate", name = "Caisse du Ronin", price = 300, assetPath = "Crates/crate_ronin" }
 
 local PolicyService = game:GetService("PolicyService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
-local CrateService = {}
+local CrateService = {
+	RunOn = "Lobby",
+	Priority = 45, -- après ShopService (40)
+}
 
 local CrateConfig = require(ReplicatedStorage.Shared.Config.CrateConfig)
-local ItemConfig = require(ReplicatedStorage.Shared.Config.ItemConfig)
+local ItemConfig = require(ReplicatedStorage.Shared.Config.ItemConfig).Items
+local Log = require(ReplicatedStorage.Shared.Util.Log)
+local DataService = require(ServerScriptService.Core.DataService)
 local CrateRoll = require(ReplicatedStorage.Shared.Util.CrateRoll)
 local Net = require(ReplicatedStorage.Shared.Util.Net)
 local T = Net.T
-
-local DataService: any
+local log = Log.new("CrateService")
 
 local rng = Random.new()
 local busy: { [Player]: boolean } = {}
@@ -78,8 +83,15 @@ function CrateService.Buy(player: Player, crateId: string, quantity: number): (b
 	if busy[player] then
 		return false, "Patiente un instant"
 	end
-	busy[player] = true
 	local cost = item.price * quantity
+	local current = DataService.GetData(player)
+	if not current then
+		return false, "Profil pas encore chargé"
+	end
+	if current.coins < cost then
+		return false, `Il te manque {cost - current.coins} pièces`
+	end
+	busy[player] = true
 	local reason: string? = nil
 	local newCount = 0
 	local ok = DataService.Update(player, function(data)
@@ -96,7 +108,8 @@ function CrateService.Buy(player: Player, crateId: string, quantity: number): (b
 	if not ok then
 		return false, reason or "Achat impossible, réessaie"
 	end
-	DataService.ForceSave(player)
+	log.Info(`{player.Name} achète {quantity} × {crateId} pour {cost} pièces`)
+	task.spawn(DataService.ForceSave, player)
 	return true, nil, newCount
 end
 
@@ -108,6 +121,13 @@ function CrateService.Open(player: Player, crateId: string): (boolean, string?, 
 	end
 	if isRestricted(player) then
 		return false, "Les caisses ne sont pas disponibles dans ton pays"
+	end
+	local current = DataService.GetData(player)
+	if not current then
+		return false, "Profil pas encore chargé"
+	end
+	if ((current.inventory :: any).crates or {})[crateId] == nil then
+		return false, "Tu n'as pas cette caisse"
 	end
 	local now = os.clock()
 	if busy[player] or now - (lastOpen[player] or 0) < CrateConfig.OpenCooldown then
@@ -165,18 +185,18 @@ function CrateService.Open(player: Player, crateId: string): (boolean, string?, 
 	if not ok or not result then
 		return false, reason or "Ouverture impossible, réessaie"
 	end
-	DataService.ForceSave(player)
+	local r = result :: OpenResult
+	log.Info(`{player.Name} ouvre {crateId} : {r.itemId} ({r.rarity}){if r.duplicate then ` doublon, +{r.refund} pièces` else ""}`)
+	task.spawn(DataService.ForceSave, player)
 	return true, nil, result
 end
 
 function CrateService.GetCrates(player: Player): { [string]: number }
 	local data = DataService.GetData(player)
-	return if data and data.inventory.crates then data.inventory.crates else {}
+	return if data and (data.inventory :: any).crates then (data.inventory :: any).crates else {}
 end
 
-function CrateService.Init()
-	DataService = require(ServerScriptService.Core.DataService)
-end
+function CrateService.Init() end
 
 function CrateService.Start()
 	local problems = CrateRoll.Validate()
@@ -218,10 +238,11 @@ function CrateService.Start()
 			price = item.price,
 			maxPerPurchase = crate.maxPerPurchase,
 			odds = odds,
+			-- CRATE-003 : pity propre à chaque caisse ({ [rareté] = garanti au plus tard à la N-ième ouverture })
 			pity = (function()
 				local out = {}
 				for tier, t in crate.pity do
-					out[tier] = t.hardPity -- garanti au plus tard à la N-ième ouverture
+					out[tier] = t.hardPity
 				end
 				return out
 			end)(),
