@@ -527,14 +527,33 @@ function CrateReveal.Play(opts: Options): Handle
 			table.insert(hiddenBlurs, e)
 		end
 	end
+	-- la vue FPS suit la caméra jusque dans la scène de la caisse : ses pièces sont rendues invisibles ET ses particules /
+	-- lumières (aura du skin, effet équipé) coupées pendant la révélation, puis remises dans leur état d'origine
+	local vmFx: { [Instance]: boolean } = {}
 	local function setViewmodelHidden(hidden: boolean)
 		local vm = camera:FindFirstChild("KS_Viewmodel")
 		if vm then
 			for _, d in vm:GetDescendants() do
 				if d:IsA("BasePart") then
 					d.LocalTransparencyModifier = if hidden then 1 else 0
+				elseif hidden and (d:IsA("ParticleEmitter") or d:IsA("Light") or d:IsA("Beam") or d:IsA("Trail")) then
+					if vmFx[d] == nil then
+						vmFx[d] = (d :: any).Enabled
+						if d:IsA("ParticleEmitter") then
+							d:Clear() -- particules déjà émises
+						end
+					end
+					(d :: any).Enabled = false
 				end
 			end
+		end
+		if not hidden then
+			for d, was in vmFx do
+				if d.Parent then
+					(d :: any).Enabled = was
+				end
+			end
+			table.clear(vmFx)
 		end
 	end
 	gui.Parent = playerGui
