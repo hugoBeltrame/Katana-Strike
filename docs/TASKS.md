@@ -135,6 +135,10 @@
 | UI-022 | Version téléphone (menus à la bonne taille, boutons de combat tactiles, course auto) + CONTINUER = retour immédiat au lobby | Hugo (IA ; Combat tactile dans le dossier de Colin à la demande de Hugo) | haute | En vérification (test sur vrai téléphone + match publié ; relecture Colin pour Combat) | P7 | — |
 | ANIM-003 | Éventail / Shuriken FPS : skins trop grands réduits (MaxExtent), coups refaits pour ne plus masquer l'écran | Hugo (IA, dossier de Colin à la demande de Hugo) | haute | En vérification (relecture Colin) | P7 | ANIM-002 |
 | UI-021 | Menus plus lisibles et dynamiques : défilement corrigé partout, armes centrées, icônes animées Titres / Effets, animations d'apparition et de survol | Hugo (IA) | haute | En vérification | P7 | SHOP-003, UI-020 |
+| OVH-001 | Overhead : pseudo + titre équipé (couleur de rareté) au-dessus des joueurs ; en match, pseudos ennemis cachés (alliés seulement) | Colin (IA) | haute | En cours | P7 | UI-020 |
+| NPC-001 | PNJ forgeron dans `Maison_ARMES` : ProximityPrompt qui ouvre la page des armes Divin (achat existant côté serveur) | Colin (IA) | moyenne | En cours | P7 | SHOP-003 |
+| MAP-016 | Courant visible de la cascade à la mer (Beams qui défilent, écume) | Colin (IA) | moyenne | En cours | P7 | MAP-007 |
+| KOI-001 | Carpes koï Blender dans les 4 bassins de la place centrale (bassins creusés, nage côté client) | Colin (IA) | moyenne | En cours | P7 | MAP-004 |
 
 ---
 
