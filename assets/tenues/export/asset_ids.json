@@ -1,0 +1,11 @@
+{
+ "_note": "Assets Model (FBX) envoyés par Open Cloud sur le compte de Colin (1132115506), 2026-12-12. Rangés ensuite dans ReplicatedStorage/Assets/Costumes/<ItemId> par ServerStorage/MapTools/OutfitImporter. Un 2e envoi de outfit_blowgun_herboriste existe (le premier ID d'opération a été perdu) : le doublon inutilisé peut être archivé dans le Creator Dashboard.",
+ "outfit_katana_ashigaru": 138671300817734, "outfit_katana_hatamoto": 79440325453552, "outfit_katana_akazonae": 119237041915468,
+ "outfit_katana_shogun": 112815432833290, "outfit_katana_oni": 131659465096007, "outfit_katana_amaterasu": 127781317120893,
+ "outfit_shuriken_genin": 74723205008384, "outfit_shuriken_kage": 132268428495832, "outfit_shuriken_kunoichi": 86008326040603,
+ "outfit_shuriken_fuma": 134527465325532, "outfit_shuriken_yurei": 103017910258077, "outfit_shuriken_tsukuyomi": 128745171318887,
+ "outfit_blowgun_chasseur": 125072022696835, "outfit_blowgun_herboriste": 92957114230640, "outfit_blowgun_vipere": 104501843892839,
+ "outfit_blowgun_mamushi": 84000949924433, "outfit_blowgun_jorogumo": 111447795066430, "outfit_blowgun_inari": 97173255461672,
+ "outfit_fan_danseur": 93441369407918, "outfit_fan_maiko": 99836897674639, "outfit_fan_tengu": 135412063354682,
+ "outfit_fan_fujin": 72373415027678, "outfit_fan_kitsune": 138637627035530, "outfit_fan_susanoo": 87938994522458
+}

@@ -1,0 +1,23 @@
+{"itemId":"outfit_fan_danseur","name":"Danseur","classId":"Fan","rarity":"Commun","pieces":[
+ {"name":"RightUpperArm__Furisode","part":"RightUpperArm","flow":true,"color":[47,124,122],"material":"Fabric","transparency":0.0,"size":[0.04,1.1,1.176],"offset":[-0.0,-0.65,0.0]},
+ {"name":"LeftUpperArm__Furisode","part":"LeftUpperArm","flow":true,"color":[47,124,122],"material":"Fabric","transparency":0.0,"size":[0.04,1.1,1.176],"offset":[-0.0,-0.65,0.0]},
+ {"name":"LowerTorso__ObiTail0","part":"LowerTorso","flow":true,"color":[201,107,58],"material":"Fabric","transparency":0.0,"size":[0.143,0.504,0.095],"offset":[0.53,-0.29,-0.7]},
+ {"name":"LowerTorso__ObiTail1","part":"LowerTorso","flow":true,"color":[201,107,58],"material":"Fabric","transparency":0.0,"size":[0.143,0.504,0.095],"offset":[0.37,-0.29,-0.7]},
+ {"name":"Head__HachimakiPan0","part":"Head","flow":true,"color":[236,228,207],"material":"Fabric","transparency":0.0,"size":[0.259,0.839,0.253],"offset":[0.116,-0.268,0.789]},
+ {"name":"Head__HachimakiPan1","part":"Head","flow":true,"color":[236,228,207],"material":"Fabric","transparency":0.0,"size":[0.259,0.839,0.253],"offset":[-0.116,-0.268,0.789]},
+ {"name":"UpperTorso__Kimono","part":"UpperTorso","flow":false,"color":[47,124,122],"material":"Fabric","transparency":0.0,"size":[2.2,1.6,1.2],"offset":[-0.0,0.0,0.0]},
+ {"name":"UpperTorso__EriR","part":"UpperTorso","flow":false,"color":[236,228,207],"material":"Fabric","transparency":0.0,"size":[2.26,1.056,1.26],"offset":[-0.0,0.317,0.0]},
+ {"name":"RightUpperArm__Sleeve","part":"RightUpperArm","flow":false,"color":[47,124,122],"material":"Fabric","transparency":0.0,"size":[1.332,1.172,1.332],"offset":[-0.0,0.001,0.0]},
+ {"name":"LeftUpperArm__Sleeve","part":"LeftUpperArm","flow":false,"color":[47,124,122],"material":"Fabric","transparency":0.0,"size":[1.332,1.172,1.332],"offset":[-0.0,0.001,0.0]},
+ {"name":"RightUpperLeg__Hakama","part":"RightUpperLeg","flow":false,"color":[42,63,74],"material":"Fabric","transparency":0.0,"size":[1.599,1.224,1.599],"offset":[-0.0,0.002,0.0]},
+ {"name":"RightLowerLeg__Hakama","part":"RightLowerLeg","flow":false,"color":[42,63,74],"material":"Fabric","transparency":0.0,"size":[2.124,1.104,2.124],"offset":[-0.0,0.052,0.0]},
+ {"name":"LeftUpperLeg__Hakama","part":"LeftUpperLeg","flow":false,"color":[42,63,74],"material":"Fabric","transparency":0.0,"size":[1.599,1.224,1.599],"offset":[-0.0,0.002,0.0]},
+ {"name":"LeftLowerLeg__Hakama","part":"LeftLowerLeg","flow":false,"color":[42,63,74],"material":"Fabric","transparency":0.0,"size":[2.124,1.104,2.124],"offset":[-0.0,0.052,0.0]},
+ {"name":"RightFoot__Tabi","part":"RightFoot","flow":false,"color":[236,228,207],"material":"Fabric","transparency":0.0,"size":[1.16,0.315,1.16],"offset":[-0.0,0.022,0.0]},
+ {"name":"RightFoot__Zori","part":"RightFoot","flow":false,"color":[184,149,90],"material":"Wood","transparency":0.0,"size":[0.95,0.08,1.12],"offset":[-0.0,-0.17,-0.04]},
+ {"name":"LeftFoot__Tabi","part":"LeftFoot","flow":false,"color":[236,228,207],"material":"Fabric","transparency":0.0,"size":[1.16,0.315,1.16],"offset":[0.0,0.022,0.0]},
+ {"name":"LeftFoot__Zori","part":"LeftFoot","flow":false,"color":[184,149,90],"material":"Wood","transparency":0.0,"size":[0.95,0.08,1.12],"offset":[-0.0,-0.17,-0.04]},
+ {"name":"LowerTorso__Obi","part":"LowerTorso","flow":false,"color":[201,107,58],"material":"Fabric","transparency":0.0,"size":[2.3,0.475,1.38],"offset":[-0.0,0.037,-0.04]},
+ {"name":"UpperTorso__ObiHaut","part":"UpperTorso","flow":false,"color":[201,107,58],"material":"Fabric","transparency":0.0,"size":[2.3,0.144,1.3],"offset":[-0.0,-0.728,0.0]},
+ {"name":"Head__Hachimaki","part":"Head","flow":false,"color":[236,228,207],"material":"Fabric","transparency":0.0,"size":[1.34,0.18,1.39],"offset":[-0.0,0.15,0.025]}
+]}

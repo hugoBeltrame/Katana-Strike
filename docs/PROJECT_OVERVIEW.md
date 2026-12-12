@@ -71,4 +71,5 @@ score des manches, compte à rebours), profil, Ranked, inventaire, boutique, pro
 Nouvelles classes, armes, capacités, cartes, modes, cosmétiques, saisons, événements, récompenses exclusives.
 
 ## 10. Hors périmètre V1
-Achats en Robux, parade parfaite (prévue mais non développée), modes autres que 1v1/2v2/3v3, classes autres que Katana et Shuriken.
+(D-048 : les achats en Robux sont désormais en V1, pour les tenues Divin uniquement.)
+Parade parfaite (prévue mais non développée), modes autres que 1v1/2v2/3v3, classes autres que Katana et Shuriken.
