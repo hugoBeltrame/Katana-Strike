@@ -131,6 +131,7 @@
 | MAP-012 | Temple des Trois : escalier et palier qui flottent au-dessus du chemin, dalles du chemin mal alignées | Hugo (IA, dossier de Colin avec l'accord de Hugo) | haute | En vérification | P7 | MAP-006 |
 | SHOP-003 | Boutique en 4 catégories à icônes (Box d'armes, Skins Divin, Titres, Effets) avec aperçus 3D | Hugo (IA) | haute | En vérification | P7 | SHOP-002 |
 | UI-020 | Inventaire à onglets (Armes, Tenues, Effets, Titres, Caisses), état équipé lisible, rendu sans tout reconstruire | Hugo (IA) | haute | En vérification | P7 | UI-008, SHOP-002 |
+| UI-021 | Menus plus lisibles et dynamiques : défilement corrigé partout, armes centrées, icônes animées Titres / Effets, animations d'apparition et de survol | Hugo (IA) | haute | En vérification | P7 | SHOP-003, UI-020 |
 
 ---
 
@@ -780,6 +781,14 @@
 - **Dossiers / fichiers** : `StarterPlayerScripts/UI/InventoryController`
 - **Critères de validation** : chaque onglet et chaque filtre de classe affiche les bons objets ; équiper / retirer met à jour l'état en moins d'une seconde et est sauvegardé ; l'ouverture d'une caisse fonctionne toujours.
 - **Dépendances** : UI-008, SHOP-002
+- **Date** : 2026-12-12
+
+#### UI-021 — Menus plus lisibles et dynamiques
+- **Description** : demande de Hugo du 2026-12-12. Barre de défilement qui allait trop loin (AutomaticCanvasSize compte deux fois le UIScale : `UIKit.FitCanvas`, appliqué à toutes les `UIKit.ScrollList`) ; armes recentrées dans leurs aperçus 3D (`ViewportPreview` cadre ce qui est réellement visible) ; Titres et Effets représentés par un ruban de titre et un orbe animé, plus par une caisse ; apparition en cascade, survol, reflets (`UIKit.Reveal`, `HoverLift`, `Shine`, `EffectOrb`, `CountTo`) ; un seul bouton Retour (`MainMenuController.SetBackHandler`) ; état équipé en vert ; page Jouer plus compacte (le groupe est visible en entier).
+- **Responsable** : Hugo (IA) · **Priorité** : haute · **Statut** : En vérification (testé en playtest : boutique, inventaire, Jouer, Paramètres, Output sans erreur)
+- **Dossiers / fichiers** : `StarterPlayerScripts/UI/UIKit`, `ViewportPreview`, `MainMenuController`, `ShopController`, `InventoryController`, `LobbyController`
+- **Critères de validation** : aucune liste ne défile au-delà de son dernier élément ; armes centrées dans les cartes ; Retour ramène à l'accueil de la boutique ; animations fluides sans erreur.
+- **Dépendances** : SHOP-003, UI-020
 - **Date** : 2026-12-12
 
 ### P8 — Tests et équilibrage
