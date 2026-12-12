@@ -49,10 +49,10 @@ CrateConfig.Crates = {
 		maxPerPurchase = 10,
 		pool = {
 			Commun = { "skin_katana_tetsu", "skin_fan_ita", "skin_shuriken_tetsu", "skin_blowgun_take", "skin_blowgun_cerisier", "skin_blowgun_chasse", "skin_blowgun_fer", "skin_blowgun_roseau", "skin_fan_bambou", "skin_fan_gunsen", "skin_fan_uchiwa", "skin_fan_washi", "skin_katana_ashigaru", "skin_katana_bokken", "skin_katana_minarai", "skin_katana_wakizashi", "skin_shuriken_bo", "skin_shuriken_happo", "skin_shuriken_juji", "skin_shuriken_kunai" },
-			Rare = { "skin_katana_shirasaya", "skin_fan_tessen", "skin_shuriken_hira", "skin_blowgun_bambou" },
-			Epique = { "skin_katana_oni", "skin_fan_karasu", "skin_shuriken_fuma", "skin_blowgun_vipere" },
-			Legendaire = { "skin_katana_homura", "skin_fan_raijin", "skin_shuriken_lotus", "skin_blowgun_jade" },
-			Mythique = { "skin_katana_tenku", "skin_fan_fujin", "skin_shuriken_eclipse", "skin_blowgun_mukade" },
+			Rare = { "skin_katana_shirasaya", "skin_fan_tessen", "skin_shuriken_hira", "skin_blowgun_bambou", "skin_blowgun_aotake", "skin_blowgun_ebene", "skin_blowgun_laque", "skin_blowgun_os", "skin_fan_nami", "skin_fan_sakura", "skin_fan_tetsu", "skin_fan_tsuru", "skin_katana_kuroi", "skin_katana_nodachi", "skin_katana_sakuraba", "skin_katana_tachi", "skin_shuriken_sai", "skin_shuriken_shippo", "skin_shuriken_tanto", "skin_shuriken_tsubame" },
+			Epique = { "skin_katana_oni", "skin_fan_karasu", "skin_shuriken_fuma", "skin_blowgun_vipere", "skin_blowgun_hanami", "skin_blowgun_hotaru", "skin_blowgun_kabuto", "skin_blowgun_ryujin", "skin_fan_hagane", "skin_fan_hono", "skin_fan_kujaku", "skin_fan_tsuki", "skin_katana_kitsune", "skin_katana_raiden", "skin_katana_ryu", "skin_katana_yuki", "skin_shuriken_inazuma", "skin_shuriken_kage", "skin_shuriken_kama", "skin_shuriken_ryusei" },
+			Legendaire = { "skin_katana_homura", "skin_fan_raijin", "skin_shuriken_lotus", "skin_blowgun_jade", "skin_blowgun_doku", "skin_blowgun_kinzoku", "skin_blowgun_seiryu", "skin_blowgun_tengu", "skin_fan_hoo", "skin_fan_kinkaku", "skin_fan_shiryu", "skin_fan_yurei", "skin_katana_kaminari", "skin_katana_sakurao", "skin_katana_shinigami", "skin_katana_taiyo", "skin_shuriken_hoshi", "skin_shuriken_kaze", "skin_shuriken_oni", "skin_shuriken_tomoe" },
+			Mythique = { "skin_katana_tenku", "skin_fan_fujin", "skin_shuriken_eclipse", "skin_blowgun_mukade", "skin_blowgun_hiryu", "skin_blowgun_hoshibue", "skin_blowgun_kaen", "skin_blowgun_shinju", "skin_fan_amanogawa", "skin_fan_hagoromo", "skin_fan_kirin", "skin_fan_shinkai", "skin_katana_gekko", "skin_katana_kokuen", "skin_katana_orochi", "skin_katana_seiten", "skin_shuriken_ginga", "skin_shuriken_raiu", "skin_shuriken_ryuga", "skin_shuriken_shuten" },
 		},
 		pity = {
 			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
@@ -79,10 +79,10 @@ CrateConfig.Crates = {
 		maxPerPurchase = 10,
 		pool = {
 			Commun = { "skin_katana_tetsu", "skin_katana_ashigaru", "skin_katana_bokken", "skin_katana_minarai", "skin_katana_wakizashi" },
-			Rare = { "skin_katana_shirasaya", "skin_katana_crimson" },
-			Epique = { "skin_katana_oni", "skin_katana_moonlight" },
-			Legendaire = { "skin_katana_homura", "skin_katana_or" },
-			Mythique = { "skin_katana_tenku" },
+			Rare = { "skin_katana_shirasaya", "skin_katana_crimson", "skin_katana_kuroi", "skin_katana_nodachi", "skin_katana_sakuraba", "skin_katana_tachi" },
+			Epique = { "skin_katana_oni", "skin_katana_moonlight", "skin_katana_kitsune", "skin_katana_raiden", "skin_katana_ryu", "skin_katana_yuki" },
+			Legendaire = { "skin_katana_homura", "skin_katana_or", "skin_katana_kaminari", "skin_katana_sakurao", "skin_katana_shinigami", "skin_katana_taiyo" },
+			Mythique = { "skin_katana_tenku", "skin_katana_gekko", "skin_katana_kokuen", "skin_katana_orochi", "skin_katana_seiten" },
 		},
 		pity = {
 			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
@@ -109,10 +109,10 @@ CrateConfig.Crates = {
 		maxPerPurchase = 10,
 		pool = {
 			Commun = { "skin_fan_ita", "skin_fan_bambou", "skin_fan_gunsen", "skin_fan_uchiwa", "skin_fan_washi" },
-			Rare = { "skin_fan_tessen" },
-			Epique = { "skin_fan_karasu" },
-			Legendaire = { "skin_fan_raijin" },
-			Mythique = { "skin_fan_fujin" },
+			Rare = { "skin_fan_tessen", "skin_fan_nami", "skin_fan_sakura", "skin_fan_tetsu", "skin_fan_tsuru" },
+			Epique = { "skin_fan_karasu", "skin_fan_hagane", "skin_fan_hono", "skin_fan_kujaku", "skin_fan_tsuki" },
+			Legendaire = { "skin_fan_raijin", "skin_fan_hoo", "skin_fan_kinkaku", "skin_fan_shiryu", "skin_fan_yurei" },
+			Mythique = { "skin_fan_fujin", "skin_fan_amanogawa", "skin_fan_hagoromo", "skin_fan_kirin", "skin_fan_shinkai" },
 		},
 		pity = {
 			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
@@ -139,10 +139,10 @@ CrateConfig.Crates = {
 		maxPerPurchase = 10,
 		pool = {
 			Commun = { "skin_blowgun_take", "skin_blowgun_cerisier", "skin_blowgun_chasse", "skin_blowgun_fer", "skin_blowgun_roseau" },
-			Rare = { "skin_blowgun_bambou" },
-			Epique = { "skin_blowgun_vipere" },
-			Legendaire = { "skin_blowgun_jade" },
-			Mythique = { "skin_blowgun_mukade" },
+			Rare = { "skin_blowgun_bambou", "skin_blowgun_aotake", "skin_blowgun_ebene", "skin_blowgun_laque", "skin_blowgun_os" },
+			Epique = { "skin_blowgun_vipere", "skin_blowgun_hanami", "skin_blowgun_hotaru", "skin_blowgun_kabuto", "skin_blowgun_ryujin" },
+			Legendaire = { "skin_blowgun_jade", "skin_blowgun_doku", "skin_blowgun_kinzoku", "skin_blowgun_seiryu", "skin_blowgun_tengu" },
+			Mythique = { "skin_blowgun_mukade", "skin_blowgun_hiryu", "skin_blowgun_hoshibue", "skin_blowgun_kaen", "skin_blowgun_shinju" },
 		},
 		pity = {
 			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },
@@ -169,10 +169,10 @@ CrateConfig.Crates = {
 		maxPerPurchase = 10,
 		pool = {
 			Commun = { "skin_shuriken_tetsu", "skin_shuriken_bo", "skin_shuriken_happo", "skin_shuriken_juji", "skin_shuriken_kunai" },
-			Rare = { "skin_shuriken_hira", "skin_shuriken_jade" },
-			Epique = { "skin_shuriken_fuma", "skin_shuriken_ember" },
-			Legendaire = { "skin_shuriken_lotus" },
-			Mythique = { "skin_shuriken_eclipse" },
+			Rare = { "skin_shuriken_hira", "skin_shuriken_jade", "skin_shuriken_sai", "skin_shuriken_shippo", "skin_shuriken_tanto", "skin_shuriken_tsubame" },
+			Epique = { "skin_shuriken_fuma", "skin_shuriken_ember", "skin_shuriken_inazuma", "skin_shuriken_kage", "skin_shuriken_kama", "skin_shuriken_ryusei" },
+			Legendaire = { "skin_shuriken_lotus", "skin_shuriken_hoshi", "skin_shuriken_kaze", "skin_shuriken_oni", "skin_shuriken_tomoe" },
+			Mythique = { "skin_shuriken_eclipse", "skin_shuriken_ginga", "skin_shuriken_raiu", "skin_shuriken_ryuga", "skin_shuriken_shuten" },
 		},
 		pity = {
 			Mythique = { targetMean = 300, softStart = 350, softStep = 0.015, hardPity = 420, base = 0.00104678 },

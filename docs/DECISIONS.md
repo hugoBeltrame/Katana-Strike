@@ -16,6 +16,10 @@
   envoi Open Cloud (Model, compte de Colin, `export/asset_ids.json`) → `InsertService:LoadAsset` → `ServerStorage/MapTools/
   WeaponImporter` (taille, centre, couleur, matière repris du manifeste ; géométrie retournée de 180° ; Handle invisible
   orientée comme l'arme de base de la classe ; `handleRotY` = 180 pour les armes allongées du Ninja) → `Assets/Cosmetics/<ItemId>`.
+- **Divin (Robux)** : onglet « Divin » dans la boutique (`ShopController`), `ShopService.CheckRobuxWeapon` + remote
+  `Progression/RequestWeaponRobux`, puis `PromptProductPurchase` ; accordé dans l'unique `ProcessReceipt` (D-048) par
+  `ItemConfig.ItemForProduct`. `productId = 0` = « Bientôt » (achat refusé proprement). Auras par rareté
+  (`SkinFxController`, attribut `Arsenal` du modèle).
 - **Données** : `assets/arsenal/tools/register.py` ajoute les armes non Divin aux caisses du Ronin et de leur classe
   (`assets/caisses/config/crate_config.json` → calibrate / simulate / gen_luau → `CrateConfig`) et écrit le bloc
   `ItemConfig` (entre les repères « ARSENAL-001 début / fin », attribut `arsenal = true`). Taux par rareté inchangés.

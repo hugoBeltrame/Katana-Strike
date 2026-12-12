@@ -348,3 +348,28 @@ def export(meta, out_dir):
     with open(os.path.join(out_dir, item + ".json"), "w") as f:
         json.dump(meta, f, ensure_ascii=False, separators=(",", ":"))
     return meta
+
+
+# ---------------------------------------------------------------- Divin (D-048 : blanc nacré et or)
+DIVIN_NACRE = (250, 246, 236)
+DIVIN_OR = (246, 210, 120)
+DIVIN_LUMIERE = (255, 244, 214)
+
+
+def divine_mats():
+    mat("nacre", DIVIN_NACRE, "SmoothPlastic")
+    mat("or_divin", DIVIN_OR, "Metal")
+    mat("lumiere", DIVIN_LUMIERE, "Neon")
+
+
+def halo(key, center, r, axis="Y", rays=0, ray_key=None, ray_len=0.12):
+    """Auréole (anneau) + rayons, autour d'un axe."""
+    torus(key, r, r * 0.07, loc=center, axis=axis, seg=40, mseg=6)
+    for i in range(rays):
+        a = math.radians(i * 360 / rays)
+        if axis == "Y":
+            p = (center[0] + (r + ray_len / 2) * math.sin(a), center[1], center[2] + (r + ray_len / 2) * math.cos(a))
+            box(ray_key or key, (0.015, 0.015, ray_len), loc=p, rot=(-math.degrees(a), 0, 0) if False else (0, math.degrees(a), 0))
+        else:
+            p = (center[0] + (r + ray_len / 2) * math.sin(a), center[1] + (r + ray_len / 2) * math.cos(a), center[2])
+            box(ray_key or key, (0.015, ray_len, 0.015), loc=p, rot=(0, 0, -math.degrees(a)))

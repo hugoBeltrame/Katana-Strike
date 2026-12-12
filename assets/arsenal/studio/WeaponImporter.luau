@@ -2,7 +2,8 @@
 -- ServerStorage/MapTools/WeaponImporter (outil d'édition, ARSENAL-001) : range une arme Blender importée
 -- (assets/arsenal/export/<ItemId>.fbx envoyé par Open Cloud puis InsertService:LoadAsset) dans
 -- ReplicatedStorage/Assets/Cosmetics/<ItemId>, au format des skins (Handle invisible au point de prise, HandleMesh).
--- Usage (MCP / barre de commande) : require(game.ServerStorage.MapTools.WeaponImporter)(importedModel, manifestJson)
+-- Usage (MCP / barre de commande) : require(game.ServerStorage.MapTools.WeaponImporter)(importedModel, manifestJson, wave?)
+--   wave = true : modèle d'une vague entière (combine_wave.py), pièces nommées « <ItemId>__<pièce> » ; le modèle n'est pas détruit.
 -- Constaté (2026-12-12) : tailles justes (échelle 1), orientation des MeshParts nulle, mais géométrie tournée de 180°
 -- autour de Y et positions fausses : on reprend centre / taille / couleur / matière du manifeste (rien de deviné).
 
@@ -22,15 +23,20 @@ local function keyOf(name: string): string
 	return name:match("^(.-)%.%d+$") or name
 end
 
-return function(imported: Instance, manifestJson: string): string
+return function(imported: Instance, manifestJson: string, wave: boolean?): string
 	local manifest = HttpService:JSONDecode(manifestJson)
 	local itemId: string = manifest.itemId
 	local classId: string = manifest.classId
 	assert(HANDLE_ROT[classId], "classe inconnue : " .. tostring(classId))
 	local byName: { [string]: MeshPart } = {}
+	local prefix = itemId .. "__"
 	for _, d in imported:GetDescendants() do
 		if d:IsA("MeshPart") then
-			byName[keyOf(d.Name)] = d
+			if not wave then
+				byName[keyOf(d.Name)] = d
+			elseif string.sub(d.Name, 1, #prefix) == prefix then
+				byName[keyOf(string.sub(d.Name, #prefix + 1))] = d
+			end
 		end
 	end
 	local frame = CFrame.new(0, -50, 0)
@@ -85,7 +91,9 @@ return function(imported: Instance, manifestJson: string): string
 		old:Destroy()
 	end
 	model.Parent = cosmetics
-	imported:Destroy()
+	if not wave then
+		imported:Destroy()
+	end
 	return string.format("%s [%s/%s] %d pièces, %d Neon%s", itemId, classId, tostring(manifest.rarity), #manifest.pieces, neon,
 		if #missing > 0 then " · MANQUANT : " .. table.concat(missing, ",") else "")
 end

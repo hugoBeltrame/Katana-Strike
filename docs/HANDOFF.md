@@ -18,8 +18,10 @@
 - **Colin, 2026-12-06 (D-032)** : commandes admin d'ambiance dans le chat (`/heure 22`, `/meteo pluie|clair|auto`, `/lune rouge|normale|auto`, `/env`), pour tous les serveurs pendant 1 h. **Hugo** : ajoute ton UserId dans `EnvironmentConfig.Admin.UserIds` pour les utiliser.
 - **Colin, 2026-12-06 (D-031)** : les chiffres de dégâts suivent la classe de l'attaquant (attribut `ClassId` sur `KS_DamagePop`). **Hugo** : 3 petites lignes dans tes menus (accent de classe sur l'enso de `ClassPickerController` et de `HudController`, `UIScale` 0,88 sur `KS_Hud`).
 - **Colin, 2026-12-06 (D-030)** : avec une classe choisie, le joueur est combattant (équipe `Training`) partout dans le lobby, pas seulement dans les salles (`CombatConfig.Training.CombatEverywhere`). **Hugo** : `KS_Hud` et le menu de partie restent visibles pendant ce combat de lobby ; la souris des menus est gérée par `Combat/MenuMouseController` (il suffit d'un bouton `Modal` visible dans le menu).
-- **Colin (IA), 2026-12-12 (ARSENAL-001, D-050, accord de Colin pour les dossiers de Hugo)** : nouvelles armes par vagues
-  (`assets/arsenal/README.md`). **Hugo, à relire** : bloc `ItemConfig` entre « ARSENAL-001 début / fin » (copie dans
+- **Colin (IA), 2026-12-12 (ARSENAL-001, D-050, accord de Colin pour les dossiers de Hugo)** : 96 armes (4 par rareté ×
+  6 raretés × 4 classes, `assets/arsenal/README.md`, liste des changements Studio : `assets/arsenal/CHANGEMENTS_STUDIO.md`).
+  Divin = onglet « Divin » de la boutique, Robux seulement (`productId` à mettre dans `assets/arsenal/export/product_ids.json`
+  puis `register.py`). **Hugo, à relire** : bloc `ItemConfig` entre « ARSENAL-001 début / fin » (copie dans
   `assets/arsenal/luau/ItemConfig_arsenal.luau`), `CrateConfig` regénéré (pools Ronin + classe). Outil `ServerStorage/MapTools/
   WeaponImporter`. Pour tester un skin en Studio : un Script temporaire qui appelle `InventoryService.Grant` puis `Equip`
   (le `require` de la barre de commande MCP donne une autre copie des modules, sans profil chargé).
