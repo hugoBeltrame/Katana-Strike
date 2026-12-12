@@ -20,10 +20,10 @@
 	skin_blowgun_hoshibue = { type = "BlowgunSkin", classId = "Blowgun", name = "Flûte des étoiles", rarity = "Mythique", price = nil, arsenal = true },
 	skin_blowgun_kaen = { type = "BlowgunSkin", classId = "Blowgun", name = "Kaen, le souffle volcanique", rarity = "Mythique", price = nil, arsenal = true },
 	skin_blowgun_shinju = { type = "BlowgunSkin", classId = "Blowgun", name = "Perle de l'abysse", rarity = "Mythique", price = nil, arsenal = true },
-	skin_blowgun_izanami = { type = "BlowgunSkin", classId = "Blowgun", name = "Souffle d'Izanami", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_blowgun_ninigi = { type = "BlowgunSkin", classId = "Blowgun", name = "Ninigi, l'envoyé du ciel", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_blowgun_takemikazuchi = { type = "BlowgunSkin", classId = "Blowgun", name = "Foudre de Takemikazuchi", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_blowgun_uzume = { type = "BlowgunSkin", classId = "Blowgun", name = "Danse d'Uzume", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
+	skin_blowgun_izanami = { type = "BlowgunSkin", classId = "Blowgun", name = "Souffle d'Izanami", rarity = "Divin", price = nil, arsenal = true, productId = 3744128635 }, -- Developer Product (399 R$), jamais en caisse
+	skin_blowgun_ninigi = { type = "BlowgunSkin", classId = "Blowgun", name = "Ninigi, l'envoyé du ciel", rarity = "Divin", price = nil, arsenal = true, productId = 3744128690 }, -- Developer Product (399 R$), jamais en caisse
+	skin_blowgun_takemikazuchi = { type = "BlowgunSkin", classId = "Blowgun", name = "Foudre de Takemikazuchi", rarity = "Divin", price = nil, arsenal = true, productId = 3744128661 }, -- Developer Product (399 R$), jamais en caisse
+	skin_blowgun_uzume = { type = "BlowgunSkin", classId = "Blowgun", name = "Danse d'Uzume", rarity = "Divin", price = nil, arsenal = true, productId = 3744128717 }, -- Developer Product (399 R$), jamais en caisse
 	-- Arsenal · Fan
 	skin_fan_bambou = { type = "FanSkin", classId = "Fan", name = "Éventail de bambou", rarity = "Commun", price = nil, arsenal = true },
 	skin_fan_gunsen = { type = "FanSkin", classId = "Fan", name = "Gunsen de fer", rarity = "Commun", price = nil, arsenal = true },
@@ -45,10 +45,10 @@
 	skin_fan_hagoromo = { type = "FanSkin", classId = "Fan", name = "Hagoromo céleste", rarity = "Mythique", price = nil, arsenal = true },
 	skin_fan_kirin = { type = "FanSkin", classId = "Fan", name = "Kirin", rarity = "Mythique", price = nil, arsenal = true },
 	skin_fan_shinkai = { type = "FanSkin", classId = "Fan", name = "Abysses", rarity = "Mythique", price = nil, arsenal = true },
-	skin_fan_hachiman = { type = "FanSkin", classId = "Fan", name = "Éventail d'Hachiman", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_fan_kannon = { type = "FanSkin", classId = "Fan", name = "Mille bras de Kannon", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_fan_ryugu = { type = "FanSkin", classId = "Fan", name = "Palais de Ryūgū", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_fan_tenjin = { type = "FanSkin", classId = "Fan", name = "Tenjin céleste", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
+	skin_fan_hachiman = { type = "FanSkin", classId = "Fan", name = "Éventail d'Hachiman", rarity = "Divin", price = nil, arsenal = true, productId = 3744128537 }, -- Developer Product (399 R$), jamais en caisse
+	skin_fan_kannon = { type = "FanSkin", classId = "Fan", name = "Mille bras de Kannon", rarity = "Divin", price = nil, arsenal = true, productId = 3744128508 }, -- Developer Product (399 R$), jamais en caisse
+	skin_fan_ryugu = { type = "FanSkin", classId = "Fan", name = "Palais de Ryūgū", rarity = "Divin", price = nil, arsenal = true, productId = 3744128568 }, -- Developer Product (399 R$), jamais en caisse
+	skin_fan_tenjin = { type = "FanSkin", classId = "Fan", name = "Tenjin céleste", rarity = "Divin", price = nil, arsenal = true, productId = 3744128604 }, -- Developer Product (399 R$), jamais en caisse
 	-- Arsenal · Katana
 	skin_katana_ashigaru = { type = "KatanaSkin", classId = "Katana", name = "Sabre d'ashigaru", rarity = "Commun", price = nil, arsenal = true },
 	skin_katana_bokken = { type = "KatanaSkin", classId = "Katana", name = "Bokken de chêne", rarity = "Commun", price = nil, arsenal = true },
@@ -70,10 +70,10 @@
 	skin_katana_kokuen = { type = "KatanaSkin", classId = "Katana", name = "Kokuen, la flamme noire", rarity = "Mythique", price = nil, arsenal = true },
 	skin_katana_orochi = { type = "KatanaSkin", classId = "Katana", name = "Orochi, le serpent à huit têtes", rarity = "Mythique", price = nil, arsenal = true },
 	skin_katana_seiten = { type = "KatanaSkin", classId = "Katana", name = "Seiten, le ciel fendu", rarity = "Mythique", price = nil, arsenal = true },
-	skin_katana_habakiri = { type = "KatanaSkin", classId = "Katana", name = "Ame-no-Habakiri", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_katana_izanagi = { type = "KatanaSkin", classId = "Katana", name = "Lame d'Izanagi", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_katana_kusanagi = { type = "KatanaSkin", classId = "Katana", name = "Kusanagi, l'épée des cieux", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_katana_totsuka = { type = "KatanaSkin", classId = "Katana", name = "Totsuka divine", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
+	skin_katana_habakiri = { type = "KatanaSkin", classId = "Katana", name = "Ame-no-Habakiri", rarity = "Divin", price = nil, arsenal = true, productId = 3744128341 }, -- Developer Product (399 R$), jamais en caisse
+	skin_katana_izanagi = { type = "KatanaSkin", classId = "Katana", name = "Lame d'Izanagi", rarity = "Divin", price = nil, arsenal = true, productId = 3744128389 }, -- Developer Product (399 R$), jamais en caisse
+	skin_katana_kusanagi = { type = "KatanaSkin", classId = "Katana", name = "Kusanagi, l'épée des cieux", rarity = "Divin", price = nil, arsenal = true, productId = 3744127825 }, -- Developer Product (399 R$), jamais en caisse
+	skin_katana_totsuka = { type = "KatanaSkin", classId = "Katana", name = "Totsuka divine", rarity = "Divin", price = nil, arsenal = true, productId = 3744128365 }, -- Developer Product (399 R$), jamais en caisse
 	-- Arsenal · Shuriken
 	skin_shuriken_bo = { type = "ShurikenSkin", classId = "Shuriken", name = "Bō-shuriken", rarity = "Commun", price = nil, arsenal = true },
 	skin_shuriken_happo = { type = "ShurikenSkin", classId = "Shuriken", name = "Hachi-hō de fer", rarity = "Commun", price = nil, arsenal = true },
@@ -95,8 +95,8 @@
 	skin_shuriken_raiu = { type = "ShurikenSkin", classId = "Shuriken", name = "Tempête de foudre", rarity = "Mythique", price = nil, arsenal = true },
 	skin_shuriken_ryuga = { type = "ShurikenSkin", classId = "Shuriken", name = "Croc du dragon céleste", rarity = "Mythique", price = nil, arsenal = true },
 	skin_shuriken_shuten = { type = "ShurikenSkin", classId = "Shuriken", name = "Shuten-dōji", rarity = "Mythique", price = nil, arsenal = true },
-	skin_shuriken_benzaiten = { type = "ShurikenSkin", classId = "Shuriken", name = "Roue de Benzaiten", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_shuriken_bishamon = { type = "ShurikenSkin", classId = "Shuriken", name = "Kunaï de Bishamon", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_shuriken_kagutsuchi = { type = "ShurikenSkin", classId = "Shuriken", name = "Étoile de Kagutsuchi", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
-	skin_shuriken_yata = { type = "ShurikenSkin", classId = "Shuriken", name = "Miroir Yata", rarity = "Divin", price = nil, arsenal = true, productId = 0 }, -- Developer Product (399 R$), jamais en caisse
+	skin_shuriken_benzaiten = { type = "ShurikenSkin", classId = "Shuriken", name = "Roue de Benzaiten", rarity = "Divin", price = nil, arsenal = true, productId = 3744128454 }, -- Developer Product (399 R$), jamais en caisse
+	skin_shuriken_bishamon = { type = "ShurikenSkin", classId = "Shuriken", name = "Kunaï de Bishamon", rarity = "Divin", price = nil, arsenal = true, productId = 3744128481 }, -- Developer Product (399 R$), jamais en caisse
+	skin_shuriken_kagutsuchi = { type = "ShurikenSkin", classId = "Shuriken", name = "Étoile de Kagutsuchi", rarity = "Divin", price = nil, arsenal = true, productId = 3744128442 }, -- Developer Product (399 R$), jamais en caisse
+	skin_shuriken_yata = { type = "ShurikenSkin", classId = "Shuriken", name = "Miroir Yata", rarity = "Divin", price = nil, arsenal = true, productId = 3744128412 }, -- Developer Product (399 R$), jamais en caisse
 	-- ARSENAL-001 fin

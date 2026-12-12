@@ -30,7 +30,7 @@ for p in sorted(glob.glob(os.path.join(EXPORT, "skin_*.json"))):
     m = json.load(open(p))
     weapons.append(m)
 weapons.sort(key=lambda m: (m["classId"], ORDER.index(m["rarity"]), m["itemId"]))
-products = json.load(open(PRODUCTS)) if os.path.exists(PRODUCTS) else {}
+products = {k: v for k, v in json.load(open(PRODUCTS)).items() if not k.startswith("_")} if os.path.exists(PRODUCTS) else {}
 
 cfg = json.load(open(CRATES))
 crates = {c["id"]: c for c in cfg["crates"]}

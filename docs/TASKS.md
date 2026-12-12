@@ -106,7 +106,7 @@
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 | UI-011 | Menu « Choisissez votre voie » (4 classes), sauvegarde de la classe, réticules par classe | Hugo | haute | En vérification | P3 | FPS-014 |
 | OUTFIT-002 | Bras de la tenue en 1re personne + touche H pour masquer arme, bras et barre de compétences (D-049) | Colin (IA) | moyenne | En vérification | P5 | OUTFIT-001 |
-| ARSENAL-001 | Arsenal : 96 armes Blender, 4 par rareté × 6 raretés × 4 classes, Divin en Robux (D-050) | Colin (IA, accord de Colin pour les dossiers de Hugo) | haute | En vérification (6/6 vagues faites ; produits Robux Divin à créer) | P5 | CRATE-003, OUTFIT-001 |
+| ARSENAL-001 | Arsenal : 96 armes Blender, 4 par rareté × 6 raretés × 4 classes, Divin en Robux (D-050) | Colin (IA, accord de Colin pour les dossiers de Hugo) | haute | En vérification (6/6 vagues faites ; 16 produits Robux Divin créés) | P5 | CRATE-003, OUTFIT-001 |
 | OUTFIT-001 | Tenues complètes par classe (24, 6 raretés dont Divin en Robux), PNJ et boutique Kimono (D-048) | Colin (IA, accord de Colin pour les dossiers de Hugo) | haute | En vérification | P5 | CRATE-003 |
 | COS-010 | Animations liées au skin : gerbes synchronisées, traînées et lueur aux couleurs du skin (D-044) | Hugo (IA) | haute | En vérification | P8 | COS-009 |
 | COS-009 | 30 inspections spectaculaires (arme libre devant la caméra), vérifiées en FPS (D-043) | Hugo (IA) | haute | En vérification | P8 | COS-008 |
