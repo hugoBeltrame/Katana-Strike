@@ -3,6 +3,17 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-051 — Noms au-dessus des joueurs, PNJ boutique, koï (OVH-001, NPC-001, KOI-001)
+- **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (utilise son API).
+- **Noms** : les noms Roblox par défaut sont coupés (`Humanoid.DisplayDistanceType = None`) par `Combat/OverheadService`.
+  Le titre équipé est répliqué par l'attribut joueur `KS_Title` (ItemId de type Title, ou nil). Aucun fichier de Hugo modifié :
+  seule l'API publique d'`InventoryService` est appelée (`GetEquipped`, `EquippedChanged`).
+- **En match** : ennemis sans nom ni titre ; alliés visibles. Si `UI/TeamHudController` affiche déjà `KS_Ally_<UserId>`, notre
+  étiquette se cache pour ne pas doubler.
+- **PNJ boutique** : un PNJ tagué `KS_WeaponShopNpc` ouvre `ShopController.Open("divin")` (API client existante de Hugo).
+  Pas de nouveau Remote : l'achat passe toujours par `ShopService` (serveur).
+- **Koï** : décor 100 % client (pièces locales dans `Workspace/KS_KoiLocal`), aucune réplication réseau.
+
 ## D-050 — Version téléphone et retour immédiat au lobby (UI-022)
 - **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
 - **Retour au lobby** : nouveau Remote `Competitive/LeaveMatch` (C→S, sans argument, 2/s). Le bouton CONTINUER de l'écran de fin

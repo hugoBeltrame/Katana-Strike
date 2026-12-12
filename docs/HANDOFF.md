@@ -89,6 +89,13 @@ puis `mm_matches[matchId]` → `{ spec, accessCode }` (noms dans `GameConfig.Mat
 - Pour tester sans les socles : Script temporaire qui appelle `TrainingService.Enter(joueur, classe)`.
 - **Astuce test** : un `PivotTo` serveur sur un combattant est annulé par l'anti-téléportation de `MovementService` (comportement voulu).
 
+## Lobby : noms, PNJ forgeron, koï (IA de Colin, 2026-12-12) — D-051
+- Pour Hugo : `Combat/OverheadService` lit `InventoryService.GetEquipped(player).title` et écoute `EquippedChanged` ; garder ces
+  deux API stables. Les noms Roblox par défaut sont coupés ; le nom affiché vient de `Combat/OverheadController` (attribut `KS_Title`).
+- Le PNJ `PNJ_Forgeron` (Maison_ARMES) appelle `UI/ShopController.Open("divin")` : garder cette fonction et la catégorie "divin".
+- Koï : modèles dans `ReplicatedStorage/Assets/Koi`, nage dans `Combat/KoiController`, réglages dans `Shared/Config/KoiConfig`.
+- À tester : noms à 2 joueurs (lobby, puis match allié / ennemi), E devant le forgeron. Colin doit publier la place.
+
 ## Décisions prises
 - D-001 2 développeurs · D-002 pas de Rojo · D-003 serveur autoritaire, un seul DataService · D-004 bootstrap par côté
 - D-005 matchmaking MemoryStore + serveur élu · D-006 **une seule place** lobby + match · D-008 propriétaires des dossiers ajoutés à CLAUDE.md
