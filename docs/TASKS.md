@@ -131,6 +131,7 @@
 | MAP-012 | Temple des Trois : escalier et palier qui flottent au-dessus du chemin, dalles du chemin mal alignées | Hugo (IA, dossier de Colin avec l'accord de Hugo) | haute | En vérification | P7 | MAP-006 |
 | SHOP-003 | Boutique en 4 catégories à icônes (Box d'armes, Skins Divin, Titres, Effets) avec aperçus 3D | Hugo (IA) | haute | En vérification | P7 | SHOP-002 |
 | UI-020 | Inventaire à onglets (Armes, Tenues, Effets, Titres, Caisses), état équipé lisible, rendu sans tout reconstruire | Hugo (IA) | haute | En vérification | P7 | UI-008, SHOP-002 |
+| ANIM-002 | Katana FPS : charge qui ne masque plus l'écran, 4 coups et frappe lourde refaits, garde-fou pour tous les skins | Hugo (IA, dossier de Colin à la demande de Hugo) | haute | En vérification (relecture Colin) | P7 | FPS-011, COMBAT-012 |
 | UI-021 | Menus plus lisibles et dynamiques : défilement corrigé partout, armes centrées, icônes animées Titres / Effets, animations d'apparition et de survol | Hugo (IA) | haute | En vérification | P7 | SHOP-003, UI-020 |
 
 ---
