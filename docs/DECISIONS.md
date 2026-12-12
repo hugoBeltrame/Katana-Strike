@@ -3,6 +3,197 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-049 — Bras de la tenue en 1re personne, touche H pour masquer l'arme, les bras et la barre (OUTFIT-002)
+- **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Colin) · IA de Colin
+- **Bras FPS** : `FirstPersonController` (pas de second système) habille les bras FPS avec les pièces `UpperArm` / `LowerArm` / `Hand`
+  de la tenue équipée (`OutfitId` posé par `CosmeticService`), posées par `Shared/Util/CostumeFit` sur un bras R15 virtuel levé vers
+  l'avant, à la taille du bras FPS (le haut du bras occupe `UpperArmShare` = 70 % du bras FPS pour que les manches se voient).
+  Sous les pièces : bras nu couleur de peau. Pans de tissu (`Flow`, furisode) et pièces de plus de 1 stud non affichés en 1re personne
+  (ils sortiraient du bras levé et cacheraient l'arme). Sans tenue : bras de classe d'origine. Refait à l'équipement, au respawn et au
+  changement de classe. Réglages : `FirstPersonConfig.OutfitArms`. Prises d'armes inchangées (même longueur de bras, même main).
+- **Touche de masquage** : `FirstPersonConfig.HideViewKeys` = H (manette : croix bas) bascule l'affichage de l'arme FPS, des bras FPS et
+  de la barre de compétences (`CombatHUD/KS_Root/Abilities`) pour les captures et vidéos. Purement visuel côté client, l'arme reste
+  utilisable ; état exposé par l'attribut joueur `KS_ViewHidden`. Rappel dans le HUD du lobby (« H : masquer arme et barre »).
+
+## D-048 — Tenues complètes par classe, boutique du PNJ Kimono, rareté Divin en Robux (OUTFIT-001)
+- **Date** : 2026-12-12 · **Statut** : Acceptée (Colin, propriétaire du jeu) · IA de Colin
+- **Autorisation** : Colin a validé le plan et autorise l'IA de Colin à modifier aussi les dossiers de Hugo (`ItemConfig`,
+  `ShopService`, `InventoryService`, `DataService`, `PlayerDataTypes`, `UI/*`) sans attendre Hugo. Originaux copiés dans
+  `ServerStorage/_Backup_D048`. Numéro D-048 : D-045 à D-047 sont déjà pris par le chantier des caisses (branche des caisses).
+- **Remplace D-040 pour ce cas** : la boutique du menu reste « caisses uniquement », mais les **tenues** (type `Outfit`) s'achètent
+  directement au PNJ Kimono (`Maison_KIMONO`). « Achats en Robux » sort de la liste hors V1 (`PROJECT_OVERVIEW`).
+- **Tenues** : 6 par classe (24), une par rareté Commun → Mythique (500 / 1000 / 2000 / 3500 / 6000 pièces) + rareté exclusive
+  **Divin** (Robux uniquement, `productId` de Developer Product dans `ItemConfig`, 0 tant que Colin n'a pas créé les produits :
+  achat refusé proprement). Divin n'est **jamais** dans une caisse. Couleur blanc nacré / or avec dégradé (`ItemConfig.RarityColors`,
+  `RarityGradients`, une seule source pour les interfaces).
+- **Équipement** : un emplacement par classe (`outfitKatana`, `outfitShuriken`, `outfitFan`, `outfitBlowgun`, `ItemConfig.SlotOf`).
+  Sans tenue = costume de classe d'origine. `CosmeticService` pose la tenue de la classe jouée à la place du costume (même pose
+  et même mise à l'échelle, logique déplacée dans `Shared/Util/CostumeFit`, partagée avec l'aperçu 3D), au spawn, au respawn, au
+  changement de classe et quand l'équipement change (combat et lobby). Attribut `OutfitId` sur le personnage.
+- **Modèles** : Blender (`assets/tenues/blender`), même format que les costumes de classe (pièces par partie R15, attributs
+  `Part` / `Offset` / `Flow`), pièces rigides d'une même partie / couleur fusionnées ; rangés dans `Assets/Costumes/<ItemId>`.
+- **Achats** : pièces = `Purchase` (prix lu dans `ItemConfig`, solde, possession, distance au PNJ, une seule mise à jour) ;
+  Robux = `RequestOutfitRobux` (vérifie objet, possession, distance, ID ≠ 0) puis `PromptProductPurchase` côté client ; le serveur
+  accorde dans **l'unique** `ProcessReceipt` (dans `ShopService`, désormais `RunOn = "Any"`), reçu idempotent (`PurchaseId` gardé
+  dans `data.receipts`, 100 derniers) et profil sauvegardé avant `PurchaseGranted`.
+- **Profil v4** : migration [3] ajoute `receipts`. Un serveur publié en v3 refusera ces profils : republier le jeu entier.
+- **PNJ** : `Interieur/PNJ_Kimono` (rig R15 ancré derrière le Comptoir, tag `KS_OutfitShopNpc`), ProximityPrompt « Parcourir les
+  tenues » / « Kimono », 10 studs, sans ligne de vue, appui immédiat ; réglages dans `Shared/Config/OutfitShopConfig`.
+
+## D-044 — Animations liées au skin : gerbes d'effets synchronisées, traînées et lueur aux couleurs du skin
+- **Date** : 2026-12-08 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Effets synchronisés** : aux moments forts des inspections (lancer, rattrapage, grand mouvement de caméra, rotation rapide) et à
+  l'impact des attaques, l'arme émet une gerbe de particules du skin (flammes pour Homura, pétales pour Lotus, etc.). Les clés
+  reçoivent un champ `Burst` (posé automatiquement au chargement des chorégraphies et sur la clé d'impact des attaques stylées).
+- **Traînées** : la traînée de lame prend les couleurs du skin ; elle s'allume aussi pendant les phases où l'arme vole en inspection.
+- **Aura renforcée** pendant l'inspection (débit x3,5), remise à la normale ensuite.
+- **Lueur discrète** ajoutée aux skins Communs et Rares (12 skins qui n'avaient pas d'aura), aux couleurs de leur matière.
+- **Code** : `SkinFxController` (Colors, BurstOn, SetBoost, nouvelles entrées FX) et `FirstPersonController` (Burst, traînée colorée,
+  boost). Aucun changement de timing de jeu. Testé en FPS : Homura, Lotus, Shirasaya, attaque ; aucune erreur. Place v212.
+
+## D-043 — Inspections spectaculaires : l'arme vole, lévite, orbite (30 chorégraphies vérifiées en FPS)
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Moteur** (`FirstPersonController`) : nouvelles clés F / FB / FS / FR = arme **libre** placée dans le repère de la caméra (centre de
+  l'arme, poids par rapport à la main, rotation autour de son centre). Permet de lancer, faire léviter, graviter, passer d'une main à l'autre.
+- **30 inspections** (`FirstPersonController/Choreo`) : 4 armes de base + 26 skins, de 3,5 à 6 s, toutes différentes et liées au thème
+  (Katana de base lancé en l'air et rattrapé + chiburi ; Clair de lune en orbite ; Obsidienne qui s'écrase et lévite ; Oni arraché de la main
+  et tournoyant ; Homura qui trace un huit enflammé ; Tenkū en orbite puis météore ; shuriken jonglé d'une main à l'autre ; Braise brûlante
+  qui saute de main en main puis boomerang ; Fūma qui vrombit ; Lotus en feuille morte ; Éclipse rappelée par à-coups magnétiques ; éventail
+  de base en boomerang ; Karasu qui bat des ailes ; Raijin frappé comme un tambour ; Fūjin en spirale ; sarbacane en moulinet ; Vipère qui
+  ondule et mord ; Mukade qui rampe le long de l'écran…). Lisibilité : main droite baissée quand l'arme vole, distances minimales à la caméra.
+- **Attaques / lancers / tirs** : geste d'accompagnement propre au skin APRÈS l'impact (visuel, interrompu par l'attaque suivante) ;
+  les durées avant l'impact ne changent pas (cadence et hitbox identiques).
+- **Vérification** : chaque inspection figée à un instant clé et regardée en vue FPS en Studio (Katana 10/10, Shuriken 8, Éventail 6,
+  Sarbacane 6 : 25 captures, 5 corrigées : bras qui masquaient l'arme, shurikens trop petits).
+- Animations procédurales (même système que tout le jeu), pas de fichier Blender.
+
+## D-042 — Gestuelle unique par skin (inspections, frappes, lancers, tirs)
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo, carte blanche) · IA de Hugo
+- **Inspections** : une chorégraphie écrite pour chacun des 24 skins (`FirstPersonController`, `ACTIONS.<Classe>.Inspect_<ItemId>`), selon son thème
+  (Lotus tournoie au bout du doigt, Fūma vrombit, Oni frappe le sol, Tenkū flotte en orbite, Raijin frappe l'éventail comme un tambour, Vipère
+  ondule et mord…). Garde-fou `safeArm` : les bras restent dans le cadre.
+- **Attaques, lancers, tirs** (`SKIN_STYLE`) : la chorégraphie de base est transformée selon le caractère du skin (amplitude, angle de frappe,
+  roulis du poignet, poussée, hauteur, secousse de caméra, courbes d'accélération). **Les durées des clés ne changent jamais** : l'impact reste
+  calé sur la hitbox serveur, cadence et équilibrage identiques. Concerne Attack1-4, HeavySlash, Throw, ThrowTriple, Shoot (vue FPS).
+- Les animations restent procédurales (même système que tout le jeu, pas de fichier Blender) ; la vue troisième personne garde les mouvements
+  de corps communs.
+
+## D-041 — Skins : bug Éventail / Sarbacane, rareté Commun, projectiles au skin, particules, inspections
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo, qui autorise son IA dans les dossiers de Colin pour ce chantier) · IA de Hugo · **à relire par Colin**
+- **Bug corrigé** (`Combat/CosmeticService`) : seuls Katana et Shuriken avaient un emplacement de skin ; l'Éventail et la Sarbacane gardaient
+  toujours l'arme de base. Les 4 classes sont maintenant gérées.
+- **Rareté Commun** séparée de Rare (`CrateConfig`, rangs 1 à 5) ; 4 skins Communs sobres (`blender/common_skins_ks.py`) : Lame de fer brut,
+  Shuriken de fer brut, Éventail de bois, Bambou simple (`Assets/Cosmetics/skin_*_tetsu|ita|take`, uniquement dans les caisses).
+  Pity Rare (garanti au plus tard à la 4e caisse). Taux affichés recalculés par simulation de 300 000 ouvertures : Commun 50,57 %,
+  Rare 36,93 %, Épique 10,49 %, Légendaire 1,67 %, Mythique 0,33 %. **Colin** : reporter ces valeurs dans `assets/caisses/config/crate_config.json`
+  (`CrateConfig` est normalement généré). `CrateReveal` : la rareté Commun reprend la mise en scène Rare (texte et couleur propres).
+- **Projectiles** (`Combat/VFXController`) : shurikens lancés et plantés = modèle du skin équipé du tireur ; fléchettes aux couleurs du skin
+  de sarbacane (tige, plume, poison, traînée), en vol et plantées.
+- **Particules** (`Combat/SkinFxController`) : aura sur l'arme des skins Épiques, Légendaires et Mythiques (braises d'Homura, étoiles de Tenkū,
+  éclairs de Raijin, plumes noires de Karasu, pétales de Lotus…), en troisième personne et en vue FPS ; bouffée à chaque attaque ; gerbe aux
+  couleurs du skin à l'impact (coups au corps à corps et projectiles), éclat de flammes + lumière pour Homura.
+- **Inspections** : armes de base refaites (Katana : moulinet en deux tours puis chiburi ; Shuriken : jonglage puis roulé entre les doigts ;
+  Sarbacane : moulinet de bâton puis mise en joue ; Éventail : tourbillons et fermeture sèche). Inspections propres aux 4 skins Communs
+  (`ACTIONS.<Classe>.Inspect_<ItemId>`). Les 16 autres skins gardent leurs inspections propres de Colin (`Animations/WeaponSkins`).
+- **Pas fait** : retravailler les 16 skins de Colin dans Blender (leurs fichiers sources ne sont pas sur le PC de Hugo).
+
+## D-040 — Panneau des coéquipiers, boutique en caisses uniquement avec aperçus 3D, inventaire en 3D avec arme de base
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Coéquipiers** (`UI/TeamHudController`) : pendant les manches, panneau au-dessus de la tête de chaque allié (icône + nom de classe, pseudo,
+  barre de vie colorée et PV en chiffres, visible à travers les murs, 260 studs max). Construit par le client de chaque joueur pour ses seuls
+  alliés et rangé dans son PlayerGui : rien n'est répliqué, un adversaire ne peut jamais le voir.
+- **Boutique** (`UI/ShopController`, `Progression/ShopService`) : seules les caisses se vendent (le serveur refuse tout autre achat, le catalogue
+  ne contient que les caisses ; les prix des skins dans ItemConfig ne servent plus). Page simplifiée : modèle 3D de la caisse qui tourne, prix,
+  achat ×1 / ×5 / ×10, « Voir les skins » (tous les skins de la caisse en 3D, du plus rare au plus courant, « possédé » indiqué) et « Taux de drop »
+  (uniquement le taux global par rareté, `CrateConfig.DisplayOdds`, + garanties de la pity).
+- **Inventaire** (`UI/InventoryController`) : chaque skin en 3D avec cadre et badge de rareté, trié du plus rare au plus courant ; l'**arme de
+  base** de chaque classe est toujours en premier (`Assets/Cosmetics/_Default<Classe>`) : « Équiper » retire le skin de l'emplacement.
+  Caisses non ouvertes : aperçu 3D + bouton Ouvrir.
+- **Aperçus 3D** : bibliothèque `UI/ViewportPreview` (cadrage automatique, armes couchées en diagonale, objets plats vus de face, rotation
+  continue ou au survol).
+- **Effets et titres** : plus en vente non plus (boutique = caisses uniquement) ; toujours donnés par les niveaux et les saisons.
+
+## D-039 — Déplacements plus vifs, sang réaliste, bandeau des équipes, attaque lourde du Katana, projectiles plus rapides
+- **Date** : 2026-12-07 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (chantier combat D-022) · **à relire par Colin** (MovementService, CombatService, Abilities/Katana, InputController, configs des classes)
+- **Déplacements** (`CombatConfig.Movement`) : marche 16 -> 18, course 26 -> 30 ; glissade 16 studs en 0,6 s -> 28 studs en 0,75 s (recharge 1 s),
+  avec lignes de vent à l'écran et champ de vision élargi pendant toute la glissade (`ParkourController`). **Accroupi** : même touche que la
+  glissade (C / Ctrl gauche / R3) maintenue sans courir -> vitesse `CrouchSpeed` = 9 fixée par le serveur (`MovementService.SetCrouch`, remote
+  `Combat/Crouch`), caméra abaissée, posture accroupie vue par tous (attribut `KS_Crouching`, `BodyMotionController`).
+- **Katana** : coups normaux plus rapides (Windup 0,09, Recovery 0,14, Cooldown 0,4 ; dégâts 32 inchangés). **Attaque lourde chargée** : maintenir
+  l'attaque -> coup normal puis charge (capacité `Charge`, état Attacking, joueur ralenti à 7, attribut `KS_Charging`) ; relâcher (`HeavySlash`)
+  après 0,4 s frappe à 46-72 dégâts selon la charge (pleine à 1,1 s), portée 11,5, arc 120°, petit bond avant, recharge 1,1 s ; relâcher trop tôt
+  annule ; à 2,2 s la frappe part seule. Événements `ChargeStart` / `HeavySlash` / `ChargeCancel`. Vue FPS et corps : poses procédurales (pas
+  d'animation Blender nécessaire : toutes les animations du jeu sont procédurales).
+- **Shuriken** : tir simple 0,28 -> 0,2 s, vitesse 260 -> 340 ; triple tir 0,65 -> 0,5 s, vitesse 230 -> 300 ; état après lancer 0,15 -> 0,1 s.
+  **Sarbacane** : fléchette 420 -> 620 studs/s.
+- **Sang** (`blender/blood2_ks.py`, `ScreenEffectsConfig`) : écran = 3 niveaux d'éclaboussures sur les bords (sous 80 %, 55 %, 30 % de vie),
+  éclaboussure à chaque coup reçu (taille selon les dégâts) qui coule et s'efface, battement de cœur à basse vie (`DamageScreenController`).
+  Personnages (vus par tous, `Combat/BloodFxController`) : taches de sang sur le corps, une de plus sous chaque seuil de vie ; gouttes au sol
+  derrière un joueur blessé (< 60 %) qui bouge ; gouttes recyclées (70 au plus), effacées après 7 s.
+- **Bandeau des équipes** (`UI/TeamHudController`) pendant les manches : ton équipe à gauche, adversaires à droite, avatar + icône de classe
+  + barre de vie ; éliminé = portrait grisé, tête de mort, trait rouge (remis à zéro à chaque manche) ; score et manche au centre (le score de
+  `CombatUIController` est masqué).
+
+## D-038 — Centre d'entraînement enrichi (kit 3 Blender), murs du Village alignés, animation guerrière de l'écran de chargement
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Kit 3 Blender** (`blender/arena3_ks.py` -> `ServerStorage/ArenaKit/Kit3`, modèle 127646838832440) : `Hangar` (ouvert devant, toit de tuiles,
+  mur du fond en planches), `Makiwara` (mannequin d'entraînement), `Nobori` (bannière, couleur de l'étoffe `Cloth` modifiable),
+  `Jinmaku` (rideau de camp avec emblèmes), `Brasero` (feu + lumière), `BottePaille`, `TenteCamp`.
+- **Centre d'entraînement** : hangars refaits (le camp A apparaît dedans), bannières indigo côté A et cramoisies côté B, dojo de plein air
+  (sol de sable, rideaux de camp, 6 mannequins, braseros, râtelier), zone de frappe au sud-ouest, tentes des deux camps, braseros, lanternes
+  devant le QG, buissons et pins le long de la palissade.
+- **Murs extérieurs** : les murs `StoneWall` du kit avaient une rotation interne de 15° (effet en dents de scie). Village : enceinte refaite en
+  4 côtés droits et continus (8 segments par côté, dossier `Perimeter`) avec un pilier à chaque coin ; Port : murs remis droits.
+- **Écran de chargement** (`LoadingScreenGui`) : le logo s'abat sur l'écran (choc, flash, tremblement, gerbe d'étincelles), puis en boucle un
+  coup de sabre le fend en deux (les moitiés glissent puis se ressoudent) et un double battement de tambour fait pulser la lueur rouge ;
+  braises qui montent en permanence, kanji 戦 (guerre) en filigrane.
+
+## D-037 — Level design retravaillé, bordures naturelles, Centre d'entraînement remplace l'Entrepôt abandonné, logo officiel
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Accès** : aucune entrée de bâtiment bloquée. `ArenaBuilder:clearDoors()` retire tout décor (hors portes cassables) posé devant une ouverture de porte.
+- **Rivières naturelles** (`ArenaBuilder:stream()`, courbe Catmull-Rom : lit de galets, eau, berges en pierre) : elles longent ou contournent la carte
+  au lieu de la couper en deux, avec ponts et gués. Forêt : ruisseau sinueux à l'est ; Village : ruisseau à l'ouest + mare + pont.
+- **Bordures naturelles** : murs, falaises, rochers, bambous, palissades, clôtures. Les murs invisibles (`ArenaBuilder:limit()`, dossier `Bounds`)
+  sont posés exactement sur ces décors (plus de mur invisible au milieu du vide), plafond invisible au-dessus.
+- **Port d'Umibe agrandi** (~220 × 200) : beaucoup plus de terre (maisons ouvertes, marché, étals, caisses, champs, chemins, végétation, quais),
+  crique au nord-est avec pontons et barques.
+- **Entrepôt abandonné (« Urbex », `Ruine`) supprimé** (carte, kit `ArenaKit/Ruin`, sauvegarde, `MapConfig`). Remplacé par le
+  **Centre d'entraînement** (`ServerStorage/Maps/Entrainement`, ~200 × 185, kanji 練, couleur orange) : palissade, hangars, stand de tir avec cibles,
+  parcours d'obstacles avec 2 tours et passerelle, maison tactique aux portes cassables, camp nord avec dojo. Spawns asymétriques.
+  `MapConfig.Order = { "Foret", "Village", "Entrainement", "Port" }`.
+- **Logo officiel** : image `rbxassetid://100147825845712` (préparée par `blender/logo_ks.py` : blanc papier sur fond transparent), dans l'attribut
+  `LogoImage` de `ReplicatedFirst/LoadingScreenGui` ; affiché sur l'écran de chargement et en haut du menu principal (`MainMenuController`).
+
+## D-036 — Skins d'Éventail et de Sarbacane, 16 skins COS-004 en vente (COS-005)
+- **Date** : 2026-12-06 · **Statut** : Acceptée (Hugo, demande de Colin) · systèmes de Hugo (`ItemConfig`, `InventoryService`, profil, menus)
+- **Nouveaux types** `FanSkin` et `BlowgunSkin`, emplacements équipés `fanSkin` et `blowgunSkin` (`ItemConfig.Slots` ; `InventoryService.Equip`,
+  `Unequip`, `GetEquipped` et le remote `Unequip` les acceptent ; profil : `inventory.equipped.fanSkin / blowgunSkin`, sans migration, champs optionnels).
+- **Rareté** `Mythique` ajoutée (`RarityOrder`, couleur rouge dans Inventaire / Boutique). Noms de rareté accentués comme les autres objets (Épique, Légendaire).
+- **16 skins en vente** (l'Éventail et la Sarbacane sont jouables depuis D-027) : Rare 500, Épique 1000, Légendaire 2000, Mythique 3500 pièces.
+  Katana : Shirasaya de cerisier, Kiba de l'Oni, Homura la lame brisée, Tenkū la lame céleste ; Shuriken : Hira-shuriken d'argent, Fūma démoniaque,
+  Lotus tournoyant, Éclipse noire ; Éventail : Tessen laqué, Aile du tengu corbeau, Roue du Raijin, Fūjin l'œil du typhon ; Sarbacane : Fukiya de
+  bambou noble, Crochet de la vipère, Souffle de jade, Ōmukade le mille-pattes céleste.
+- **Pour Colin** : brancher `SLOT_BY_CLASS` (Fan = `fanSkin`, Blowgun = `blowgunSkin`) dans `CosmeticService`.
+
+## D-035 — Arènes refaites (intérieurs ouverts, verticalité, asymétrie), changement de côté à chaque manche, serveurs de match allégés, écran de chargement
+- **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo · **à relire par Colin** (RoundService : spawns)
+- **Kit 2 Blender** (`blender/arena2_ks.py`, `ServerStorage/ArenaKit/Kit2`) : `OpenHouse1` (maison basse ouverte, 2 portes en façade, 1 à l'arrière,
+  cloison intérieure, tatamis, toit praticable), `OpenHouse2` (étage + escalier intérieur + balcon), `Watchtower` (tour de guet, trappe + échelle),
+  `Footbridge` / `FootbridgeLong` et `Barricade` (destructibles), `RockLedge(B)` (rochers à paliers). Ouvertures de porte = 4,6 × 7 studs :
+  `ArenaBuilder:house()` y pose des `WoodDoor` / `Shoji` destructibles (casser = ouvrir un passage), `:tower()` (échelle grimpable), `:bridge()`.
+- **4 arènes reconstruites** (~170 × 170) : plus aucun bâtiment fermé. Spawns non symétriques, chaque camp a son décor :
+  Forêt (camp de chasseurs + tour au sud / sanctuaire au nord, falaise et bosquet dense à l'ouest, ruisseau à l'est, 2 affûts reliés par une passerelle) ;
+  Village (rue marchande avec 2 maisons à étage reliées par une passerelle au sud / cour du puits fermée au nord, tour de guet, ruelles, barricades) ;
+  Entrepôt (cour de chargement dehors au sud / bureaux sur 2 niveaux avec portes au nord, mezzanine à l'ouest, plancher effondré à l'est, passerelles cassables) ;
+  Port (village sur la terre au sud / plate-forme sur pilotis avec entrepôt au nord, pontons et passerelles au centre, échelles pour sortir de l'eau).
+- **Changement de côté** (`RoundService.spawnCFrame`) : manches impaires = spawns de son équipe, manches paires = spawns adverses.
+- **Serveurs de match** (`Core/MatchWorldService`, rôle Match seulement) : au démarrage, tout le lobby est supprimé du Workspace (île, entraînement,
+  décors, terrain vidé), ainsi que les kits et sauvegardes de ServerStorage ; salle d'attente (spawn) pendant le vote ; après le vote, seule la carte
+  votée reste (`KeepOnlyMap`). `ReplicatedStorage.KS_MatchWorldReady` quand c'est prêt. En Studio (rôle Studio) : rien n'est supprimé.
+- **Écran de chargement** (`ReplicatedFirst/LoadingScreenGui` + `LoadingScreen`) : style encre / rouge, logo au centre (**attribut `LogoImage`** du
+  module = id de l'image du logo ; sans logo, titre calligraphié), ensō qui tourne, barre de progression, astuces. Au lancement et pendant les
+  téléportations (`TeleportService:SetTeleportGui`, repris à l'arrivée) ; le serveur de match prévient avant le retour au lobby (`SearchState.toLobby`).
+
 ## D-034 — Vote de carte, 4 arènes Blender, objets destructibles, mise en scène des manches, écrans de fin
 - **Date** : 2026-12-06 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (chantier combat D-022) · **à relire par Colin** (RoundService, capacités, CombatUI)
 - **Vote de carte** (`Competitive/MapVoteService`, appelé par `MatchService` avant `RoundService.StartMatch`) : 15 s, chaque joueur du match vote

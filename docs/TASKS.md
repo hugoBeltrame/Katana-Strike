@@ -101,6 +101,24 @@
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 | UI-011 | Menu « Choisissez votre voie » (4 classes), sauvegarde de la classe, réticules par classe | Hugo | haute | En vérification | P3 | FPS-014 |
+| OUTFIT-002 | Bras de la tenue en 1re personne + touche H pour masquer arme, bras et barre de compétences (D-049) | Colin (IA) | moyenne | En vérification | P5 | OUTFIT-001 |
+| OUTFIT-001 | Tenues complètes par classe (24, 6 raretés dont Divin en Robux), PNJ et boutique Kimono (D-048) | Colin (IA, accord de Colin pour les dossiers de Hugo) | haute | En vérification | P5 | CRATE-003 |
+| COS-010 | Animations liées au skin : gerbes synchronisées, traînées et lueur aux couleurs du skin (D-044) | Hugo (IA) | haute | En vérification | P8 | COS-009 |
+| COS-009 | 30 inspections spectaculaires (arme libre devant la caméra), vérifiées en FPS (D-043) | Hugo (IA) | haute | En vérification | P8 | COS-008 |
+| COS-008 | Gestuelle unique par skin : 24 inspections + attaques / lancers / tirs stylés (D-042) | Hugo (IA) | haute | En vérification | P8 | COS-006 |
+| COS-006 | Skins : bug Éventail / Sarbacane, rareté Commun + 4 skins, projectiles au skin, particules, inspections (D-041) | Hugo (IA) | haute | En vérification (relecture Colin) | P8 | COS-005 |
+| COS-007 | Retravailler les 16 skins existants dans Blender (sources chez Colin) | Colin | moyenne | À faire | P8 | COS-006 |
+| UI-019 | Panneau classe + PV au-dessus des coéquipiers (alliés seulement) (D-040) | Hugo (IA) | haute | En vérification (test à plusieurs à faire) | P7 | UI-018 |
+| SHOP-002 | Boutique en caisses uniquement : aperçu 3D, liste des skins, taux par rareté ; inventaire en 3D avec arme de base (D-040) | Hugo (IA) | haute | En vérification | P8 | CRATE-002 |
+| COMBAT-012 | Déplacements plus vifs (course, glissade longue + effet de vitesse, accroupi), attaque lourde chargée du Katana, cadences et projectiles plus rapides (D-039) | Hugo (IA) | haute | En vérification (relecture Colin) | P5 | FPS-012 |
+| UI-018 | Sang réaliste (écran, taches sur le corps, gouttes au sol) et bandeau des équipes en haut (D-039) | Hugo | haute | En vérification | P7 | UI-014 |
+| MAP-011 | Centre d'entraînement enrichi (kit 3 Blender), murs du Village et du Port alignés (D-038) | Hugo (IA) | moyenne | En vérification | P5 | MAP-010 |
+| UI-017 | Animation guerrière du logo sur l'écran de chargement (D-038) | Hugo | moyenne | En vérification | P7 | UI-016 |
+| MAP-010 | Level design : accès aux bâtiments, rivières naturelles, bordures naturelles alignées sur les murs invisibles, Port agrandi, Centre d'entraînement à la place de l'Entrepôt (D-037) | Hugo (IA) | haute | En vérification | P5 | MAP-009 |
+| UI-016 | Logo officiel sur le menu principal et l'écran de chargement (D-037) | Hugo | moyenne | En vérification | P7 | UI-015 |
+| MAP-009 | Arènes refaites : intérieurs ouverts, verticalité, ruelles, destructibles tactiques, spawns asymétriques + changement de côté (D-035) | Hugo (IA) | haute | En vérification | P5 | MAP-008 |
+| PERF-001 | Serveur de match allégé : seulement la carte votée (D-035) | Hugo | haute | En vérification | P4 | MATCH-001 |
+| UI-015 | Écran de chargement (lancement + téléportations), logo officiel à fournir (D-035) | Hugo | moyenne | En vérification | P7 | UI-002 |
 | MAP-008 | 4 arènes de combat (Forêt, Village, Entrepôt abandonné, Port) faites avec Blender + objets destructibles (D-034) | Hugo (IA) | haute | En vérification | P5 | MAP-001 |
 | ROUND-002 | Vote de carte 15 s, « 3, 2, 1, COMBAT ! », musique de combat, transitions en fondu, remise à neuf des destructibles (D-034) | Hugo (IA) | haute | En vérification | P5 | ROUND-001, MATCH-001 |
 | UI-014 | Écrans Victoire / Défaite refaits, sons et animations des boutons et du HUD (D-034) | Hugo | haute | En vérification | P7 | UI-010 |
@@ -462,6 +480,27 @@
 - **Date** : 2026-12-05
 
 ### P5 — Progression (Hugo, sauf COS-001)
+
+#### OUTFIT-002 — Bras de la tenue en 1re personne, touche de masquage (D-049)
+- **Description** : bras FPS habillés par la tenue équipée (`FirstPersonController` + `CostumeFit`, réglages `FirstPersonConfig.OutfitArms`) ;
+  touche H / croix bas (`FirstPersonConfig.HideViewKeys`) qui masque l'arme FPS, les bras FPS et la barre de compétences (visuel seulement).
+- **Responsable** : Colin (IA) · **Statut** : En vérification · **Date** : 2026-12-12
+- **Testé** (Studio, place v231) : 4 classes avec tenue, sans tenue (bras de classe), bascule H aller-retour, Output propre.
+  Captures `docs/screenshots/outfit002-*`.
+- **Reste** : avis de Colin sur la part manche / avant-bras (`UpperArmShare`) ; test manette.
+
+#### OUTFIT-001 — Tenues complètes et boutique Kimono (D-048)
+- **Description** : 6 tenues complètes par classe (24), une par rareté (Commun → Mythique, en pièces) + rareté exclusive
+  « Divin » (Robux, Developer Product) ; modèles Blender au format des costumes de classe ; type `Outfit` dans `ItemConfig`,
+  un emplacement par classe ; achat direct en pièces (ShopService) et en Robux (ProcessReceipt idempotent) ; tenue posée par
+  CosmeticService à la place du costume de classe ; PNJ « Kimono » dans `Maison_KIMONO` avec ProximityPrompt ; UI dédiée.
+- **Responsable** : Colin (IA) · **Priorité** : haute · **Statut** : En vérification · **Date** : 2026-12-12
+- **Testé** (Studio, 1 client, place v230) : achat en pièces (500 débitées), rachat refusé, refus sans fonds, refus loin du PNJ, Divin refusé
+  (ID 0), équiper / retirer, tenue sur le personnage, au respawn et au changement de classe, boutique + aperçus 3D des 24 tenues, Output propre.
+- **Reste** : IDs des 4 Developer Products Divin (Colin), test d'un vrai achat Robux sur le jeu publié, publication (profil v4),
+  relecture de Hugo.
+- **Dossiers** : `Assets/Costumes/<ItemId>`, `Shared/Config/ItemConfig`, `Progression/ShopService`, `InventoryService`,
+  `Core/DataService`, `Combat/CosmeticService`, `UI/*` (copies d'avant dans `ServerStorage/_Backup_D048`).
 
 #### PROG-001 — LevelConfig et ProgressionService
 - **Description** : courbe d'XP, XP par match (victoire, défaite, manches), montée de niveau, signal `LevelUp`.
