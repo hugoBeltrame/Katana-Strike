@@ -27,7 +27,9 @@
   depuis `ItemConfig`), `ViewportPreview` (`OutfitModel`, vue `figure`). Nouveaux : `UI/OutfitShopController`, `Shared/Config/OutfitShopConfig`,
   `Shared/Util/CostumeFit` (pose partagée avec `Combat/CosmeticService`), `ServerStorage/MapTools/OutfitImporter`, `Interieur/PNJ_Kimono`.
   Copies d'avant dans `ServerStorage/_Backup_D048`. Modèles Blender et IDs d'assets dans `assets/tenues` (`export/asset_ids.json`).
-  **Colin** : créer les 4 Developer Products Divin et mettre leurs ID dans `ItemConfig` (`productId`, 0 = achat refusé), puis publier tout le jeu
+  Developer Products Divin (399 R$) : Amaterasu 3743718119, Tsukuyomi 3743718847, Inari 3743719334, Susanoo 3743719974.
+  `ShopService._ProcessReceipt(receipt)` permet de simuler un reçu en Studio (`MarketplaceService.ProcessReceipt` ne se relit pas).
+  **Colin** : publier tout le jeu
   (profil v4). Pour une nouvelle tenue : `blender/build_outfits.py` (ou MCP Blender) → FBX + JSON → upload Open Cloud → `OutfitImporter`.
 - Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 212. **D-044** : effets de skin synchronisés aux animations (`SkinFxController.BurstOn` / `SetBoost` / `Colors`, champ `Burst` des clés de `FirstPersonController`). `ServerScriptService/ZZ_TestCoins` (100 000 pièces pour Hugo) est encore présent : **à supprimer avant de publier**.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
