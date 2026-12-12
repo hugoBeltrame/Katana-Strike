@@ -1,7 +1,15 @@
 # HANDOFF — Katana Strike
 
 > Résumé permanent pour reprendre le projet sans l'historique des conversations. À mettre à jour après chaque changement important.
-> Dernière mise à jour : 2026-12-12 par Colin (IA)
+> Dernière mise à jour : 2026-12-12 par Colin (IA) et Hugo (IA)
+
+- **Hugo (IA), 2026-12-12 (HUD-002, MAP-012, SHOP-003, UI-020)** : **Colin, à relire** (tes dossiers, avec l'accord de Hugo) :
+  `Combat/CombatUIController` (resync toutes les 0,25 s en combat, `IsInCombat()`), `Combat/InputController` (ignore un
+  `CharacterRemoving` qui n'est pas le personnage suivi), `Combat/FirstPersonController` (H refusé en combat, `IsInCombat()`),
+  `Island/D_Temple3v3` (escalier, palier, rampes, dalles). Le ScreenGui du HUD se cherche par sa classe : le Folder vide
+  `StarterGui/CombatHUD` porte le même nom. Boutique : 4 catégories (`ShopController.Open("boxes"|"divin"|"titles"|"effects")`) ;
+  `RequestWeaponRobux` accepte aussi les tenues Divin. Inventaire : onglets (`InventoryController.Open(tab, classId)`). Copies d'avant :
+  `ServerStorage/_Backup_HUD002`, `_Backup_MAP012`, `_Backup_UI020`. Reste à tester : un vrai match à 2 joueurs pour la barre.
 
 ## Où en est le projet
 - **Phase 1 terminée** (organisation validée par Hugo). Contrats en **v1.2**.
