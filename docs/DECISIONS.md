@@ -3,6 +3,16 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-052 — Titres au-dessus de la tête et écran d'avant-match (UI-023)
+- **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Titres** : même système (`OverheadService` / `OverheadController`, pas de doublon) ; le titre est dans un encart aux couleurs de
+  `ItemConfig.RarityColors`, réglages dans `OverheadConfig.TitleTag`. En match, aucune étiquette sur les ennemis (inchangé).
+- **Avant-match** : `MatchService` lance, après le vote de carte et avant `RoundService.StartMatch`, un écran de
+  `GameConfig.Match.LineupSeconds` (10 s). Remote `Competitive/Lineup` (S→C). Le changement de classe réutilise
+  `Progression/SelectClass` (ClassService refuse seulement pendant une manche). Le serveur habille le personnage
+  (`CosmeticService.Apply`, attribut de personnage `KS_LineupClass`) ; le client montre une copie du personnage dans un ViewportFrame.
+  À la fin, la classe choisie remplace `classId` dans la fiche du match. Contrats v1.12.
+
 ## D-051 — Noms au-dessus des joueurs, PNJ boutique, koï (OVH-001, NPC-001, KOI-001)
 - **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (utilise son API).
 - **Noms** : les noms Roblox par défaut sont coupés (`Humanoid.DisplayDistanceType = None`) par `Combat/OverheadService`.
