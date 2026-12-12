@@ -127,6 +127,10 @@
 | FPS-013 | Corrections gameplay : Shuriken rééquilibré, glissade, parade complète, sang à l'écran, poussière, marche, costumes, sons | Hugo | haute | En vérification | P3 | FPS-012 |
 | FPS-012 | Projection traversante, invisibilité, mode test Studio, costumes, icônes du HUD, animations du corps complètes, effets, sons v2 | Hugo | haute | En vérification | P3 | FPS-011 |
 | FPS-011 | Qualité : bras samouraï, combo de 4 coups, dégâts par zone, modèle Blender du shuriken, mouvements du corps, sons | Hugo | haute | En vérification | P3 | FPS-001 à FPS-009 |
+| HUD-002 | Barre de compétences qui disparaît en combat : cause racine + garde-fous, touche H bloquée en combat | Hugo (IA, dossier de Colin avec l'accord de Hugo) | critique | En cours | P7 | HUD-001, OUTFIT-002 |
+| MAP-012 | Temple des Trois : escalier et palier qui flottent au-dessus du chemin, dalles du chemin mal alignées | Hugo (IA, dossier de Colin avec l'accord de Hugo) | haute | En cours | P7 | MAP-006 |
+| SHOP-003 | Boutique en 4 catégories à icônes (Box d'armes, Skins Divin, Titres, Effets) avec aperçus 3D | Hugo (IA) | haute | En cours | P7 | SHOP-002 |
+| UI-020 | Inventaire à onglets (Armes, Tenues, Effets, Titres, Caisses), état équipé lisible, rendu sans tout reconstruire | Hugo (IA) | haute | En cours | P7 | UI-008, SHOP-002 |
 
 ---
 
@@ -745,6 +749,38 @@
 - **Dossiers / fichiers** : `Workspace`, `ServerScriptService/Combat/TrainingService` (+ module enfant `DummyRagdoll`), `Shared/Config/TrainingDummyConfig`, `Shared/Config/DoorConfig`, `StarterPlayerScripts/Combat/DoorController`, `Combat/EnvironmentController`, `ServerStorage/MapKit3` (mobilier Blender). Scripts : fichiers du projet `combat/map/luau/L_*.luau`, `combat/map/client/`, `combat/training/`. Rien dans les dossiers de Hugo.
 - **Dépendances** : MAP-005
 - **Date** : 2026-12-05
+
+#### HUD-002 — Barre de compétences qui disparaît en combat
+- **Description** : la barre (`CombatHUD/KS_Root/Abilities`) disparaît au hasard pendant un combat. Bug antérieur à la touche H. Cause racine trouvée : `CombatUIController` et `InputController` remettent la classe à vide sur `CharacterRemoving` sans vérifier QUEL personnage part ; à chaque manche, `RoundService` refait `LoadCharacter`, et quand la suppression de l'ancien personnage arrive après l'apparition du nouveau, la barre est cachée et les entrées coupées jusqu'à la manche suivante. Aussi : `StarterGui/CombatHUD` est un Folder vide du même nom que le ScreenGui (copié dans PlayerGui à chaque apparition). Correction : ne réagir qu'au départ du personnage courant, resynchroniser la classe à chaque frame en combat, nom unique pour le ScreenGui, touche H refusée pendant un combat et barre réaffichée en entrant en combat.
+- **Responsable** : Hugo (IA), dossier de Colin avec l'accord de Hugo (owner) du 2026-12-12 · **Priorité** : critique · **Statut** : En cours
+- **Dossiers / fichiers** : `StarterPlayerScripts/Combat/CombatUIController`, `Combat/InputController`, `Combat/FirstPersonController`, `StarterGui/CombatHUD`
+- **Critères de validation** : en playtest, 5 manches de suite (dont mort et changement de classe) avec la barre toujours affichée et les sorts utilisables ; H sans effet pendant un combat, actif au lobby ; aucune erreur dans l'Output.
+- **Dépendances** : HUD-001, OUTFIT-002
+- **Date** : 2026-12-12
+
+#### MAP-012 — Temple des Trois : escalier qui flotte
+- **Description** : l'escalier du temple 3v3 (23 `Marche` + `Palier`) a sa base à y = 14,6 alors que le chemin est à y ≈ 7,2 : il flotte et sa première marche fait 11 studs. Le haut (terrasse à 37,8) est correct. Les dalles du `Chemin` sont irrégulières (deux tournées à 80° au lieu de ~50°, chevauchements). Correction : prolonger les marches jusqu'au sol, ajouter les marches manquantes du bas, réaligner les dalles.
+- **Responsable** : Hugo (IA), dossier de Colin avec l'accord de Hugo (owner) du 2026-12-12 · **Priorité** : haute · **Statut** : En cours
+- **Dossiers / fichiers** : `Workspace/Island/D_Temple3v3` (Marche, Palier, Rampe, Chemin)
+- **Critères de validation** : depuis le chemin, on monte l'escalier jusqu'au temple à pied sans sauter ; plus aucun bloc qui flotte ; dalles alignées sans chevauchement.
+- **Dépendances** : MAP-006
+- **Date** : 2026-12-12
+
+#### SHOP-003 — Boutique en 4 catégories à icônes
+- **Description** : à l'ouverture, 4 grandes tuiles à icône : Box d'armes, Skins Divin, Titres, Effets. Chaque catégorie montre ses objets avec un aperçu 3D (`ViewportPreview`) quand c'est pertinent, le prix (pièces ou Robux), la rareté et un seul bouton d'achat. Logique serveur inchangée (`BuyCrate`, `RequestWeaponRobux`).
+- **Responsable** : Hugo (IA) · **Priorité** : haute · **Statut** : En cours
+- **Dossiers / fichiers** : `StarterPlayerScripts/UI/ShopController`
+- **Critères de validation** : les 4 catégories s'ouvrent et se ferment sans erreur ; achat d'une caisse ×1 / ×5 / ×10 et invite Robux d'un skin Divin fonctionnent ; taux de drop toujours consultables.
+- **Dépendances** : SHOP-002
+- **Date** : 2026-12-12
+
+#### UI-020 — Inventaire à onglets
+- **Description** : onglets Armes (filtre par classe), Tenues (filtre par classe), Effets, Titres, Caisses ; état équipé visible (contour et pastille) ; changement d'onglet sans reconstruire tout l'inventaire ; Equip / Unequip inchangés côté serveur (`InventoryService`, `DataService`).
+- **Responsable** : Hugo (IA) · **Priorité** : haute · **Statut** : En cours
+- **Dossiers / fichiers** : `StarterPlayerScripts/UI/InventoryController`
+- **Critères de validation** : chaque onglet et chaque filtre de classe affiche les bons objets ; équiper / retirer met à jour l'état en moins d'une seconde et est sauvegardé ; l'ouverture d'une caisse fonctionne toujours.
+- **Dépendances** : UI-008, SHOP-002
+- **Date** : 2026-12-12
 
 ### P8 — Tests et équilibrage
 
