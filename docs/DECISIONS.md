@@ -3,6 +3,23 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-050 — Arsenal : 96 armes Blender (4 par rareté × 6 raretés × 4 classes), Divin en Robux (ARSENAL-001)
+- **Date** : 2026-12-12 · **Statut** : Acceptée (Colin, propriétaire du jeu) · IA de Colin · **Hugo, à relire**
+- **Autorisation** : Colin autorise l'IA de Colin à modifier les dossiers de Hugo pour ce chantier (`ItemConfig`, caisses,
+  boutique, inventaire), à condition que **tout** soit dans GitHub. Originaux copiés dans `ServerStorage/_Backup_ARSENAL`.
+- **Livraison par vagues** (une rareté × 4 classes = 16 armes, test + commit à chaque vague) : Commun, Rare, Épique,
+  Légendaire, Mythique, puis Divin (399 R$ chacune, Developer Products, **jamais** en caisse, comme D-048).
+- **Cosmétiques uniquement** : la règle d'`ItemConfig` (« un cosmétique ne change JAMAIS une valeur de combat ») est
+  gardée. Les stats par arme / le multiplicateur Divin demandés n'ont pas été tranchés par Colin : rien n'est fait tant qu'il
+  ne décide pas (jeu classé : un bonus payant fausserait le Ranked). Le « plus » des raretés hautes est visuel.
+- **Chaîne** : `assets/arsenal/blender` (Blender 5.3 en ligne de commande, une fonction par arme) → FBX + manifeste JSON →
+  envoi Open Cloud (Model, compte de Colin, `export/asset_ids.json`) → `InsertService:LoadAsset` → `ServerStorage/MapTools/
+  WeaponImporter` (taille, centre, couleur, matière repris du manifeste ; géométrie retournée de 180° ; Handle invisible
+  orientée comme l'arme de base de la classe ; `handleRotY` = 180 pour les armes allongées du Ninja) → `Assets/Cosmetics/<ItemId>`.
+- **Données** : `assets/arsenal/tools/register.py` ajoute les armes non Divin aux caisses du Ronin et de leur classe
+  (`assets/caisses/config/crate_config.json` → calibrate / simulate / gen_luau → `CrateConfig`) et écrit le bloc
+  `ItemConfig` (entre les repères « ARSENAL-001 début / fin », attribut `arsenal = true`). Taux par rareté inchangés.
+
 ## D-049 — Bras de la tenue en 1re personne, touche H pour masquer l'arme, les bras et la barre (OUTFIT-002)
 - **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Colin) · IA de Colin
 - **Bras FPS** : `FirstPersonController` (pas de second système) habille les bras FPS avec les pièces `UpperArm` / `LowerArm` / `Hand`

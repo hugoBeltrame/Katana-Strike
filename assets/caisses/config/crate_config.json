@@ -108,7 +108,23 @@
           "skin_katana_tetsu",
           "skin_fan_ita",
           "skin_shuriken_tetsu",
-          "skin_blowgun_take"
+          "skin_blowgun_take",
+          "skin_blowgun_cerisier",
+          "skin_blowgun_chasse",
+          "skin_blowgun_fer",
+          "skin_blowgun_roseau",
+          "skin_fan_bambou",
+          "skin_fan_gunsen",
+          "skin_fan_uchiwa",
+          "skin_fan_washi",
+          "skin_katana_ashigaru",
+          "skin_katana_bokken",
+          "skin_katana_minarai",
+          "skin_katana_wakizashi",
+          "skin_shuriken_bo",
+          "skin_shuriken_happo",
+          "skin_shuriken_juji",
+          "skin_shuriken_kunai"
         ],
         "Rare": [
           "skin_katana_shirasaya",
@@ -181,7 +197,11 @@
       "maxPerPurchase": 10,
       "pool": {
         "Commun": [
-          "skin_katana_tetsu"
+          "skin_katana_tetsu",
+          "skin_katana_ashigaru",
+          "skin_katana_bokken",
+          "skin_katana_minarai",
+          "skin_katana_wakizashi"
         ],
         "Rare": [
           "skin_katana_shirasaya",
@@ -244,7 +264,11 @@
       "maxPerPurchase": 10,
       "pool": {
         "Commun": [
-          "skin_fan_ita"
+          "skin_fan_ita",
+          "skin_fan_bambou",
+          "skin_fan_gunsen",
+          "skin_fan_uchiwa",
+          "skin_fan_washi"
         ],
         "Rare": [
           "skin_fan_tessen"
@@ -304,7 +328,11 @@
       "maxPerPurchase": 10,
       "pool": {
         "Commun": [
-          "skin_blowgun_take"
+          "skin_blowgun_take",
+          "skin_blowgun_cerisier",
+          "skin_blowgun_chasse",
+          "skin_blowgun_fer",
+          "skin_blowgun_roseau"
         ],
         "Rare": [
           "skin_blowgun_bambou"
@@ -364,7 +392,11 @@
       "maxPerPurchase": 10,
       "pool": {
         "Commun": [
-          "skin_shuriken_tetsu"
+          "skin_shuriken_tetsu",
+          "skin_shuriken_bo",
+          "skin_shuriken_happo",
+          "skin_shuriken_juji",
+          "skin_shuriken_kunai"
         ],
         "Rare": [
           "skin_shuriken_hira",
