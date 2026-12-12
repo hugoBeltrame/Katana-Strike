@@ -1,0 +1,556 @@
+{
+  "_doc": "Source unique des taux des caisses. Modifier ici, puis : python3 tools/calibrate.py && python3 tools/gen_luau.py && python3 tools/simulate.py",
+  "version": 1,
+  "rarities": [
+    {
+      "id": "Commun",
+      "rank": 1,
+      "label": "Commun",
+      "color": [
+        165,
+        170,
+        182
+      ],
+      "duplicateRefund": 8
+    },
+    {
+      "id": "Rare",
+      "rank": 2,
+      "label": "Rare",
+      "color": [
+        95,
+        160,
+        255
+      ],
+      "duplicateRefund": 15
+    },
+    {
+      "id": "Epique",
+      "rank": 3,
+      "label": "Épique",
+      "color": [
+        170,
+        90,
+        235
+      ],
+      "duplicateRefund": 60
+    },
+    {
+      "id": "Legendaire",
+      "rank": 4,
+      "label": "Légendaire",
+      "color": [
+        245,
+        180,
+        50
+      ],
+      "duplicateRefund": 250
+    },
+    {
+      "id": "Mythique",
+      "rank": 5,
+      "label": "Mythique",
+      "color": [
+        235,
+        50,
+        70
+      ],
+      "duplicateRefund": 1000
+    }
+  ],
+  "pity": {
+    "_doc": "Un seul nombre u dans [0,1[ par ouverture. Par palier T (de Mythique vers Epique) : n = tirages depuis le dernier T ou mieux, celui-ci compris. P(T ou mieux) = max(p_T(n), P(palier au-dessus ou mieux)) ; T est choisi si u < P(T ou mieux), sinon Commun / Rare. p_T(n) = 1 si n >= hardPity, sinon min(1, base + max(0, n - softStart) * softStep). targetMean = nombre moyen de tirages visé pour obtenir T ou mieux ; calibrate.py recalcule base pour l'atteindre.",
+    "Mythique": {
+      "targetMean": 300,
+      "softStart": 350,
+      "softStep": 0.015,
+      "hardPity": 420,
+      "base": 0.00104678
+    },
+    "Legendaire": {
+      "targetMean": 50,
+      "softStart": 58,
+      "softStep": 0.06,
+      "hardPity": 72,
+      "base": 0.00575182
+    },
+    "Epique": {
+      "targetMean": 8,
+      "softStart": 8,
+      "softStep": 0.3,
+      "hardPity": 10,
+      "base": 0.0337267
+    },
+    "Rare": {
+      "targetMean": 2.2,
+      "softStart": 2,
+      "softStep": 0.2,
+      "hardPity": 4,
+      "base": 0.4
+    }
+  },
+  "pityGroup": "skins_armes",
+  "crates": [
+    {
+      "id": "crate_ronin",
+      "name": "Caisse du Ronin",
+      "shortName": "Ronin",
+      "description": "Un skin d'arme garanti : katana, éventail, shuriken ou sarbacane.",
+      "kind": "weapon",
+      "color": [
+        70,
+        14,
+        18
+      ],
+      "maxPerPurchase": 10,
+      "pool": {
+        "Commun": [
+          "skin_katana_tetsu",
+          "skin_fan_ita",
+          "skin_shuriken_tetsu",
+          "skin_blowgun_take"
+        ],
+        "Rare": [
+          "skin_katana_shirasaya",
+          "skin_fan_tessen",
+          "skin_shuriken_hira",
+          "skin_blowgun_bambou"
+        ],
+        "Epique": [
+          "skin_katana_oni",
+          "skin_fan_karasu",
+          "skin_shuriken_fuma",
+          "skin_blowgun_vipere"
+        ],
+        "Legendaire": [
+          "skin_katana_homura",
+          "skin_fan_raijin",
+          "skin_shuriken_lotus",
+          "skin_blowgun_jade"
+        ],
+        "Mythique": [
+          "skin_katana_tenku",
+          "skin_fan_fujin",
+          "skin_shuriken_eclipse",
+          "skin_blowgun_mukade"
+        ]
+      },
+      "pityGroup": "skins_armes",
+      "pity": {
+        "Mythique": {
+          "targetMean": 300,
+          "softStart": 350,
+          "softStep": 0.015,
+          "hardPity": 420,
+          "base": 0.00104678
+        },
+        "Legendaire": {
+          "targetMean": 50,
+          "softStart": 58,
+          "softStep": 0.06,
+          "hardPity": 72,
+          "base": 0.00575182
+        },
+        "Epique": {
+          "targetMean": 8,
+          "softStart": 8,
+          "softStep": 0.3,
+          "hardPity": 10,
+          "base": 0.0337267
+        },
+        "Rare": {
+          "targetMean": 2.2,
+          "softStart": 2,
+          "softStep": 0.2,
+          "hardPity": 4,
+          "base": 0.34040416
+        }
+      }
+    },
+    {
+      "id": "crate_katana",
+      "name": "Caisse du Katana",
+      "shortName": "Katana",
+      "description": "Un skin de katana garanti.",
+      "kind": "weapon",
+      "color": [
+        18,
+        18,
+        22
+      ],
+      "maxPerPurchase": 10,
+      "pool": {
+        "Commun": [
+          "skin_katana_tetsu"
+        ],
+        "Rare": [
+          "skin_katana_shirasaya",
+          "skin_katana_crimson"
+        ],
+        "Epique": [
+          "skin_katana_oni",
+          "skin_katana_moonlight"
+        ],
+        "Legendaire": [
+          "skin_katana_homura",
+          "skin_katana_or"
+        ],
+        "Mythique": [
+          "skin_katana_tenku"
+        ]
+      },
+      "pity": {
+        "Mythique": {
+          "targetMean": 300,
+          "softStart": 350,
+          "softStep": 0.015,
+          "hardPity": 420,
+          "base": 0.00104678
+        },
+        "Legendaire": {
+          "targetMean": 50,
+          "softStart": 58,
+          "softStep": 0.06,
+          "hardPity": 72,
+          "base": 0.00575182
+        },
+        "Epique": {
+          "targetMean": 8,
+          "softStart": 8,
+          "softStep": 0.3,
+          "hardPity": 10,
+          "base": 0.0337267
+        },
+        "Rare": {
+          "targetMean": 2.2,
+          "softStart": 2,
+          "softStep": 0.2,
+          "hardPity": 4,
+          "base": 0.34040416
+        }
+      }
+    },
+    {
+      "id": "crate_eventail",
+      "name": "Caisse de l'Éventail",
+      "shortName": "Éventail",
+      "description": "Un skin d'éventail garanti.",
+      "kind": "weapon",
+      "color": [
+        46,
+        22,
+        78
+      ],
+      "maxPerPurchase": 10,
+      "pool": {
+        "Commun": [
+          "skin_fan_ita"
+        ],
+        "Rare": [
+          "skin_fan_tessen"
+        ],
+        "Epique": [
+          "skin_fan_karasu"
+        ],
+        "Legendaire": [
+          "skin_fan_raijin"
+        ],
+        "Mythique": [
+          "skin_fan_fujin"
+        ]
+      },
+      "pity": {
+        "Mythique": {
+          "targetMean": 300,
+          "softStart": 350,
+          "softStep": 0.015,
+          "hardPity": 420,
+          "base": 0.00104678
+        },
+        "Legendaire": {
+          "targetMean": 50,
+          "softStart": 58,
+          "softStep": 0.06,
+          "hardPity": 72,
+          "base": 0.00575182
+        },
+        "Epique": {
+          "targetMean": 8,
+          "softStart": 8,
+          "softStep": 0.3,
+          "hardPity": 10,
+          "base": 0.0337267
+        },
+        "Rare": {
+          "targetMean": 2.2,
+          "softStart": 2,
+          "softStep": 0.2,
+          "hardPity": 4,
+          "base": 0.34040416
+        }
+      }
+    },
+    {
+      "id": "crate_sarbacane",
+      "name": "Caisse de la Sarbacane",
+      "shortName": "Sarbacane",
+      "description": "Un skin de sarbacane garanti.",
+      "kind": "weapon",
+      "color": [
+        18,
+        58,
+        36
+      ],
+      "maxPerPurchase": 10,
+      "pool": {
+        "Commun": [
+          "skin_blowgun_take"
+        ],
+        "Rare": [
+          "skin_blowgun_bambou"
+        ],
+        "Epique": [
+          "skin_blowgun_vipere"
+        ],
+        "Legendaire": [
+          "skin_blowgun_jade"
+        ],
+        "Mythique": [
+          "skin_blowgun_mukade"
+        ]
+      },
+      "pity": {
+        "Mythique": {
+          "targetMean": 300,
+          "softStart": 350,
+          "softStep": 0.015,
+          "hardPity": 420,
+          "base": 0.00104678
+        },
+        "Legendaire": {
+          "targetMean": 50,
+          "softStart": 58,
+          "softStep": 0.06,
+          "hardPity": 72,
+          "base": 0.00575182
+        },
+        "Epique": {
+          "targetMean": 8,
+          "softStart": 8,
+          "softStep": 0.3,
+          "hardPity": 10,
+          "base": 0.0337267
+        },
+        "Rare": {
+          "targetMean": 2.2,
+          "softStart": 2,
+          "softStep": 0.2,
+          "hardPity": 4,
+          "base": 0.34040416
+        }
+      }
+    },
+    {
+      "id": "crate_shuriken",
+      "name": "Caisse du Shuriken",
+      "shortName": "Shuriken",
+      "description": "Un skin de shuriken garanti.",
+      "kind": "weapon",
+      "color": [
+        26,
+        40,
+        64
+      ],
+      "maxPerPurchase": 10,
+      "pool": {
+        "Commun": [
+          "skin_shuriken_tetsu"
+        ],
+        "Rare": [
+          "skin_shuriken_hira",
+          "skin_shuriken_jade"
+        ],
+        "Epique": [
+          "skin_shuriken_fuma",
+          "skin_shuriken_ember"
+        ],
+        "Legendaire": [
+          "skin_shuriken_lotus"
+        ],
+        "Mythique": [
+          "skin_shuriken_eclipse"
+        ]
+      },
+      "pity": {
+        "Mythique": {
+          "targetMean": 300,
+          "softStart": 350,
+          "softStep": 0.015,
+          "hardPity": 420,
+          "base": 0.00104678
+        },
+        "Legendaire": {
+          "targetMean": 50,
+          "softStart": 58,
+          "softStep": 0.06,
+          "hardPity": 72,
+          "base": 0.00575182
+        },
+        "Epique": {
+          "targetMean": 8,
+          "softStart": 8,
+          "softStep": 0.3,
+          "hardPity": 10,
+          "base": 0.0337267
+        },
+        "Rare": {
+          "targetMean": 2.2,
+          "softStart": 2,
+          "softStep": 0.2,
+          "hardPity": 4,
+          "base": 0.34040416
+        }
+      }
+    },
+    {
+      "id": "crate_titres",
+      "name": "Caisse des Titres",
+      "shortName": "Titres",
+      "description": "Un titre garanti, affiché sous ton pseudo.",
+      "kind": "title",
+      "color": [
+        96,
+        70,
+        18
+      ],
+      "maxPerPurchase": 10,
+      "pool": {
+        "Commun": [
+          "title_ashigaru",
+          "title_kohai",
+          "title_vagabond"
+        ],
+        "Rare": [
+          "title_kenshi",
+          "title_shinobi",
+          "title_yojimbo"
+        ],
+        "Epique": [
+          "title_hatamoto",
+          "title_kage",
+          "title_tengu"
+        ],
+        "Legendaire": [
+          "title_daimyo",
+          "title_kensei",
+          "title_oni_gari"
+        ],
+        "Mythique": [
+          "title_shogun",
+          "title_kami",
+          "title_ryu"
+        ]
+      },
+      "pity": {
+        "Mythique": {
+          "targetMean": 300,
+          "softStart": 350,
+          "softStep": 0.015,
+          "hardPity": 420,
+          "base": 0.00104678
+        },
+        "Legendaire": {
+          "targetMean": 50,
+          "softStart": 58,
+          "softStep": 0.06,
+          "hardPity": 72,
+          "base": 0.00575182
+        },
+        "Epique": {
+          "targetMean": 8,
+          "softStart": 8,
+          "softStep": 0.3,
+          "hardPity": 10,
+          "base": 0.0337267
+        },
+        "Rare": {
+          "targetMean": 2.2,
+          "softStart": 2,
+          "softStep": 0.2,
+          "hardPity": 4,
+          "base": 0.34040416
+        }
+      }
+    },
+    {
+      "id": "crate_effets",
+      "name": "Caisse des Effets",
+      "shortName": "Effets",
+      "description": "Un effet de particules garanti autour de ton personnage.",
+      "kind": "effect",
+      "color": [
+        16,
+        62,
+        70
+      ],
+      "maxPerPurchase": 10,
+      "pool": {
+        "Commun": [
+          "effect_poussiere",
+          "effect_lucioles"
+        ],
+        "Rare": [
+          "effect_rosee",
+          "effect_brume"
+        ],
+        "Epique": [
+          "effect_kitsunebi",
+          "effect_momiji"
+        ],
+        "Legendaire": [
+          "effect_hinotama",
+          "effect_yuki"
+        ],
+        "Mythique": [
+          "effect_ryujin"
+        ]
+      },
+      "pity": {
+        "Mythique": {
+          "targetMean": 300,
+          "softStart": 350,
+          "softStep": 0.015,
+          "hardPity": 420,
+          "base": 0.00104678
+        },
+        "Legendaire": {
+          "targetMean": 50,
+          "softStart": 58,
+          "softStep": 0.06,
+          "hardPity": 72,
+          "base": 0.00575182
+        },
+        "Epique": {
+          "targetMean": 8,
+          "softStart": 8,
+          "softStep": 0.3,
+          "hardPity": 10,
+          "base": 0.0337267
+        },
+        "Rare": {
+          "targetMean": 2.2,
+          "softStart": 2,
+          "softStep": 0.2,
+          "hardPity": 4,
+          "base": 0.34040416
+        }
+      }
+    }
+  ],
+  "weaponOf": {
+    "skin_katana_": "katana",
+    "skin_fan_": "eventail",
+    "skin_shuriken_": "shuriken",
+    "skin_blowgun_": "sarbacane"
+  }
+}
