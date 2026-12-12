@@ -17,6 +17,18 @@
 - **Colin, 2026-12-06 (D-032)** : commandes admin d'ambiance dans le chat (`/heure 22`, `/meteo pluie|clair|auto`, `/lune rouge|normale|auto`, `/env`), pour tous les serveurs pendant 1 h. **Hugo** : ajoute ton UserId dans `EnvironmentConfig.Admin.UserIds` pour les utiliser.
 - **Colin, 2026-12-06 (D-031)** : les chiffres de dégâts suivent la classe de l'attaquant (attribut `ClassId` sur `KS_DamagePop`). **Hugo** : 3 petites lignes dans tes menus (accent de classe sur l'enso de `ClassPickerController` et de `HudController`, `UIScale` 0,88 sur `KS_Hud`).
 - **Colin, 2026-12-06 (D-030)** : avec une classe choisie, le joueur est combattant (équipe `Training`) partout dans le lobby, pas seulement dans les salles (`CombatConfig.Training.CombatEverywhere`). **Hugo** : `KS_Hud` et le menu de partie restent visibles pendant ce combat de lobby ; la souris des menus est gérée par `Combat/MenuMouseController` (il suffit d'un bouton `Modal` visible dans le menu).
+- **Colin (IA), 2026-12-12 (OUTFIT-002, D-049)** : bras FPS habillés par la tenue équipée (`FirstPersonController.buildOutfitArm`,
+  `FirstPersonConfig.OutfitArms`) ; touche H / croix bas = masquer arme, bras et barre de compétences (`SetViewHidden`, attribut joueur
+  `KS_ViewHidden`). **Hugo** : une ligne changée dans `UI/HudController` (rappel de la touche). Copies dans `ServerStorage/_Backup_D048/*_OUTFIT002`.
+- **Colin (IA), 2026-12-12 (OUTFIT-001, D-048, accord de Colin pour les dossiers de Hugo)** : tenues complètes + boutique du PNJ Kimono (place v230, non publiée).
+  **Hugo, à relire** : `ItemConfig` (type `Outfit`, `Slots.Outfit<Classe>`, `SlotOf`, `ItemForProduct`, `RarityColors` / `RarityGradients`, rareté Divin),
+  `DataService` (**profil v4**, migration [3] = `receipts`), `PlayerDataTypes`, `InventoryService` (emplacement par `SlotOf`), `ShopService`
+  (tenues en pièces près du PNJ, `RequestOutfitRobux`, **seul `ProcessReceipt`**, `RunOn = "Any"`), `InventoryController` (sections Tenues, couleurs
+  depuis `ItemConfig`), `ViewportPreview` (`OutfitModel`, vue `figure`). Nouveaux : `UI/OutfitShopController`, `Shared/Config/OutfitShopConfig`,
+  `Shared/Util/CostumeFit` (pose partagée avec `Combat/CosmeticService`), `ServerStorage/MapTools/OutfitImporter`, `Interieur/PNJ_Kimono`.
+  Copies d'avant dans `ServerStorage/_Backup_D048`. Modèles Blender et IDs d'assets dans `assets/tenues` (`export/asset_ids.json`).
+  **Colin** : créer les 4 Developer Products Divin et mettre leurs ID dans `ItemConfig` (`productId`, 0 = achat refusé), puis publier tout le jeu
+  (profil v4). Pour une nouvelle tenue : `blender/build_outfits.py` (ou MCP Blender) → FBX + JSON → upload Open Cloud → `OutfitImporter`.
 - Place Studio : `82701005902580` (univers `10781226846`), Team Create actif, sauvegardée en version 212. **D-044** : effets de skin synchronisés aux animations (`SkinFxController.BurstOn` / `SetBoost` / `Colors`, champ `Burst` des clés de `FirstPersonController`). `ServerScriptService/ZZ_TestCoins` (100 000 pièces pour Hugo) est encore présent : **à supprimer avant de publier**.
 - Dépôt : `hugoBeltrame/Katana-Strike`, branche `main`, contient `CLAUDE.md` + `docs/`.
 

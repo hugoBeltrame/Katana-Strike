@@ -2,6 +2,10 @@
 
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
+## 2026-12-12
+- **Colin (IA)** · OUTFIT-002 (D-049) · En 1re personne, les bras montrent la tenue équipée (manches, brassards, protections) au lieu des bras de classe, pour les 4 classes ; touche H (manette : croix bas) pour masquer / remontrer l'arme, les bras et la barre de compétences (captures, vidéos), rappel dans le HUD. Testé en Studio : Éventail (Kitsune), Katana (Oni), Shuriken (Kunoichi), Sarbacane (Mamushi), retour aux bras de classe sans tenue, bascule H aller-retour, Output sans erreur. Place v231.
+- **Colin (IA)** · OUTFIT-001 (D-048) · 24 tenues complètes (6 par classe : Commun → Mythique en pièces, Divin en Robux) modélisées dans Blender (`assets/tenues`), importées dans `Assets/Costumes/<ItemId>` ; type `Outfit` dans `ItemConfig` avec un emplacement par classe ; PNJ « Kimono » derrière le Comptoir de `Maison_KIMONO` (ProximityPrompt « Parcourir les tenues ») ; boutique dédiée (onglets par classe, aperçus 3D sur mannequin, badge Divin nacré et or, Acheter / Équiper / Équipé) ; achat en pièces près du PNJ, achat Robux par Developer Product avec un `ProcessReceipt` unique et idempotent ; profil v4 (`receipts`) ; sections « Tenues » dans l'inventaire ; pose des costumes partagée (`Shared/Util/CostumeFit`). Testé en Studio : achat (500 pièces débitées), rachat refusé, refus sans fonds (« Il te manque 1900 pièces »), Divin refusé avec ID 0, équiper / retirer, tenue posée sur le personnage, conservée au respawn, changée au changement de classe (Éventail ↔ Katana), boutique et aperçus 3D, Output sans erreur. Place v230. Non publié.
+
 ## 2026-12-08
 - **Hugo (IA)** · COS-010 (D-044) · Les animations sont liées au skin : gerbes d'effets du skin aux moments forts des inspections et à l'impact des attaques, traînées aux couleurs du skin, aura renforcée pendant l'inspection, lueur ajoutée aux skins Communs et Rares. Testé en FPS (Homura, Lotus, Shirasaya), aucune erreur. Place v212.
 

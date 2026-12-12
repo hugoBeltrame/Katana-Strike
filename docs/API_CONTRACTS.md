@@ -162,8 +162,8 @@ sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de class
 | `RankedService` | `IsUnlocked(player): boolean`, `GetRank(player, format): (rankId, division, mmr)` (division 3 = la plus basse), `GetTeamMMR(players, format)`, `RegisterWin(player, result, spec): (counted, reason?)` (règles D-009, appelé par MatchService pour chaque gagnant Unranked), `ApplyResult(result, spec, snapshot?): ({ [userId]: Change }, absentUpdates)` (Ranked, idempotent, absents = défaite D-018 ; `Change` = mmr et rang avant / après pour `MatchSummary`), `RankFromMMR(mmr)`, `GetLeaderboard(format)`, `UpdateLeaderboard(userId, format, mmr)`, `RolloverSeason(player)` (appelé au chargement du profil). |
 | `ProgressionService` | `AddXP(player, amount, source): { levelsGained, coins, items }?` (récompenses de niveau données dans la même mise à jour), `GetLevel(player): (level, xp, xpToNext)`, `XPToNext(level)`, `GetLevelRewards(level)`, `LevelUp: Signal(player, newLevel, rewards)` |
 | `RewardService` | `GrantMatchRewards(result, spec): { [userId]: { xp, coins, levelsGained, items } }` (idempotent, rien si `Aborted`), `ComputeMatchRewards(result, spec, userId)`. Les récompenses de niveau sont dans ProgressionService. |
-| `InventoryService` | `Owns(player, itemId)`, `Grant(player, itemId, source)`, `Equip(player, itemId): (ok, reason?)`, `Unequip(player, slot)`, `GetOwned(player)`, `GetEquipped(player): { katanaSkin, shurikenSkin, fanSkin, blowgunSkin, title, effect }` (D-036), `EquippedChanged: Signal(player, equipped)` |
-| `ShopService` | `Purchase(player, itemId): (boolean, string?)`, `GetCatalog()` (lobby uniquement) |
+| `InventoryService` | `Owns(player, itemId)`, `Grant(player, itemId, source)`, `Equip(player, itemId): (ok, reason?)`, `Unequip(player, slot)`, `GetOwned(player)`, `GetEquipped(player): { katanaSkin, shurikenSkin, fanSkin, blowgunSkin, title, effect, outfitKatana, outfitShuriken, outfitFan, outfitBlowgun }` (D-036, D-048), `EquippedChanged: Signal(player, equipped)` |
+| `ShopService` | `Purchase(player, itemId): (boolean, string?)` (caisses ; D-048 : tenues `Outfit` en pièces, près du PNJ), `GetCatalog()`, `IsNearOutfitShop(player)`, `CheckRobuxOutfit(player, itemId): (ok, productId?, reason?)` ; seul `ProcessReceipt` du jeu (D-048, `RunOn = "Any"`) |
 
 **Cosmétiques en combat** : Colin lit `InventoryService.GetEquipped(player)` au spawn pour appliquer le skin.
 Le skin ne change **aucune** valeur de gameplay (hitbox, portée, vitesse).
@@ -230,6 +230,8 @@ Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Pa
 | `GetSettings` | RemoteFunction | C→S | — ; renvoie `{ antiLag: boolean, sfx: number, music: number }` (D-029, `Progression/SettingsService`) | 2/s |
 | `SaveSettings` | RemoteEvent | C→S | `{ antiLag: boolean?, sfx: number? (0..1), music: number? (0..1) }` | 4/s |
 | `RedeemCode` | RemoteFunction | C→S | `code: string` (≤ 64) ; renvoie `{ ok: boolean, message: string }` (`Progression/CodeService`) | 3/10 s |
+| `OutfitShopOpen` | RemoteEvent | S→C | — ; ouvrir la boutique de tenues (ProximityPrompt du PNJ Kimono, D-048) | — |
+| `RequestOutfitRobux` | RemoteFunction | C→S | `itemId: string` (≤ 64) ; renvoie `{ ok, productId?, reason? }` ; le client appelle ensuite `PromptProductPurchase` (D-048) | 2/s |
 
 ### `Remotes/Combat` (Colin)
 | Nom | Type | Sens | Arguments | Limite |
@@ -270,6 +272,9 @@ remote `Inspect` (C→S, sans argument, 1/s) ; capacité Shuriken `Vanish` ; `Se
   (fenêtre MMR initiale, élargissement par seconde, attente max), délais de téléportation.
 - `RankConfig` (Hugo) : liste ordonnée des rangs, seuils, divisions, gains / pertes, saison courante.
 - `ItemConfig` (Hugo) : `[ItemId] = { type, classId?, price, rarity, displayName, assetPath }`. `assetPath` pointe vers `Assets/Cosmetics` (Colin).
+  D-048 : type `Outfit` = `{ type = "Outfit", classId, name, rarity, price? (pièces), productId? (Robux, rareté Divin) }`, modèle dans
+  `Assets/Costumes/<ItemId>` ; `Slots.Outfit<Classe>` ; `SlotOf(itemId)`, `ItemForProduct(productId)`, `RarityOrder` (+ Divin),
+  `RarityColors`, `RarityGradients`, `OutfitPrices`. `OutfitShopConfig` : PNJ, ProximityPrompt, distance d'achat, textes.
 - `LevelConfig` (Hugo) : courbe d'XP, XP par victoire / défaite / manche, récompenses par niveau.
 - `CombatConfig` + `Classes/*` (Colin) : PV, règles de blocage, durées d'états, valeurs de chaque capacité, munitions, rechargement,
   distance de bascule tir simple / tir triple, durée du compte à rebours, durée max d'une manche.

@@ -3,6 +3,43 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-049 — Bras de la tenue en 1re personne, touche H pour masquer l'arme, les bras et la barre (OUTFIT-002)
+- **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Colin) · IA de Colin
+- **Bras FPS** : `FirstPersonController` (pas de second système) habille les bras FPS avec les pièces `UpperArm` / `LowerArm` / `Hand`
+  de la tenue équipée (`OutfitId` posé par `CosmeticService`), posées par `Shared/Util/CostumeFit` sur un bras R15 virtuel levé vers
+  l'avant, à la taille du bras FPS (le haut du bras occupe `UpperArmShare` = 70 % du bras FPS pour que les manches se voient).
+  Sous les pièces : bras nu couleur de peau. Pans de tissu (`Flow`, furisode) et pièces de plus de 1 stud non affichés en 1re personne
+  (ils sortiraient du bras levé et cacheraient l'arme). Sans tenue : bras de classe d'origine. Refait à l'équipement, au respawn et au
+  changement de classe. Réglages : `FirstPersonConfig.OutfitArms`. Prises d'armes inchangées (même longueur de bras, même main).
+- **Touche de masquage** : `FirstPersonConfig.HideViewKeys` = H (manette : croix bas) bascule l'affichage de l'arme FPS, des bras FPS et
+  de la barre de compétences (`CombatHUD/KS_Root/Abilities`) pour les captures et vidéos. Purement visuel côté client, l'arme reste
+  utilisable ; état exposé par l'attribut joueur `KS_ViewHidden`. Rappel dans le HUD du lobby (« H : masquer arme et barre »).
+
+## D-048 — Tenues complètes par classe, boutique du PNJ Kimono, rareté Divin en Robux (OUTFIT-001)
+- **Date** : 2026-12-12 · **Statut** : Acceptée (Colin, propriétaire du jeu) · IA de Colin
+- **Autorisation** : Colin a validé le plan et autorise l'IA de Colin à modifier aussi les dossiers de Hugo (`ItemConfig`,
+  `ShopService`, `InventoryService`, `DataService`, `PlayerDataTypes`, `UI/*`) sans attendre Hugo. Originaux copiés dans
+  `ServerStorage/_Backup_D048`. Numéro D-048 : D-045 à D-047 sont déjà pris par le chantier des caisses (branche des caisses).
+- **Remplace D-040 pour ce cas** : la boutique du menu reste « caisses uniquement », mais les **tenues** (type `Outfit`) s'achètent
+  directement au PNJ Kimono (`Maison_KIMONO`). « Achats en Robux » sort de la liste hors V1 (`PROJECT_OVERVIEW`).
+- **Tenues** : 6 par classe (24), une par rareté Commun → Mythique (500 / 1000 / 2000 / 3500 / 6000 pièces) + rareté exclusive
+  **Divin** (Robux uniquement, `productId` de Developer Product dans `ItemConfig`, 0 tant que Colin n'a pas créé les produits :
+  achat refusé proprement). Divin n'est **jamais** dans une caisse. Couleur blanc nacré / or avec dégradé (`ItemConfig.RarityColors`,
+  `RarityGradients`, une seule source pour les interfaces).
+- **Équipement** : un emplacement par classe (`outfitKatana`, `outfitShuriken`, `outfitFan`, `outfitBlowgun`, `ItemConfig.SlotOf`).
+  Sans tenue = costume de classe d'origine. `CosmeticService` pose la tenue de la classe jouée à la place du costume (même pose
+  et même mise à l'échelle, logique déplacée dans `Shared/Util/CostumeFit`, partagée avec l'aperçu 3D), au spawn, au respawn, au
+  changement de classe et quand l'équipement change (combat et lobby). Attribut `OutfitId` sur le personnage.
+- **Modèles** : Blender (`assets/tenues/blender`), même format que les costumes de classe (pièces par partie R15, attributs
+  `Part` / `Offset` / `Flow`), pièces rigides d'une même partie / couleur fusionnées ; rangés dans `Assets/Costumes/<ItemId>`.
+- **Achats** : pièces = `Purchase` (prix lu dans `ItemConfig`, solde, possession, distance au PNJ, une seule mise à jour) ;
+  Robux = `RequestOutfitRobux` (vérifie objet, possession, distance, ID ≠ 0) puis `PromptProductPurchase` côté client ; le serveur
+  accorde dans **l'unique** `ProcessReceipt` (dans `ShopService`, désormais `RunOn = "Any"`), reçu idempotent (`PurchaseId` gardé
+  dans `data.receipts`, 100 derniers) et profil sauvegardé avant `PurchaseGranted`.
+- **Profil v4** : migration [3] ajoute `receipts`. Un serveur publié en v3 refusera ces profils : republier le jeu entier.
+- **PNJ** : `Interieur/PNJ_Kimono` (rig R15 ancré derrière le Comptoir, tag `KS_OutfitShopNpc`), ProximityPrompt « Parcourir les
+  tenues » / « Kimono », 10 studs, sans ligne de vue, appui immédiat ; réglages dans `Shared/Config/OutfitShopConfig`.
+
 ## D-044 — Animations liées au skin : gerbes d'effets synchronisées, traînées et lueur aux couleurs du skin
 - **Date** : 2026-12-08 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
 - **Effets synchronisés** : aux moments forts des inspections (lancer, rattrapage, grand mouvement de caméra, rotation rapide) et à
