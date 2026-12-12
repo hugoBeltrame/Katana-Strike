@@ -3,28 +3,6 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
-## D-050 — Arsenal : 96 armes (4 classes × 6 raretés × 4), Divin en Robux seulement (ARS-001)
-- **Date** : 2026-12-12 · **Statut** : Acceptée (Colin, propriétaire du jeu) · IA de Colin
-- **Demande** : 4 nouvelles armes par rareté et par classe (Samouraï / Katana, Ninja / Shuriken, Éventail, Sarbacane), raretés
-  Commun, Rare, Épique, Légendaire, Mythique et **Divin** = 96 armes, faites dans Blender, livrées **vague par vague** (une rareté
-  = 16 armes par vague, rendus et vidéo montrés à Colin avant la suivante).
-- **Cosmétique seulement** (choix de Colin) : aucune arme ne change une valeur de combat (dégâts, portée, cadence, munitions).
-  Le « multiplicateur » du Divin est purement visuel (auras, ornements célestes, lames lumineuses). Règle D-036 inchangée.
-- **Divin** : Robux uniquement, **399 R$** par arme (choix de Colin), via Developer Product et le `ProcessReceipt` unique de
-  `ShopService` (D-048, idempotent). **Jamais** dans une caisse ni dans un tirage : exclu des pools `CrateConfig` et vérifié par test.
-  Les 16 Developer Products ne sont créés qu'avec l'accord explicite de Colin (création irréversible).
-- **Autorisation** : Colin autorise l'IA de Colin à modifier aussi les dossiers de Hugo (`ItemConfig`, `CrateConfig`, `ShopService`,
-  `InventoryService`, `UI/*`) pour brancher l'arsenal, **à condition que chaque changement soit poussé sur GitHub** (docs, scripts
-  d'outillage, tables générées) pour que Hugo voie tout. Originaux copiés dans `ServerStorage/_Backup_D050` avant modification.
-- **Pipeline** : mêmes conventions que COS-004 (1 unité = 1 stud, origine = point de prise, arme vers +Y, os rigides, anims
-  Equip / Idle / Attack / Inspect à 30 i/s, position + rotation). Un maillage `Handle` par arme ; `PrepareWeaponSkin` crée la pièce
-  invisible `Handle` orientée comme l'arme par défaut de la classe (prise à deux mains de la Sarbacane = celle de l'arme par défaut).
-  Animations : pas d'import FBX dans Studio, JSON de poses (`extract.py` + `anim_json.py`) puis `assets/arsenal/studio/BuildWeaponSkinAnims.luau`
-  crée les `KeyframeSequence` (lues par `WeaponSkinAnimator`). Seuls les 16 modèles par vague passent par *Import 3D*.
-- **Rangement** : `assets/arsenal/<Classe>/<n_Rareté>/<ItemId>/` (FBX modèle + 4 FBX d'animation + aperçu) et
-  `assets/arsenal/vagueN_<rareté>/` (métadonnées, `.blend`, couleurs Studio, JSON d'animations, planche). Studio :
-  `Assets/Cosmetics/<ItemId>` et `Assets/Animations/WeaponSkins/<ItemId>`.
-
 ## D-049 — Bras de la tenue en 1re personne, touche H pour masquer l'arme, les bras et la barre (OUTFIT-002)
 - **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Colin) · IA de Colin
 - **Bras FPS** : `FirstPersonController` (pas de second système) habille les bras FPS avec les pièces `UpperArm` / `LowerArm` / `Hand`

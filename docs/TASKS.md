@@ -101,7 +101,6 @@
 | FPS-009 | Shuriken : projectiles 3D (rotation, traînée, impact) + nouveau modèle (Blender) | Hugo | haute | Terminé | P3 | FPS-008 |
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 | UI-011 | Menu « Choisissez votre voie » (4 classes), sauvegarde de la classe, réticules par classe | Hugo | haute | En vérification | P3 | FPS-014 |
-| ARS-001 | Arsenal : 96 armes (4 classes × 6 raretés × 4, Divin en Robux 399 R$, cosmétique seulement), vague par vague (D-050) | Colin (IA, accord de Colin pour les dossiers de Hugo) | haute | En cours | P5 | COS-004, CRATE-003, OUTFIT-001 |
 | OUTFIT-002 | Bras de la tenue en 1re personne + touche H pour masquer arme, bras et barre de compétences (D-049) | Colin (IA) | moyenne | En vérification | P5 | OUTFIT-001 |
 | OUTFIT-001 | Tenues complètes par classe (24, 6 raretés dont Divin en Robux), PNJ et boutique Kimono (D-048) | Colin (IA, accord de Colin pour les dossiers de Hugo) | haute | En vérification | P5 | CRATE-003 |
 | COS-010 | Animations liées au skin : gerbes synchronisées, traînées et lueur aux couleurs du skin (D-044) | Hugo (IA) | haute | En vérification | P8 | COS-009 |
@@ -489,17 +488,6 @@
 - **Testé** (Studio, place v231) : 4 classes avec tenue, sans tenue (bras de classe), bascule H aller-retour, Output propre.
   Captures `docs/screenshots/outfit002-*`.
 - **Reste** : avis de Colin sur la part manche / avant-bras (`UpperArmShare`) ; test manette.
-
-#### ARS-001 — Arsenal de 96 armes (D-050)
-- **Responsable** : Colin (IA) · **Statut** : En cours
-- **Vague 1 Commun (16)** : modélisée, animée, exportée (`assets/arsenal/*/1_Commun/`, `assets/arsenal/vague1_commun/`).
-  Samouraï : Bokken de Chêne, Uchigatana de Garnison, Nodachi du Conscrit, Naginata de Garde. Ninja : Kunai de Fer, Bo-Shuriken,
-  Senban de Forge, Tanto de Lancer. Éventail : Éventail de Washi, Uchiwa de Paille, Gunsen de Fer, Gunbai de Chêne. Sarbacane :
-  Roseau du Marais, Fût de Chêne, Tube de Fer, Sarbacane du Pêcheur. Vérifié dans Blender (rendus, vidéos d'animation).
-  **Reste** : import Studio (16 × *Import 3D* par Colin, puis `PrepareWeaponSkin` + `BuildWeaponSkinAnims` via le MCP).
-- **À venir** : vagues Rare, Épique, Légendaire, Mythique, Divin ; puis `ItemConfig` (96 entrées), pools des caisses sans Divin
-  (+ recalibrage des taux, simulation), section Robux Divin (399 R$, `ProcessReceipt`), tests en jeu (inventaire, équiper,
-  sauvegarde, combat avec chaque classe).
 
 #### OUTFIT-001 — Tenues complètes et boutique Kimono (D-048)
 - **Description** : 6 tenues complètes par classe (24), une par rareté (Commun → Mythique, en pièces) + rareté exclusive
