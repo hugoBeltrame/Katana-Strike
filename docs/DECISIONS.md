@@ -3,6 +3,19 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-050 — Version téléphone et retour immédiat au lobby (UI-022)
+- **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Retour au lobby** : nouveau Remote `Competitive/LeaveMatch` (C→S, sans argument, 2/s). Le bouton CONTINUER de l'écran de fin
+  (Espace, A, toucher) l'envoie : `MatchService` renvoie CE joueur au lobby tout de suite. Les joueurs qui n'ont rien touché
+  partent toujours après `GameConfig.Match.ReturnToLobbyDelaySec`. Contrats v1.11.
+- **Échelle des interfaces sur téléphone** : `UIKit` calcule l'échelle sur la zone utile du ScreenGui (sans la barre Roblox) avec
+  une référence de 1100×560 pour les écrans de moins de 500 px de haut (avant 900×500, les menus débordaient en bas).
+- **Tactile** : détection par `UserInputService.PreferredInput` (pas `TouchEnabled`). Les boutons de combat sont les cases du HUD
+  de `CombatUIController` (disposées en arc à gauche du bouton de saut), plus de boutons `ContextActionService`. Course
+  automatique quand le joystick dépasse `CombatConfig.Movement.AutoSprintStick` ; le serveur garde la main sur la vitesse (SetSprint).
+- **Conséquences** : PC et manette inchangés. Colin relit les changements de `Combat/` (CombatUIController, InputController,
+  ParkourController, CombatConfig).
+
 ## D-049 — Bras de la tenue en 1re personne, touche H pour masquer l'arme, les bras et la barre (OUTFIT-002)
 - **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Colin) · IA de Colin
 - **Bras FPS** : `FirstPersonController` (pas de second système) habille les bras FPS avec les pièces `UpperArm` / `LowerArm` / `Hand`
