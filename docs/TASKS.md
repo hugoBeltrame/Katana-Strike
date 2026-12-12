@@ -495,8 +495,10 @@
 - **Responsable** : Colin (IA) · **Priorité** : haute · **Statut** : En vérification · **Date** : 2026-12-12
 - **Testé** (Studio, 1 client, place v230) : achat en pièces (500 débitées), rachat refusé, refus sans fonds, refus loin du PNJ, Divin refusé
   (ID 0), équiper / retirer, tenue sur le personnage, au respawn et au changement de classe, boutique + aperçus 3D des 24 tenues, Output propre.
-- **Reste** : IDs des 4 Developer Products Divin (Colin), test d'un vrai achat Robux sur le jeu publié, publication (profil v4),
-  relecture de Hugo.
+- **Developer Products** : Amaterasu 3743718119, Tsukuyomi 3743718847, Inari 3743719334, Susanoo 3743719974 (399 R$) branchés et testés
+  (reçu simulé) ; place v234.
+- **Reste** : test d'un vrai achat Robux sur le jeu publié,
+  publication (profil v4), relecture de Hugo.
 - **Dossiers** : `Assets/Costumes/<ItemId>`, `Shared/Config/ItemConfig`, `Progression/ShopService`, `InventoryService`,
   `Core/DataService`, `Combat/CosmeticService`, `UI/*` (copies d'avant dans `ServerStorage/_Backup_D048`).
 
