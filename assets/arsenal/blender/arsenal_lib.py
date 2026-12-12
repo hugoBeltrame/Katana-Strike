@@ -373,3 +373,35 @@ def halo(key, center, r, axis="Y", rays=0, ray_key=None, ray_len=0.12):
         else:
             p = (center[0] + (r + ray_len / 2) * math.sin(a), center[1] + (r + ray_len / 2) * math.cos(a), center[2])
             box(ray_key or key, (0.015, ray_len, 0.015), loc=p, rot=(0, 0, -math.degrees(a)))
+
+
+def render_icon(path, size=512):
+    """Icône de l'arme courante (avant export), fond transparent, vue 3/4 orthographique."""
+    sc = bpy.context.scene
+    engines = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+    sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
+    sc.render.resolution_x = sc.render.resolution_y = size
+    sc.render.film_transparent = True
+    objs = [p[0] for p in PIECES]
+    mn, mx = _bounds(objs)
+    c = (mn + mx) / 2
+    span = max(mx - mn)
+    cam = bpy.data.objects.new("KS_cam", bpy.data.cameras.new("KS_cam"))
+    sc.collection.objects.link(cam)
+    cam.data.type = "ORTHO"
+    cam.data.ortho_scale = span * 1.1
+    cam.location = c + Vector((0.55, -0.6, 0.65)).normalized() * span * 3
+    cam.rotation_euler = (c - cam.location).to_track_quat("-Z", "Y").to_euler()
+    sc.camera = cam
+    lights = []
+    for d, e in (((1, -1, 2), 4.0), ((-2, 1, 1), 2.0)):
+        lo = bpy.data.objects.new("KS_sun", bpy.data.lights.new("KS_sun", "SUN"))
+        lo.data.energy = e
+        lo.rotation_euler = (-Vector(d)).to_track_quat("-Z", "Y").to_euler()
+        sc.collection.objects.link(lo)
+        lights.append(lo)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    for o in [cam] + lights:
+        bpy.data.objects.remove(o, do_unlink=True)

@@ -13,6 +13,7 @@ EXPORT = args[0] if len(args) > 0 else "/tmp/ks_arsenal"
 RARITIES = (args[1] if len(args) > 1 and args[1] else "Commun,Rare,Epique,Legendaire,Mythique,Divin").split(",")
 CLASSES = (args[2] if len(args) > 2 and args[2] else "katana,shuriken,fan,blowgun").split(",")
 IDS = set(args[3].split(",")) if len(args) > 3 and args[3] else None
+ICONS = args[4] if len(args) > 4 and args[4] else None  # dossier : rend aussi une icône 512 px par arme
 MODS = {"katana": weapons_katana, "shuriken": weapons_shuriken, "fan": weapons_fan, "blowgun": weapons_blowgun}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -24,6 +25,8 @@ for cls in CLASSES:
             continue
         L.reset()
         w["build"]()
+        if ICONS:
+            L.render_icon(os.path.join(ICONS, w["itemId"] + ".png"))
         meta = {k: v for k, v in w.items() if k != "build"}
         meta = L.export(meta, EXPORT)
         summary.append(f'{meta["itemId"]} [{meta["rarity"]}] {len(meta["pieces"])} pièces, {meta["tris"]} triangles, '
