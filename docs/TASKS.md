@@ -84,7 +84,7 @@
 | MAP-004 | Map principale japonaise (île-lobby, zones 1v1/2v2/3v3) | Colin | haute | En vérification | P7 | MAP-003, UI-004 |
 | MAP-005 | Refonte visuelle de la map : ambiance dynamique (jour/nuit, lune de sang, pluie), limites, grotte, eau | Colin | haute | En vérification | P7 | MAP-004 |
 | MAP-006 | Lobby explorable : temple principal = hub matchmaking, maisons ouvertes, temple d'entraînement, mannequins ragdoll | Colin | haute | En cours | P7 | MAP-005 |
-| BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
+| BAL-001 | Équilibrage des classes | Colin (1re passe : IA de Hugo) | moyenne | En vérification | P8 | INT-001 |
 | TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En attente | P8 | INT-001 |
 | TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
 | TEST-003 | Tests de sauvegarde et de déconnexion | Hugo | haute | À faire | P8 | DATA-002, INT-001 |
@@ -795,7 +795,8 @@
 
 #### BAL-001 — Équilibrage des classes
 - **Description** : ajuster `CombatConfig` et `Shared/Classes` après des matchs Katana vs Shuriken ; consigner chaque changement dans `CHANGELOG.md`.
-- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : À faire
+- **Responsable** : Colin · 1re passe faite par l'IA de Hugo à sa demande (2026-12-12) · **Priorité** : moyenne · **Statut** : En vérification (relecture Colin, puis matchs réels à plusieurs)
+- **1re passe (2026-12-12)** : calcul du temps pour tuer (100 PV). Avant : Katana 1,2 s au corps à corps ; Shuriken tir simple 1,4 s au corps et 0,4 s en 3 têtes jusqu'à 160 studs ; triple tir 1 s à bout portant ; Éventail 3,45 s ; Sarbacane ~2,8 s (tête + corps). Changements : Shuriken tir simple recharge 0,2 -> 0,28 s, tête 34 -> 26, vitesse 340 -> 300, portée 160 -> 120 ; triple tir 13 -> 11 par shuriken (tête 26 -> 20) ; le camouflage s'arrête quand on lance (`Vanish.BreakOnAttack = true`) ; Éventail onde 26 -> 34, recharge 1,15 -> 1,0 s (3 ondes, 2 s). Katana et Sarbacane inchangés. Vérifié sur mannequin (34 par onde, tirs simples refusés sous 0,28 s, 11 par shuriken du triple tir). Copies d'avant : `ServerStorage/_Backup_BAL001`.
 - **Dépendances** : INT-001
 - **Dossiers / fichiers** : `Shared/Config/CombatConfig`, `Shared/Classes`
 - **Validation** : aucune classe ne gagne plus de 60 % des duels sur une série de tests.
