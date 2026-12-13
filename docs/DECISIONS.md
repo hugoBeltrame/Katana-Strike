@@ -3,6 +3,17 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-060 — Économie lot 6 : offre du jour, passe de saison, pack de démarrage (AM-06)
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin dans les dossiers de Hugo. **À relire par Hugo** (ShopService, ProgressionService, MainMenuController).
+- **Offre du jour** : 4 objets tirés par le serveur avec la graine « jour UTC » (même offre pour tous, change à minuit UTC), dont 1 promo -30 %
+  de rareté Épique ou plus. Exception assumée à D-040 (pas de vente directe de skins) : seulement pour ces 4 objets du jour. Prix : `price` d'ItemConfig,
+  sinon `EconomyConfig.DailyOffer.PriceByRarity`. Jamais Divin, tenues ou titres. Un achat par objet et par jour ; un objet déjà possédé devient un exemplaire en plus (DIVIN-001).
+- **Passe de saison** : 20 paliers de 500 XP, saison = `RankConfig.SeasonId` (changer de saison remet le passe à zéro). Toute l'XP de `ProgressionService.AddXP`
+  remplit aussi le passe, dans la même mise à jour. Récompenses gratuites pour tous, premium si le passe est acheté (Developer Product, une saison).
+- **Pack de démarrage** : Developer Product, un seul par compte, jusqu'au niveau 10 : 2 500 pièces, 4 objets, 2 caisses.
+- **Robux** : un seul `ProcessReceipt` (ShopService) ; les produits du lot 6 sont reconnus par leur ID dans `EconomyConfig` avant `ItemConfig.ItemForProduct`.
+  Tant que l'ID vaut 0, le bouton affiche « Bientôt » et le serveur refuse.
+
 ## D-059 — Assistances et tableau des scores (UI-027)
 - **Décision** : une assistance revient à tout joueur, autre que le tueur et la victime, qui a infligé à la victime au moins 30 % de ses PV max pendant sa vie en cours (`CombatConfig.Assist.DamageShare`). Compté par `DamageService` (serveur), affiché dans le fil des éliminations et dans le tableau TAB. KD = K / max(1, M) (UI-028, remplace le KDA).
 - Le tableau des scores n'existe qu'en match (joueurs du match seulement, `Competitive/GetScoreboard`) ; la liste des joueurs Roblox est masquée pendant un match pour libérer TAB.
