@@ -132,6 +132,10 @@
 | SHOP-003 | Boutique en 4 catégories à icônes (Box d'armes, Skins Divin, Titres, Effets) avec aperçus 3D | Hugo (IA) | haute | En vérification | P7 | SHOP-002 |
 | UI-020 | Inventaire à onglets (Armes, Tenues, Effets, Titres, Caisses), état équipé lisible, rendu sans tout reconstruire | Hugo (IA) | haute | En vérification | P7 | UI-008, SHOP-002 |
 | ANIM-002 | Katana FPS : charge qui ne masque plus l'écran, 4 coups et frappe lourde refaits, garde-fou pour tous les skins | Hugo (IA, dossier de Colin à la demande de Hugo) | haute | En vérification (relecture Colin) | P7 | FPS-011, COMBAT-012 |
+| QUEST-UI | Menu des quêtes plus lisible et graphique : onglets Du jour / De la semaine / Succès avec pastille, cartes à pictogramme, grande barre « p / but », récompenses en pastilles (pièces, XP, titre), bouton RÉCUPÉRER qui pulse, temps restant | Colin (IA ; fichiers de Hugo, à relire par Hugo) | haute | En vérification | AM-03 | 2026-12-13 |
+| AM-08 | Lot 8 social : profil public enrichi, emotes et salut, clans (V1) | Colin (IA ; fichiers de Hugo) | moyenne | En cours | AM-07 | 2026-12-13 |
+| AM-07 | Lot 7 modes : partie privée entre amis, duel en chaîne au lobby, mode événement, tutoriel guidé | Colin (IA ; fichiers de Hugo) | haute | En cours | AM-06 | 2026-12-13 |
+| AM-06 | Lot 6 économie : offre du jour (rotation, -30 %), passe de saison (gratuit + premium Robux), packs de démarrage | Colin (IA ; fichiers de Hugo) | haute | En cours | AM-05 | 2026-12-13 |
 | AM-05 | Lot 5 technique : statistiques d'équilibrage par classe, analytique (économie, découverte, fins de match), conseil anti-lag si le jeu rame | Hugo (IA) | moyenne | En vérification (analytique visible seulement sur le jeu publié) | AM-04 | 2026-12-13 |
 | AM-04 | Lot 4 combat : direction des dégâts, marqueurs et sons de touche, écran de mort, MVP de fin de match | Hugo (IA) | haute | En vérification (à voir en vrai match) | AM-03 | 2026-12-13 |
 | AM-03 | Lot 3 : quêtes du jour et de la semaine, connexion 7 jours, succès + titres, bonus d'XP en groupe | Hugo (IA) | haute | En vérification (à tester en vrai match) | AM-02 | 2026-12-13 |
@@ -946,3 +950,8 @@ Date de toutes les tâches : 2026-12-05.
 - `Combat/TradeController` ne pose plus de ProximityPrompt sur les joueurs et ne crée plus `/echange` (code gardé derrière
   `TradeConfig.PlayerPrompt` / `ChatRequest`, false). `/echanges on|off` reste. Aucun changement serveur. Aucun fichier de Hugo touché.
 - Copies d'avant : `ServerStorage/_Backup_TRADE003` (TradeController, TradeConfig).
+
+#### QUEST-UI — Quêtes plus lisibles (Colin, IA, 2026-12-13)
+- **À relire par Hugo** : `UI/QuestsController` réécrit (même API : `Get`, `Changed`, nouveau `ShowTab(id)`), `Config/QuestConfig.Display`
+  (pictogramme et couleur par compteur ; `kills_<Classe>` prend le kanji et la couleur de `ClassPresentation`). Serveur inchangé.
+- Copies d'avant : `ServerStorage/_Backup_QUESTUI`. Capture : `katana-strike/captures/quest-ui-jour.jpg` sur le Mac de Colin (pas dans Git).
