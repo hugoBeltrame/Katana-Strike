@@ -132,6 +132,7 @@
 | SHOP-003 | Boutique en 4 catégories à icônes (Box d'armes, Skins Divin, Titres, Effets) avec aperçus 3D | Hugo (IA) | haute | En vérification | P7 | SHOP-002 |
 | UI-020 | Inventaire à onglets (Armes, Tenues, Effets, Titres, Caisses), état équipé lisible, rendu sans tout reconstruire | Hugo (IA) | haute | En vérification | P7 | UI-008, SHOP-002 |
 | ANIM-002 | Katana FPS : charge qui ne masque plus l'écran, 4 coups et frappe lourde refaits, garde-fou pour tous les skins | Hugo (IA, dossier de Colin à la demande de Hugo) | haute | En vérification (relecture Colin) | P7 | FPS-011, COMBAT-012 |
+| AM-03 | Lot 3 : quêtes du jour et de la semaine, connexion 7 jours, succès + titres, bonus d'XP en groupe | Hugo (IA) | haute | En vérification (à tester en vrai match) | AM-02 | 2026-12-13 |
 | AM-02 | Lot 2 confort : sensibilité, champ de vision, couleur du réticule, effets réduits, astuces au chargement | Hugo (IA ; fichiers Combat de Colin) | moyenne | En vérification (relecture Colin) | AM-01 | 2026-12-13 |
 | AM-01 | Lot 1 social : pastille Social, présence + Rejoindre un ami, Signaler, classement entre amis, historique des échanges | Hugo (IA) | haute | En vérification (Rejoindre à tester en jeu publié) | UI-028 | 2026-12-13 |
 | UI-028 | Recherche toujours visible dans « Échanger avec… », KD au lieu du KDA dans le tableau TAB, liste d'améliorations (docs/AMELIORATIONS.md) | Hugo (IA) | moyenne | En vérification | UI-027 | 2026-12-13 |

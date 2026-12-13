@@ -317,3 +317,11 @@ ou `{ state = "closed", reason }`), `TradeIncoming` (S→C, `{ fromUserId, name,
 - `Social/GetTradeLog` (C→S, Function, 4 / 5 s) : `() -> { { with, name?, gave, got, coinsGave, coinsGot, t } }`.
 - MemoryStore HashMap `KS_Presence` : `[userId] = { jobId, role, t }` (TTL 150 s). DataStore `KS_Reports`.
 - AM-02 : `Progression/SaveSettings` accepte aussi `sens, fov, crosshair, reduceFx` ; attributs joueur (client) `KS_FOV: number`, `KS_CrosshairColor: Color3`, `KS_ReducedEffects: boolean`.
+
+### Quêtes (AM-03)
+- `Progression/GetQuests` (Function) : `() -> { daily, weekly, dailyResetIn, weeklyResetIn, login = { streak, claimable, rewards }, achievements, partyBonus }`.
+- `Progression/ClaimQuest` (Function, 6 / 3 s) : `(kind: "daily"|"weekly"|"login", index?) -> (ok, message)`.
+- `Progression/QuestState` (Event S→C) : `(état, { completed = { text }, achievements = { name } }?)`.
+- `QuestService.Progress(player, { [stat] = n })` (serveur) ; stats : `kills, kills_<ClassId>, headshots, assists, matches, wins`.
+- `RewardService.MatchRewarded : Signal(player, { won, draw, mode, format, partyBonus })` ; résumé de fin de match : `partyBonus`.
+- Profil : `questData = { day, daily, week, weekly, life, ach, login }`.
