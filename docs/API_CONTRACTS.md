@@ -316,3 +316,4 @@ ou `{ state = "closed", reason }`), `TradeIncoming` (S→C, `{ fromUserId, name,
 - `Social/ReportPlayer` (C→S, Event, 2 / 10 s) : `(userId, reason: string ≤ 40, details: string ≤ 200)`.
 - `Social/GetTradeLog` (C→S, Function, 4 / 5 s) : `() -> { { with, name?, gave, got, coinsGave, coinsGot, t } }`.
 - MemoryStore HashMap `KS_Presence` : `[userId] = { jobId, role, t }` (TTL 150 s). DataStore `KS_Reports`.
+- AM-02 : `Progression/SaveSettings` accepte aussi `sens, fov, crosshair, reduceFx` ; attributs joueur (client) `KS_FOV: number`, `KS_CrosshairColor: Color3`, `KS_ReducedEffects: boolean`.
