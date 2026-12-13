@@ -133,9 +133,9 @@
 | UI-020 | Inventaire à onglets (Armes, Tenues, Effets, Titres, Caisses), état équipé lisible, rendu sans tout reconstruire | Hugo (IA) | haute | En vérification | P7 | UI-008, SHOP-002 |
 | ANIM-002 | Katana FPS : charge qui ne masque plus l'écran, 4 coups et frappe lourde refaits, garde-fou pour tous les skins | Hugo (IA, dossier de Colin à la demande de Hugo) | haute | En vérification (relecture Colin) | P7 | FPS-011, COMBAT-012 |
 | QUEST-UI | Menu des quêtes plus lisible et graphique : onglets Du jour / De la semaine / Succès avec pastille, cartes à pictogramme, grande barre « p / but », récompenses en pastilles (pièces, XP, titre), bouton RÉCUPÉRER qui pulse, temps restant | Colin (IA ; fichiers de Hugo, à relire par Hugo) | haute | En vérification | AM-03 | 2026-12-13 |
-| AM-08 | Lot 8 social : profil public enrichi, emotes et salut, clans (V1) | Colin (IA ; fichiers de Hugo) | moyenne | En cours | AM-07 | 2026-12-13 |
+| AM-08 | Lot 8 social : profil public enrichi, emotes et salut, clans (V1) | Colin (IA ; fichiers de Hugo, à relire par Hugo) | moyenne | En vérification (emotes vues par un 2e joueur à vérifier) | AM-07 | 2026-12-13 |
 | AM-07 | Lot 7 modes : partie privée entre amis, duel en chaîne au lobby, mode événement, tutoriel guidé | Colin (IA ; fichiers de Hugo, à relire par Hugo) | haute | En vérification (duel, partie privée et événement à tester à 2 joueurs) | AM-06 | 2026-12-13 |
-| AM-06 | Lot 6 économie : offre du jour (rotation, -30 %), passe de saison (gratuit + premium Robux), packs de démarrage | Colin (IA ; fichiers de Hugo, à relire par Hugo) | haute | En vérification (achats Robux : IDs à créer) | AM-05 | 2026-12-13 |
+| AM-06 | Lot 6 économie : offre du jour (rotation, -30 %), passe de saison (gratuit + premium Robux), packs de démarrage | Colin (IA ; fichiers de Hugo, à relire par Hugo) | haute | En vérification (IDs Robux en place, vrai achat à tester sur le jeu publié) | AM-05 | 2026-12-13 |
 | AM-05 | Lot 5 technique : statistiques d'équilibrage par classe, analytique (économie, découverte, fins de match), conseil anti-lag si le jeu rame | Hugo (IA) | moyenne | En vérification (analytique visible seulement sur le jeu publié) | AM-04 | 2026-12-13 |
 | AM-04 | Lot 4 combat : direction des dégâts, marqueurs et sons de touche, écran de mort, MVP de fin de match | Hugo (IA) | haute | En vérification (à voir en vrai match) | AM-03 | 2026-12-13 |
 | AM-03 | Lot 3 : quêtes du jour et de la semaine, connexion 7 jours, succès + titres, bonus d'XP en groupe | Hugo (IA) | haute | En vérification (à tester en vrai match) | AM-02 | 2026-12-13 |
@@ -959,8 +959,8 @@ Date de toutes les tâches : 2026-12-05.
 #### AM-06 — Lot 6 économie (Colin, IA, 2026-12-13, D-060)
 - **À relire par Hugo** : `Progression/ShopService` (bloc AM-06 + `processReceipt` reconnaît les produits du lot 6), `Progression/ProgressionService`
   (`AddXP` remplit aussi le passe), `UI/MainMenuController` (entrée « Offres »). Nouveaux : `Shared/Config/EconomyConfig`, `UI/OffersController`.
-- **Colin** : créer 2 Developer Products et mettre leurs ID dans `EconomyConfig` : `SeasonPass.PremiumProductId` (passe premium, ~399 R$)
-  et `StarterPack.ProductId` (pack de démarrage, ~99 R$). Mettre à jour les textes `PremiumPriceText` / `PriceText` si le prix change.
+- **Fait (2026-12-13)** : Colin a créé les 2 Developer Products ; ID dans `EconomyConfig` : `SeasonPass.PremiumProductId = 3744997536`
+  (« Passe de saison premium », 399 R$) et `StarterPack.ProductId = 3744997740` (« Pack de démarrage », 99 R$). Vérifié en Studio (place v327) : boutons en vente, bon productId renvoyé.
 - Copies d'avant : `ServerStorage/_Backup_AM06`.
 
 #### AM-07 — Lot 7 modes (Colin, IA, 2026-12-13, D-061)
@@ -971,3 +971,11 @@ Date de toutes les tâches : 2026-12-05.
 - Nouveaux : `Shared/Config/ModesConfig`, `UI/ModesController`, `UI/TutorialController`. Copies d'avant : `ServerStorage/_Backup_AM07`.
 - **À tester à 2 joueurs** (Studio : Test > Serveur et clients, 2) : duel complet (file, compte à rebours, dégâts seulement entre les 2, mort, champion, série) ;
   partie privée (groupe de 2, carte et manches, fin sans gain) ; événement (`KS_ForceEvent = "all_ninja"` sur ServerScriptService puis un match Unranked).
+
+#### AM-08 — Lot 8 social (Colin, IA, 2026-12-13, D-062)
+- **À relire par Hugo** : `Config/ItemConfig` (5 emotes), `Config/EconomyConfig` (emotes dans l'offre du jour et 3 paliers premium), `Competitive/MatchService`
+  (`matchHistory`, `ClanService.AddWin`), `Core/ProfileSyncService`, `Social/FriendService` (carte enrichie), `UI/SocialController` (profil d'un ami),
+  `UI/ProfileController` (section PROFIL + DERNIERS MATCHS), `UI/MainMenuController` (entrée « Clan »).
+- **Colin (tes dossiers)** : `Combat/OverheadController` (`[TAG]` devant le pseudo).
+- Nouveaux : `Shared/Config/SocialConfig`, `Social/EmoteService`, `Social/ClanService`, `UI/EmoteController`, `UI/ClanController`. Copies d'avant : `ServerStorage/_Backup_AM08`.
+- À tester à 2 joueurs : l'autre joueur voit l'emote (animation + bulle) et le tag `[TAG]` ; rejoindre le clan d'un autre ; victoire en match comptée pour le clan.

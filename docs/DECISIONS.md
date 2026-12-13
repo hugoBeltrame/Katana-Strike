@@ -3,6 +3,16 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-062 — Social lot 8 : profil enrichi, emotes, clans V1 (AM-08)
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (ItemConfig, MatchService, ProfileSyncService, FriendService, SocialController, ProfileController, MainMenuController).
+- **Profil** : 10 derniers matchs gardés dans le profil (`matchHistory`, écrit dans la même mise à jour que les statistiques), meilleur rang de saison calculé
+  (rang max de la saison en cours et de `season.history`), skin équipé de la classe favorite, clan. Visible sur « Mon profil » et sur le profil d'un ami.
+- **Emotes** : nouveau type d'objet `Emote` (gratuites : Salut, Défi ; à gagner : Applaudir, Rire, Danse du vainqueur via l'offre du jour et le passe premium).
+  Animations R15 par défaut de Roblox (pas d'upload). Le serveur vérifie et joue l'animation ; interdit pendant un combat de match ou un duel. Touche B (roue).
+- **Clans V1** : création payante (2 000 pièces), tag unique 2 à 4 lettres / chiffres, nom filtré par Roblox (TextService), 20 membres max, clan ouvert (on rejoint avec le tag).
+  Fiches dans un DataStore à part (`KS_Clans`, UpdateAsync) — exception assumée au « seul DataService » comme `KS_Reports` / `KS_Balance` : ce ne sont pas des profils.
+  Classement = victoires en match des membres. Pas encore : exclure un membre, inviter, renommer, chat de clan.
+
 ## D-061 — Modes lot 7 : partie privée, duel en chaîne, événement du week-end, tutoriel (AM-07)
 - **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (MatchmakingService, MatchService, QuestService, MainMenuController).
 - **Partie privée** : lancée par le chef d'un groupe (2 à 6 joueurs), carte et manches gagnantes au choix, équipes alternées. Même chemin qu'un match trouvé
