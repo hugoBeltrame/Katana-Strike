@@ -3,6 +3,14 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-054 — Rachat d'objets possédés et Divin au forgeron (DIVIN-001)
+- **Date** : 2026-12-13 · **Statut** : Proposée (demande de Colin, appliquée) · IA de Colin. **Hugo doit valider** (ses fichiers, données joueur).
+- Un objet possédé (arme ou tenue) peut être racheté. Le premier achat met `inventory.owned[itemId] = true` (inchangé) ; chaque achat
+  suivant fait `inventory.copies[itemId] += 1` (nombre d'exemplaires EN PLUS). Champ nouveau, absent = 0 : pas de changement de version.
+  Prévu pour un futur système d'échange (pas encore fait). Les doublons de caisse restent remboursés en pièces (inchangé).
+- Le client avertit toujours avant un rachat (`ShopController.ConfirmRebuy`). Le serveur décide (refus retirés dans `ShopService`).
+- Le forgeron vend les armes Divin (Robux) dans sa vitrine, par `ShopController.BuyDivine` (même Remote `RequestWeaponRobux`).
+
 ## D-053 — Koï attaquables (KOI-002)
 - **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (pièces données hors match).
 - Les koï passent par `DestructibleService` (pas de nouveau système de dégâts) : chaque koï a une cible serveur invisible
