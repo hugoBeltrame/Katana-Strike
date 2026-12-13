@@ -3,6 +3,14 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-063 — Corrections FIX-10 : classe respectée, mort, menus, clans et modes retirés, défi 1v1
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo. **À relire par Colin** (fichiers de Colin touchés, voir HANDOFF).
+- Plus d'événement du week-end ni de classe imposée : chaque joueur joue la classe choisie.
+- À la mort, le corps tombe en ragdoll (serveur), sans collision avec les vivants ; caméra sur un allié vivant, sinon au-dessus du corps.
+- Retirés : page Modes, duel en chaîne et son arène, tutoriel, **clans** (données gardées mais plus lues ; remplace la partie clans de D-062).
+- Menus : Boutique = offre du jour, pack de départ, caisses, skins, titres, effets ; « Passe de combat » = passe + quêtes.
+- Défi 1v1 entre amis présents sur le même serveur, par le chemin de la partie privée (aucune récompense ni MMR).
+
 ## D-062 — Social lot 8 : profil enrichi, emotes, clans V1 (AM-08)
 - **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (ItemConfig, MatchService, ProfileSyncService, FriendService, SocialController, ProfileController, MainMenuController).
 - **Profil** : 10 derniers matchs gardés dans le profil (`matchHistory`, écrit dans la même mise à jour que les statistiques), meilleur rang de saison calculé

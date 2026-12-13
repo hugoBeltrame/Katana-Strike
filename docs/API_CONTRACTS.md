@@ -361,3 +361,13 @@ ou `{ state = "closed", reason }`), `TradeIncoming` (S→C, `{ fromUserId, name,
   `Social/EmotePlayed` (S→C, à tous) : `{ userId, emote }` ; `Social/GetEmotes` (Function) : `() -> { [emoteId] = true }`. Joué par le serveur (Animator), jamais pendant un combat de match ni un duel.
 - Clans : `Social/ClanAction` (Function, 4 / 10 s) : `(action: "state"|"create"|"join"|"leave"|"info", a?, b?) -> { ok, reason?, state = { clan = { tag, name, wins, members = { { userId, name, owner } }, max }?, board = { { rank, tag, wins } }, cost } , info? }`.
   `create(nom, tag)`, `join(tag)`, `info(tag)`. DataStore `KS_Clans` (+ `_Studio`), OrderedDataStore `KS_ClanBoard`. `ClanService.AddWin(player)` (MatchService, victoire en match). Attribut joueur `KS_ClanTag` (étiquette `[TAG]` au-dessus du pseudo).
+
+### Corrections FIX-10 (D-063, v1.22)
+- **Supprimé** : pages `Modes`, `Offers`, `Quests`, `Clan` du menu ; remotes `Combat/TutorialAction`, `Social/ClanAction` ; `Combat/DuelService` ; `Social/ClanService` ; `SocialConfig.Clans` ;
+  champ `clan` de `Core/ProfileUpdated` et `Social/FriendProfile` ; attribut joueur `KS_ClanTag` ; `tutorialDone` ; `spec.forceClass`. `ModesConfig` ne garde que `Private`.
+- **Menu** : page `Pass` (« Passe de combat ») avec cadres `PassHost` et `QuestHost` ; `UI/QuestsController` dessine dans `QuestHost`.
+- **UI/OffersController** : `Mount(frame, "offer"|"starter")`, `OnState(fn)`, `FeaturedItem("daily"|"starter") -> itemId?`, `Open(which)`.
+- **Combat/CorpseService** (serveur) : ragdoll du corps à `DamageService.Died` ; groupe de collision `KS_Corpse` ; attribut du personnage `KS_Corpse`.
+- **Défi 1v1** : `Social/FriendAction` accepte aussi `"Duel"`, `"DuelAccept"`, `"DuelDecline"` (userId = défié, puis challenger) ; `Social/DuelInvite` (S→C) : `(fromUserId, fromName, expiresInSec)`.
+  `MatchmakingService.StartDuel(challenger, target) -> (ok, reason?)` (partie privée 1v1, `spec.private = true`, `spec.duel = true`).
+- **OverheadConfig** : `SizeStuds`, `CanvasPixels`, `HeadGap` (étiquette en studs) ; `SizePixels` n'est plus utilisé.
