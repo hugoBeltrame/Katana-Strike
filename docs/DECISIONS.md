@@ -3,6 +3,12 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-059 — Assistances et tableau des scores (UI-027)
+- **Décision** : une assistance revient à tout joueur, autre que le tueur et la victime, qui a infligé à la victime au moins 30 % de ses PV max pendant sa vie en cours (`CombatConfig.Assist.DamageShare`). Compté par `DamageService` (serveur), affiché dans le fil des éliminations et dans le tableau TAB. KDA = (K + A) / max(1, M).
+- Le tableau des scores n'existe qu'en match (joueurs du match seulement, `Competitive/GetScoreboard`) ; la liste des joueurs Roblox est masquée pendant un match pour libérer TAB.
+- Les invitations d'ami passent par un onglet **Mail** de Social.
+- **Pourquoi** : demande de Hugo.
+
 ## D-058 — Amis du jeu et onglet Social (UI-024)
 - **Décision** : les amis sont des amis *du jeu*, gardés dans le profil (`data.friends[tostring(userId)] = { name, level, since }`), indépendants des amis Roblox. Amitié réciproque : demande à un joueur présent sur le serveur, l'autre accepte, les deux profils sont écrits. Retirer un ami le retire des deux côtés (hors ligne : `DataService.QueuePatch`). Demandes en mémoire (60 s).
 - Le menu principal regroupe Amis, Profil et Échange dans un onglet **Social** pour alléger la colonne. Le bouton Échange ajouté par `Combat/TradeController` est masqué dans la colonne (nom `Item_Trade` gardé) et ouvert depuis Social.
