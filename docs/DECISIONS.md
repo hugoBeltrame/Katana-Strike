@@ -3,6 +3,17 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-061 — Modes lot 7 : partie privée, duel en chaîne, événement du week-end, tutoriel (AM-07)
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (MatchmakingService, MatchService, QuestService, MainMenuController).
+- **Partie privée** : lancée par le chef d'un groupe (2 à 6 joueurs), carte et manches gagnantes au choix, équipes alternées. Même chemin qu'un match trouvé
+  (ReserveServer, fiches MemoryStore, téléportation avec le seul matchId) mais `mode = "Private"` : **aucun** effet sur le profil (stats, MMR, Ranked, XP, pièces, quêtes)
+  pour éviter qu'on « farme » entre amis. En Studio, le match se joue sur le serveur de test (comme D-033).
+- **Duel en chaîne** : nouvelle arène au lobby (`Workspace/KS_DuelArena`, au nord du dojo d'entraînement), file d'attente, le gagnant reste champion.
+  Exception à D-056 : le PvP est permis entre les 2 duellistes **et seulement pendant leur combat** (`DuelService.AreOpponents` dans `DamageService.CanDamage`).
+  Défaite : élimination, sortie de l'arène, abandon, départ ; au bout de 90 s, le plus de PV gagne. Aucune récompense (série affichée seulement).
+- **Événement** : samedi et dimanche (UTC), un événement par semaine à tour de rôle ; en Unranked, tout le monde joue la classe imposée (Ninja, Samouraï, Éventail, Sarbacane).
+- **Tutoriel** : 6 étapes vérifiées par le client à partir de ce que le serveur envoie déjà ; le serveur note seulement « terminé » (pas de récompense, le client ne peut rien gagner).
+
 ## D-060 — Économie lot 6 : offre du jour, passe de saison, pack de démarrage (AM-06)
 - **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin dans les dossiers de Hugo. **À relire par Hugo** (ShopService, ProgressionService, MainMenuController).
 - **Offre du jour** : 4 objets tirés par le serveur avec la graine « jour UTC » (même offre pour tous, change à minuit UTC), dont 1 promo -30 %
