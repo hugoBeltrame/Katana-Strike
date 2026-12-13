@@ -330,3 +330,4 @@ ou `{ state = "closed", reason }`), `TradeIncoming` (S→C, `{ fromUserId, name,
 - `Competitive/HitFeedback` (S→C) : `{ kind = "taken", from: Vector3?, dmg, blocked }` à la victime ; `{ kind = "dealt", head, blocked, killed }` à l'attaquant (pas pour le poison).
 - `Competitive/DeathInfo` (S→C) : `{ killer = { name, userId, classId }?, weapon, head, killerHealth?, killerMaxHealth?, assists = { name } }`.
 - Résumé de fin de match : `mvp = { userId, name, teamId, kills, deaths, assists }`.
+- AM-05 : `RewardService.MatchRewarded` payload `+ classId, coins, stats` ; `AnalyticsGateway.Source/Sink/Custom/Onboarding` (serveur) ; DataStore `KS_Balance` : `jour_<n>` = `{ [classId] = { matches, wins, losses, draws, kills, deaths, assists, damage } }` ; attribut joueur `KS_AvgFps`.
