@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-12 · Version des contrats : **v1.12** (v1.11 + Competitive/Lineup, D-052). v1.11 (v1.10 + Competitive/LeaveMatch, D-050). v1.10 (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-12 · Version des contrats : **v1.13** (v1.12 + DestructibleService.HitEvent / Restore, D-053). v1.12 (v1.11 + Competitive/Lineup, D-052). v1.11 (v1.10 + Competitive/LeaveMatch, D-050). v1.10 (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -145,6 +145,8 @@ tester le combat sans matchmaking. Dans ce cas `MatchService` n'applique aucun r
 | `CombatService.IsCombatEnabled()`, `GetFighter(player)`, `SendEvent(payload, to?)`, `SendRoundEvent(payload)` | internes au combat (Colin) |
 | `DamageService.GetStats()` / `ResetStats()` | stats par userId, recopiées par RoundService dans `MatchResult.playerStats` |
 | Type `PlayerState` | dans `Shared/Types/GameTypes` |
+| `DestructibleService.HitEvent: RBXScriptSignal(model, amount, attacker: Player?, broken: boolean)` | chaque coup sur un objet `KS_Destructible` (D-053) |
+| `DestructibleService.Restore(model): boolean` | remet un objet cassé en état (utilisé par `KoiService`) |
 
 `CombatService` est appelé par **RoundService** uniquement (côté Hugo, personne n'appelle directement les services de combat,
 sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de classe dans le lobby).

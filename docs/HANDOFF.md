@@ -11,6 +11,8 @@
   `RequestWeaponRobux` accepte aussi les tenues Divin. Inventaire : onglets (`InventoryController.Open(tab, classId)`). Copies d'avant :
   `ServerStorage/_Backup_HUD002`, `_Backup_MAP012`, `_Backup_UI020`. Reste à tester : un vrai match à 2 joueurs pour la barre.
 
+- **Colin (IA), 2026-12-13 (KOI-002, D-053)** : koï attaquables. **Hugo** : `Combat/KoiService` donne 5 pièces par koï tué via `DataService.Update` (plafond 120 / min, `KoiConfig`). `DestructibleService` a `HitEvent` et `Restore`. Les cibles serveur sont dans `Workspace/KS_Koi`, les koï visibles dans `KS_KoiLocal` (client).
+
 ## Où en est le projet
 - **Phase 1 terminée** (organisation validée par Hugo). Contrats en **v1.2**.
 - **Fondations (P2) terminées** côté Hugo. **Multijoueur (P4) côté Hugo** : lobby, groupes, MMR caché et matchmaking faits ;

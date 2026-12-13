@@ -142,6 +142,7 @@
 | NPC-001 | PNJ forgeron dans `Maison_ARMES` : ProximityPrompt qui ouvre la page des armes Divin (achat existant côté serveur) | Colin (IA) | moyenne | En vérification | P7 | SHOP-003 |
 | MAP-016 | Courant visible de la cascade à la mer (Beams qui défilent, écume) | Colin (IA) | moyenne | En vérification | P7 | MAP-007 |
 | KOI-001 | Carpes koï Blender dans les 4 bassins de la place centrale (bassins creusés, nage côté client) | Colin (IA) | moyenne | En vérification | P7 | MAP-004 |
+| KOI-002 | Koï : dos vers le haut, plus de « points » dans les bassins, koï attaquables (mort, retour après 20 s, +5 pièces au tueur côté serveur) | Colin (IA) | haute | En vérification | P7 | KOI-001 |
 
 ---
 

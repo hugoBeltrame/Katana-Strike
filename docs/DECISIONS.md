@@ -3,6 +3,16 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-053 — Koï attaquables (KOI-002)
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (pièces données hors match).
+- Les koï passent par `DestructibleService` (pas de nouveau système de dégâts) : chaque koï a une cible serveur invisible
+  (`Workspace/KS_Koi`, Kind `Koi`). `DestructibleService` gagne `HitEvent` (BindableEvent `(model, amount, attacker, broken)`),
+  `Restore(model)` et une liste de types silencieux (pas de débris réseau pour `Koi`).
+- Le serveur déplace la cible à 15 Hz ; le client calcule le même trajet (`Assets/Koi/KoiSwim`, heure serveur) : aucun Remote ajouté.
+- Pièces : `Combat/KoiService` appelle seulement `DataService.Update` (API de Hugo), 5 pièces par koï, plafond 120 par minute
+  et par joueur (`KoiConfig`). L'attaquant vient du serveur (DestructibleService), jamais du client.
+- Les anciens koï de MAP-005 (`LobbyAmbienceController`, attribut `KoiPond`) ne sont plus posés dans les 4 bassins.
+
 ## D-052 — Titres au-dessus de la tête et écran d'avant-match (UI-023)
 - **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
 - **Titres** : même système (`OverheadService` / `OverheadController`, pas de doublon) ; le titre est dans un encart aux couleurs de
