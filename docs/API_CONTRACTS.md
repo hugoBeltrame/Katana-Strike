@@ -309,3 +309,10 @@ ou `{ state = "closed", reason }`), `TradeIncoming` (S→C, `{ fromUserId, name,
 - `Combat/KillFeed` : champ `assists = { { name, userId, team, classId } }`.
 - `RoundService.GetMatchEntries() -> ({ { userId, teamId } }?, score?)` ; `playerStats[userId].assists` en fin de match.
 - `Competitive/GetScoreboard` (C→S, Function, 8 / 2 s) : `() -> { score = { A, B }, myTeam, players = { { userId, name, teamId, classId, kills, deaths, assists, alive, connected } } } | nil` (nil hors match ou si le joueur n'est pas du match).
+
+### Social, lot 1 (AM-01)
+- `Social/FriendAction` accepte aussi `"Join"` (rejoindre un ami au lobby d'un autre serveur).
+- `Social/FriendState.friends[i]` : `+ wins, kills, online, joinable, inMatch`.
+- `Social/ReportPlayer` (C→S, Event, 2 / 10 s) : `(userId, reason: string ≤ 40, details: string ≤ 200)`.
+- `Social/GetTradeLog` (C→S, Function, 4 / 5 s) : `() -> { { with, name?, gave, got, coinsGave, coinsGot, t } }`.
+- MemoryStore HashMap `KS_Presence` : `[userId] = { jobId, role, t }` (TTL 150 s). DataStore `KS_Reports`.
