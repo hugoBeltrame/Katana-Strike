@@ -3,6 +3,18 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-055 — Système d'échange (TRADE-001)
+- **Date** : 2026-12-13 · **Statut** : Proposée (demande de Colin, appliquée) · IA de Colin. **Hugo doit valider** (données joueur, nouveaux champs).
+- Code dans les dossiers de Colin (`Combat/TradeService`, `Combat/TradeController`, `Config/TradeConfig`, `Remotes/Combat/Trade*`) car `Net`
+  (catégories) et `ServerMain` (ordre des dossiers) n'acceptent pas de nouveau dossier « Trade ». Si Hugo préfère un dossier à lui, il faut l'ajouter dans ces deux fichiers.
+- Échangeables : skins d'armes, tenues achetables, effets. Non : costumes de classe, titres, caisses. Robux (objet avec `productId`) seulement contre Robux ;
+  objets pièces contre objets pièces ou pièces. On peut donner son seul exemplaire (il est déséquipé).
+- Données : retire d'abord un exemplaire de `inventory.copies`, sinon `owned[itemId] = nil` ; recevoir un objet déjà possédé = `copies += 1`.
+  Nouveaux champs (absents = vides, pas de changement de version) : `data.tradeLog` (20 derniers : id, with, gave, got, coinsGave, coinsGot, t),
+  `data.settings.tradeRequests` (false = plus de demandes). Attribut joueur `KS_TradeRequests`.
+- Les deux profils sont modifiés l'un après l'autre sans pause ; si le second échoue, le premier est remis comme avant. Puis `ForceSave` des deux.
+- Indice d'équité : prix en pièces, sinon prix Robux lu chez Roblox, sinon valeur par rareté (`TradeConfig.RarityValue`). Purement informatif.
+
 ## D-054 — Rachat d'objets possédés et Divin au forgeron (DIVIN-001)
 - **Date** : 2026-12-13 · **Statut** : Proposée (demande de Colin, appliquée) · IA de Colin. **Hugo doit valider** (ses fichiers, données joueur).
 - Un objet possédé (arme ou tenue) peut être racheté. Le premier achat met `inventory.owned[itemId] = true` (inchangé) ; chaque achat

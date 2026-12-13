@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-12 · Version des contrats : **v1.13** (v1.12 + DestructibleService.HitEvent / Restore, D-053). v1.12 (v1.11 + Competitive/Lineup, D-052). v1.11 (v1.10 + Competitive/LeaveMatch, D-050). v1.10 (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-12 · Version des contrats : **v1.14** (v1.13 + Remotes Combat/Trade*, data.tradeLog, settings.tradeRequests, D-055). v1.13 (v1.12 + DestructibleService.HitEvent / Restore, D-053). v1.12 (v1.11 + Competitive/Lineup, D-052). v1.11 (v1.10 + Competitive/LeaveMatch, D-050). v1.10 (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -268,6 +268,12 @@ D-026 : remote `Slide` (C→S, `Vector3?` direction unitaire, 3/s) ; événement
 `DamageService.IsParrying(target, fromPosition): boolean` ; `MovementService.RequestSlide(player, dir?): number`.
 D-024 : `DashHit = { userId, victim?, pos }`, `Vanish = { userId, active, duration? }`, `Inspect = { userId, classId }` ;
 remote `Inspect` (C→S, sans argument, 1/s) ; capacité Shuriken `Vanish` ; `SetSprint` et `AirJump` acceptés aussi hors combat sur un serveur lobby.
+
+D-055 (échanges, serveur `Combat/TradeService`, client `Combat/TradeController`) : `TradeRequest` (C→S, `targetUserId`, 3 / 5 s),
+`TradeRespond` (C→S, `fromUserId, accept: boolean`, 5 / 5 s), `TradeAction` (C→S, `op: "add" | "remove" | "coins" | "ready" | "unready" | "cancel" | "askMore" | "setRequests"`,
+`arg: { itemId?, index?, amount?, version?, enabled? }`, 12/s ; `ready` exige `version` = version actuelle), `TradeState` (S→C, état complet vu par ce joueur
+ou `{ state = "closed", reason }`), `TradeIncoming` (S→C, `{ fromUserId, name, seconds }`), `TradeAsked` (S→C, `{ from, itemId?, itemName? }`),
+`TradeNotify` (S→C, `{ text, kind }`). Données : `data.tradeLog`, `data.settings.tradeRequests` (via `DataService.Update` seulement).
 
 ---
 
