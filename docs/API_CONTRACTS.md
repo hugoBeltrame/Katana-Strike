@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-13 · Version des contrats : **v1.16** (v1.15 + DamageService.Died(info), DestructibleService.Break, Remotes Combat/KillFeed, Combat/Barrel, Progression/Recycle, inventory.copies dans le profil public, D-057). v1.15 (v1.14 + RoundService.IsInActiveMatch, DamageService.CanDamage, D-056). v1.14 (v1.13 + Remotes Combat/Trade*, data.tradeLog, settings.tradeRequests, D-055). v1.13 (v1.12 + DestructibleService.HitEvent / Restore, D-053). v1.12 (v1.11 + Competitive/Lineup, D-052). v1.11 (v1.10 + Competitive/LeaveMatch, D-050). v1.10 (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-13 · Version des contrats : **v1.17** (v1.16 + Remotes Social/FriendAction, FriendState, FriendNotify, FriendProfile, data.friends, D-058). v1.16 (v1.15 + DamageService.Died(info), DestructibleService.Break, Remotes Combat/KillFeed, Combat/Barrel, Progression/Recycle, inventory.copies dans le profil public, D-057). v1.15 (v1.14 + RoundService.IsInActiveMatch, DamageService.CanDamage, D-056). v1.14 (v1.13 + Remotes Combat/Trade*, data.tradeLog, settings.tradeRequests, D-055). v1.13 (v1.12 + DestructibleService.HitEvent / Restore, D-053). v1.12 (v1.11 + Competitive/Lineup, D-052). v1.11 (v1.10 + Competitive/LeaveMatch, D-050). v1.10 (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -295,3 +295,10 @@ ou `{ state = "closed", reason }`), `TradeIncoming` (S→C, `{ fromUserId, name,
 - `LevelConfig` (Hugo) : courbe d'XP, XP par victoire / défaite / manche, récompenses par niveau.
 - `CombatConfig` + `Classes/*` (Colin) : PV, règles de blocage, durées d'états, valeurs de chaque capacité, munitions, rechargement,
   distance de bascule tir simple / tir triple, durée du compte à rebours, durée max d'une manche.
+
+### Social/Friend* (UI-024, D-058, v1.17)
+- `FriendAction` (C→S) : `(action: "Request" | "Accept" | "Decline" | "Cancel" | "Remove", userId)`, 6 / 5 s.
+- `FriendState` (S→C) : `{ friends = { { userId, name, level, here } }, incoming = { { userId, name } }, outgoing = { userId } }`.
+- `FriendNotify` (S→C) : `(texte, kind?)`.
+- `FriendProfile` (C→S, Function) : `(userId) -> { userId, name, level, here, title?, stats?, ranked?, rankedUnlocked?, lastClassId? }` (jamais le MMR caché ; stats seulement si le joueur est présent).
+- Profil : `data.friends` (ajouté aux anciens profils par `reconcile`). API serveur : `FriendService.AreFriends(a, b)`.

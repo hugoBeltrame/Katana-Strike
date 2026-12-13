@@ -3,6 +3,12 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-058 — Amis du jeu et onglet Social (UI-024)
+- **Décision** : les amis sont des amis *du jeu*, gardés dans le profil (`data.friends[tostring(userId)] = { name, level, since }`), indépendants des amis Roblox. Amitié réciproque : demande à un joueur présent sur le serveur, l'autre accepte, les deux profils sont écrits. Retirer un ami le retire des deux côtés (hors ligne : `DataService.QueuePatch`). Demandes en mémoire (60 s).
+- Le menu principal regroupe Amis, Profil et Échange dans un onglet **Social** pour alléger la colonne. Le bouton Échange ajouté par `Combat/TradeController` est masqué dans la colonne (nom `Item_Trade` gardé) et ouvert depuis Social.
+- Lobby seulement : point vert devant le pseudo des amis, membres du groupe en surbrillance à travers les murs (local, rien n'est répliqué).
+- **Pourquoi** : demande de Hugo (menus moins chargés, amis visibles). Les amis Roblox restent utilisés pour les invitations entre serveurs (SOC-003).
+
 ## D-057 — Kill feed, barils, doublons gardés, recyclage (FX-003)
 - **Date** : 2026-12-13 · **Statut** : Appliquée (demande de Hugo) · IA de Hugo. **Colin doit relire** (ses dossiers).
 - `DamageService.Died` passe un 3e argument `info` (source, head…) : `Died:Fire(victim, killer?, info)`. Les anciens abonnés l'ignorent.
