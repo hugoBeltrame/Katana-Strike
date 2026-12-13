@@ -4,7 +4,7 @@
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
 ## D-059 — Assistances et tableau des scores (UI-027)
-- **Décision** : une assistance revient à tout joueur, autre que le tueur et la victime, qui a infligé à la victime au moins 30 % de ses PV max pendant sa vie en cours (`CombatConfig.Assist.DamageShare`). Compté par `DamageService` (serveur), affiché dans le fil des éliminations et dans le tableau TAB. KDA = (K + A) / max(1, M).
+- **Décision** : une assistance revient à tout joueur, autre que le tueur et la victime, qui a infligé à la victime au moins 30 % de ses PV max pendant sa vie en cours (`CombatConfig.Assist.DamageShare`). Compté par `DamageService` (serveur), affiché dans le fil des éliminations et dans le tableau TAB. KD = K / max(1, M) (UI-028, remplace le KDA).
 - Le tableau des scores n'existe qu'en match (joueurs du match seulement, `Competitive/GetScoreboard`) ; la liste des joueurs Roblox est masquée pendant un match pour libérer TAB.
 - Les invitations d'ami passent par un onglet **Mail** de Social.
 - **Pourquoi** : demande de Hugo.
