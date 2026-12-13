@@ -325,3 +325,8 @@ ou `{ state = "closed", reason }`), `TradeIncoming` (S→C, `{ fromUserId, name,
 - `QuestService.Progress(player, { [stat] = n })` (serveur) ; stats : `kills, kills_<ClassId>, headshots, assists, matches, wins`.
 - `RewardService.MatchRewarded : Signal(player, { won, draw, mode, format, partyBonus })` ; résumé de fin de match : `partyBonus`.
 - Profil : `questData = { day, daily, week, weekly, life, ach, login }`.
+
+### Retours de combat (AM-04)
+- `Competitive/HitFeedback` (S→C) : `{ kind = "taken", from: Vector3?, dmg, blocked }` à la victime ; `{ kind = "dealt", head, blocked, killed }` à l'attaquant (pas pour le poison).
+- `Competitive/DeathInfo` (S→C) : `{ killer = { name, userId, classId }?, weapon, head, killerHealth?, killerMaxHealth?, assists = { name } }`.
+- Résumé de fin de match : `mvp = { userId, name, teamId, kills, deaths, assists }`.
