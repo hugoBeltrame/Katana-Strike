@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-12 · Version des contrats : **v1.15** (v1.14 + RoundService.IsInActiveMatch, DamageService.CanDamage, D-056). v1.14 (v1.13 + Remotes Combat/Trade*, data.tradeLog, settings.tradeRequests, D-055). v1.13 (v1.12 + DestructibleService.HitEvent / Restore, D-053). v1.12 (v1.11 + Competitive/Lineup, D-052). v1.11 (v1.10 + Competitive/LeaveMatch, D-050). v1.10 (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-13 · Version des contrats : **v1.16** (v1.15 + DamageService.Died(info), DestructibleService.Break, Remotes Combat/KillFeed, Combat/Barrel, Progression/Recycle, inventory.copies dans le profil public, D-057). v1.15 (v1.14 + RoundService.IsInActiveMatch, DamageService.CanDamage, D-056). v1.14 (v1.13 + Remotes Combat/Trade*, data.tradeLog, settings.tradeRequests, D-055). v1.13 (v1.12 + DestructibleService.HitEvent / Restore, D-053). v1.12 (v1.11 + Competitive/Lineup, D-052). v1.11 (v1.10 + Competitive/LeaveMatch, D-050). v1.10 (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -137,6 +137,11 @@ tester le combat sans matchmaking. Dans ce cas `MatchService` n'applique aucun r
 | `CombatService.DespawnFighter(player)` | |
 | `CombatService.SetCombatEnabled(enabled: boolean)` | gèle / dégèle les entrées (compte à rebours) |
 | `CombatService.FighterDied: Signal(victim: Player, killer: Player?)` | utilisé par RoundService |
+| `Combat/KillFeed` (S→C) | `{ killer = { name, userId, team, classId }?, victim = {…}, weapon, head, kind }` à chaque mort (FX-003) |
+| `Combat/Barrel` (S→C) | `{ kind = "Boom", pos, radius, by? }` à tous ; `{ kind = "Blast", pos, strength, up }` au joueur soufflé (FX-003) |
+| `Progression/Recycle` (C→S, Function, Hugo) | `(itemId) -> { ok, reason?, coins? }` recycle un exemplaire (FX-003, D-057) |
+| `DamageService.Died: Signal(victim: Player, killer: Player?, info)` | info = { source, head, … } (FX-003, D-057) ; utilisé par KillFeedService |
+| `DestructibleService.Break(model, attacker?, from?)` | casse tout de suite (barils en chaîne, D-057) |
 | `ClassService.GetClass(player): ClassId?` | |
 | `ClassService.SetClass(player, classId): (boolean, string?)` | refusé pendant une manche |
 | `ClassService.GetAvailableClasses(): { ClassId }` | lu par l'UI de sélection (Hugo) |

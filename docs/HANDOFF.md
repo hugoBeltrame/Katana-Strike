@@ -1,7 +1,9 @@
 # HANDOFF — Katana Strike
 
 > Résumé permanent pour reprendre le projet sans l'historique des conversations. À mettre à jour après chaque changement important.
-> Dernière mise à jour : 2026-12-12 par Hugo (IA)
+> Dernière mise à jour : 2026-12-13 par Hugo (IA)
+
+- **Hugo (IA), 2026-12-13 (FX-003, D-057)** : **Colin, à relire** (tes dossiers, à la demande de Hugo, copies `ServerStorage/_Backup_FX003`) : `Combat/DamageService` (`Died` passe `info`, source `Explosion`), `Combat/DestructibleService` (`Break`, les barils comptent les coups), `Config/TradeConfig` (titres échangeables, `base` refusé), nouveaux `Combat/BarrelService`, `Combat/KillFeedService`, `Combat/BarrelFxController`, `Combat/KillFeedController`, `Combat/HeadshotController`, `Config/BarrelConfig`, gabarit `MapTools/BarilExplosif`, barils dans `Maps/*/Breakables`, décor dans les dossiers `FX003_Decor` (Island et chaque arène ; outil `ServerStorage/_DecorTool`). Doublons gardés (`inventory.copies`) et recyclage (`Progression/Recycle`). Reste à vérifier sur le jeu publié : Espace en fin de match sur le serveur de match.
 
 - **Hugo (IA), 2026-12-12 (HUD-002, MAP-012, SHOP-003, UI-020)** : **Colin, à relire** (tes dossiers, avec l'accord de Hugo) :
   `Combat/CombatUIController` (resync toutes les 0,25 s en combat, `IsInCombat()`), `Combat/InputController` (ignore un

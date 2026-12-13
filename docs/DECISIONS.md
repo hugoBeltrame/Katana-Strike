@@ -3,6 +3,16 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-057 — Kill feed, barils, doublons gardés, recyclage (FX-003)
+- **Date** : 2026-12-13 · **Statut** : Appliquée (demande de Hugo) · IA de Hugo. **Colin doit relire** (ses dossiers).
+- `DamageService.Died` passe un 3e argument `info` (source, head…) : `Died:Fire(victim, killer?, info)`. Les anciens abonnés l'ignorent.
+- Nouvelle source de dégâts `Explosion`. Dégâts du baril sur son auteur : `attacker = nil`, `env = true` (pas de kill sur soi-même).
+- Barils = objets destructibles `Kind = "Barrel"`, `MaxHealth` = nombre de coups (`BarrelConfig.Hits`) : un coup vaut 1 quel que soit le dégât. `DestructibleService.Break(model, attacker?, from?)`.
+- Doublon de caisse : gardé dans `inventory.copies` (avant : remboursé). Le profil public envoie `inventory.copies`.
+- Recyclage serveur seulement (`Progression/Recycle`) : retire d'abord une copie, sinon l'objet (déséquipé). Peu de pièces, toujours bien moins qu'une caisse.
+- Titres échangeables (D-055 les excluait) ; un objet `base = true` n'est ni échangeable ni recyclable.
+- Fin de match : `LeaveMatch` accepté tant que le match est fini et que le joueur n'est pas déjà parti.
+
 ## D-056 — Lobby sans PvP, échange sans limite de distance (SAFE-001, TRADE-002)
 - **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À lire par Hugo** (contrat RoundService v1.15).
 - Un joueur ne peut blesser un autre joueur que si les deux font partie du match actif du serveur (`RoundService.IsInActiveMatch`).
