@@ -935,4 +935,4 @@ Date de toutes les tâches : 2026-12-05.
 #### TRADE-003 — Échange par le menu principal seulement (Colin, IA, 2026-12-13)
 - `Combat/TradeController` ne pose plus de ProximityPrompt sur les joueurs et ne crée plus `/echange` (code gardé derrière
   `TradeConfig.PlayerPrompt` / `ChatRequest`, false). `/echanges on|off` reste. Aucun changement serveur. Aucun fichier de Hugo touché.
-- Copies d'avant : `ServerStorage/_Backup_TRADE003` (TradeController, TradeService, TradeConfig).
+- Copies d'avant : `ServerStorage/_Backup_TRADE003` (TradeController, TradeConfig).
