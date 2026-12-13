@@ -147,6 +147,7 @@
 | TRADE-001 | Échanges entre joueurs : demande (T / `/echange`), offres objets + pièces, Robux contre Robux, double validation + compte à rebours 4 s, anti-arnaque (version, blocage 3 s), indice d'équité, transfert serveur + sauvegarde | Colin (IA) | haute | En vérification | P7 | DIVIN-001 |
 | TRADE-002 | Échange réparé (UserId négatifs des tests Studio refusés par `Net.T.userId`) ; bouton « Échange » dans le menu principal (liste des joueurs + recherche), carte de demande en bas à droite, plus de limite de distance | Colin (IA) | haute | En vérification | P7 | TRADE-001 |
 | SAFE-001 | Lobby sans PvP : dégâts joueur → joueur seulement entre joueurs du match actif (`DamageService.CanDamage`, `CombatConfig.PvP`) ; koï, destructibles, mannequins toujours attaquables | Colin (IA) | haute | En vérification | P3 | COMBAT-004 |
+| TRADE-003 | Échange demandé uniquement par le menu principal : invite « Échanger » (T) sur les joueurs et `/echange <nom>` retirées | Colin (IA) | haute | En vérification | P7 | TRADE-002 |
 
 ---
 
@@ -930,3 +931,8 @@ Date de toutes les tâches : 2026-12-05.
 - `RoundService.IsInActiveMatch(player)` (nouveau, contrats v1.15), utilisé par `DamageService.CanDamage`.
 - Copies d'avant : `ServerStorage/_Backup_TRADE002` (TradeController, TradeService, TradeConfig, DamageService, CombatConfig, RoundService, TrainingService).
 - Reste à tester : vrai coup (sabre / shuriken / onde) entre 2 joueurs au lobby à la main, demande via le menu sur le jeu publié (vrais UserId).
+
+#### TRADE-003 — Échange par le menu principal seulement (Colin, IA, 2026-12-13)
+- `Combat/TradeController` ne pose plus de ProximityPrompt sur les joueurs et ne crée plus `/echange` (code gardé derrière
+  `TradeConfig.PlayerPrompt` / `ChatRequest`, false). `/echanges on|off` reste. Aucun changement serveur. Aucun fichier de Hugo touché.
+- Copies d'avant : `ServerStorage/_Backup_TRADE003` (TradeController, TradeService, TradeConfig).

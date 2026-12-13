@@ -11,7 +11,10 @@
   utilisables sur le décor (koï, destructibles, mannequins). Dégât sans attaquant hors match : seulement si `info.env = true`.
   Réglages : `CombatConfig.PvP.LobbyAllowed` (futur mode duel) et `StudioLobbyAllowed` (tests), false par défaut.
 - Échange : la demande ne demande plus d'être près du joueur (`TradeConfig.RequestDistance = 0`), car elle se fait depuis le menu.
-  L'invite T à 10 studs reste. Les autres contrôles serveur restent (rate limit, cible, `tradeRequests`, pas en match).
+  Les autres contrôles serveur restent (rate limit, cible, `tradeRequests`, pas en match).
+- TRADE-003 (demande de Colin) : la demande d'échange se fait **uniquement** par le bouton « Échange » du menu principal.
+  Plus d'invite « Échanger » (touche T) sur les joueurs ni de commande `/echange <nom>` (`TradeConfig.PlayerPrompt` / `ChatRequest` = false ;
+  `/echanges on|off` reste). Le serveur ne dépend pas de l'invite (même Remote `TradeRequest`).
 - Les UserId de test Studio sont négatifs : un Remote qui reçoit un UserId ne doit pas exiger > 0 (`Net.T.userId()` le fait).
 
 ## D-055 — Système d'échange (TRADE-001)
