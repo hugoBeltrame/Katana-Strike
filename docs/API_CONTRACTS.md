@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-12 · Version des contrats : **v1.14** (v1.13 + Remotes Combat/Trade*, data.tradeLog, settings.tradeRequests, D-055). v1.13 (v1.12 + DestructibleService.HitEvent / Restore, D-053). v1.12 (v1.11 + Competitive/Lineup, D-052). v1.11 (v1.10 + Competitive/LeaveMatch, D-050). v1.10 (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-12 · Version des contrats : **v1.15** (v1.14 + RoundService.IsInActiveMatch, DamageService.CanDamage, D-056). v1.14 (v1.13 + Remotes Combat/Trade*, data.tradeLog, settings.tradeRequests, D-055). v1.13 (v1.12 + DestructibleService.HitEvent / Restore, D-053). v1.12 (v1.11 + Competitive/Lineup, D-052). v1.11 (v1.10 + Competitive/LeaveMatch, D-050). v1.10 (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -90,6 +90,7 @@ C'est le **point de contact principal** entre les deux périmètres.
 | `StartMatch(spec: MatchSpec): (boolean, string?)` | lance le match ; refuse si un match est déjà en cours |
 | `AbortMatch(reason: string)` | arrête proprement (serveur qui ferme, trop de joueurs absents) ; déclenche `MatchEnded` avec `reason = "Aborted"` |
 | `GetMatchState(): { phase: "Waiting" \| "Countdown" \| "Fighting" \| "RoundEnd" \| "Ended", round: number, score: {A: number, B: number}, countdown: number? }` | état courant |
+| `IsInActiveMatch(player): boolean` | D-056 : le joueur est dans le match en cours (non terminé) ; utilisé pour le PvP |
 | `GetAvailableMaps(): { string }` | cartes de `ServerStorage/Maps` utilisables ; MatchService choisit le `mapId` |
 | `RoundStarted: Signal(roundNumber: number)` | |
 | `RoundEnded: Signal(result: RoundResult)` | |
@@ -273,7 +274,8 @@ D-055 (échanges, serveur `Combat/TradeService`, client `Combat/TradeController`
 `TradeRespond` (C→S, `fromUserId, accept: boolean`, 5 / 5 s), `TradeAction` (C→S, `op: "add" | "remove" | "coins" | "ready" | "unready" | "cancel" | "askMore" | "setRequests"`,
 `arg: { itemId?, index?, amount?, version?, enabled? }`, 12/s ; `ready` exige `version` = version actuelle), `TradeState` (S→C, état complet vu par ce joueur
 ou `{ state = "closed", reason }`), `TradeIncoming` (S→C, `{ fromUserId, name, seconds }`), `TradeAsked` (S→C, `{ from, itemId?, itemName? }`),
-`TradeNotify` (S→C, `{ text, kind }`). Données : `data.tradeLog`, `data.settings.tradeRequests` (via `DataService.Update` seulement).
+`TradeNotify` (S→C, `{ text, kind }`). D-056 : `targetUserId` / `fromUserId` = entier non nul (négatif en test Studio), pas de limite de distance ;
+`TradeController.OpenPicker()` / `ClosePicker()` (liste des joueurs du menu). `DamageService.CanDamage(target, attacker?, info?): boolean` (PvP seulement en match actif). Données : `data.tradeLog`, `data.settings.tradeRequests` (via `DataService.Update` seulement).
 
 ---
 

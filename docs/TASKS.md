@@ -145,6 +145,8 @@
 | KOI-002 | Koï : dos vers le haut, plus de « points » dans les bassins, koï attaquables (mort, retour après 20 s, +5 pièces au tueur côté serveur) | Colin (IA) | haute | En vérification | P7 | KOI-001 |
 | DIVIN-001 | Forgeron : acheter les armes Divin (Robux) dans sa vitrine ; armes et tenues rachetables (exemplaire en plus pour un futur échange), avertissement avant | Colin (IA) | haute | En vérification | P7 | NPC-001, FX-002 |
 | TRADE-001 | Échanges entre joueurs : demande (T / `/echange`), offres objets + pièces, Robux contre Robux, double validation + compte à rebours 4 s, anti-arnaque (version, blocage 3 s), indice d'équité, transfert serveur + sauvegarde | Colin (IA) | haute | En vérification | P7 | DIVIN-001 |
+| TRADE-002 | Échange réparé (UserId négatifs des tests Studio refusés par `Net.T.userId`) ; bouton « Échange » dans le menu principal (liste des joueurs + recherche), carte de demande en bas à droite, plus de limite de distance | Colin (IA) | haute | En vérification | P7 | TRADE-001 |
+| SAFE-001 | Lobby sans PvP : dégâts joueur → joueur seulement entre joueurs du match actif (`DamageService.CanDamage`, `CombatConfig.PvP`) ; koï, destructibles, mannequins toujours attaquables | Colin (IA) | haute | En vérification | P3 | COMBAT-004 |
 
 ---
 
@@ -919,3 +921,12 @@ Date de toutes les tâches : 2026-12-05.
 #### FPS-010 — Animations définitives
 - **Description** : animations FPS et troisième personne définitives (repos, marche, course, sauts, attaques, parade, dash, esquive, tirs, recharge, inspection) d'après les vidéos de référence de Hugo ; publication depuis le compte de Colin.
 - **Statut** : En attente des vidéos de référence (en attendant, animations procédurales FPS améliorées le 2026-12-05 : coups alternés, lancers, recharge, effets de caméra, place v66)
+
+#### TRADE-002 / SAFE-001 — Échange réparé, bouton menu, lobby sans PvP (Colin, IA, 2026-12-13)
+- **À relire par Hugo** : aucun fichier de Hugo modifié. Le bouton « Échange » est ajouté **depuis** `Combat/TradeController` dans
+  `KS_Menus/Root/Hub/Column` (entrée `Item_Trade`, LayoutOrder 15) : si Hugo renomme `Root`, `Hub` ou `Column` de `UI/MainMenuController`,
+  le bouton n'apparaît plus (pas d'erreur). Il appelle `MainMenuController.SetVisible(false)` puis `TradeController.OpenPicker()`.
+- `TradeService` accepte les UserId négatifs (joueurs de test Studio) ; `Net` n'est pas modifié (`T.userId()` refuse toujours < 1).
+- `RoundService.IsInActiveMatch(player)` (nouveau, contrats v1.15), utilisé par `DamageService.CanDamage`.
+- Copies d'avant : `ServerStorage/_Backup_TRADE002` (TradeController, TradeService, TradeConfig, DamageService, CombatConfig, RoundService, TrainingService).
+- Reste à tester : vrai coup (sabre / shuriken / onde) entre 2 joueurs au lobby à la main, demande via le menu sur le jeu publié (vrais UserId).

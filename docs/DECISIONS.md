@@ -3,6 +3,17 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-056 — Lobby sans PvP, échange sans limite de distance (SAFE-001, TRADE-002)
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À lire par Hugo** (contrat RoundService v1.15).
+- Un joueur ne peut blesser un autre joueur que si les deux font partie du match actif du serveur (`RoundService.IsInActiveMatch`).
+  Le contrôle est à un seul endroit : `DamageService.CanDamage` (appelé par `ApplyDamage` et `ApplyPoison`). Le lobby (y compris le
+  « combat partout » de D-030 et le mode test Studio de D-024) devient une zone sans dégâts entre joueurs ; les compétences restent
+  utilisables sur le décor (koï, destructibles, mannequins). Dégât sans attaquant hors match : seulement si `info.env = true`.
+  Réglages : `CombatConfig.PvP.LobbyAllowed` (futur mode duel) et `StudioLobbyAllowed` (tests), false par défaut.
+- Échange : la demande ne demande plus d'être près du joueur (`TradeConfig.RequestDistance = 0`), car elle se fait depuis le menu.
+  L'invite T à 10 studs reste. Les autres contrôles serveur restent (rate limit, cible, `tradeRequests`, pas en match).
+- Les UserId de test Studio sont négatifs : un Remote qui reçoit un UserId ne doit pas exiger > 0 (`Net.T.userId()` le fait).
+
 ## D-055 — Système d'échange (TRADE-001)
 - **Date** : 2026-12-13 · **Statut** : Proposée (demande de Colin, appliquée) · IA de Colin. **Hugo doit valider** (données joueur, nouveaux champs).
 - Code dans les dossiers de Colin (`Combat/TradeService`, `Combat/TradeController`, `Config/TradeConfig`, `Remotes/Combat/Trade*`) car `Net`
