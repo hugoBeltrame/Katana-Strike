@@ -300,5 +300,5 @@ ou `{ state = "closed", reason }`), `TradeIncoming` (S→C, `{ fromUserId, name,
 - `FriendAction` (C→S) : `(action: "Request" | "Accept" | "Decline" | "Cancel" | "Remove", userId)`, 6 / 5 s.
 - `FriendState` (S→C) : `{ friends = { { userId, name, level, here } }, incoming = { { userId, name } }, outgoing = { userId } }`.
 - `FriendNotify` (S→C) : `(texte, kind?)`.
-- `FriendProfile` (C→S, Function) : `(userId) -> { userId, name, level, here, title?, stats?, ranked?, rankedUnlocked?, lastClassId? }` (jamais le MMR caché ; stats seulement si le joueur est présent).
+- `FriendProfile` (C→S, Function) : `(userId) -> { userId, name, level, here, title?, stats?, ranked?, rankedUnlocked?, lastClassId?, inventory? = { owned, equipped, copies } }` (inventory : UI-025) (jamais le MMR caché ; stats seulement si le joueur est présent).
 - Profil : `data.friends` (ajouté aux anciens profils par `reconcile`). API serveur : `FriendService.AreFriends(a, b)`.
