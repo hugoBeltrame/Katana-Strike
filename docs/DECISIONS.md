@@ -3,6 +3,34 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-064 — FIX-14 : surbrillance et spectateur réparés, code BETATEST25, bordure ronde du lobby, cartes de combat refaites
+- **Date** : 2026-12-15 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (dossiers de Colin avec son accord donné par Hugo)
+- **Surbrillance des alliés** : vraie cause trouvée dans `UI/TeamHudController` : `plateFor` appelait `make` alors que la
+  fonction locale était déclarée plus bas dans le fichier (donc nil à cet endroit) : erreur à chaque image dès qu'un allié
+  était vivant, ni panneau ni Highlight. `make` est maintenant déclarée avant. Corps en ragdoll (`KS_Corpse`) exclus.
+- **Spectateur** : vraie cause = le script « Health » que Roblox ajoute à chaque personnage fait remonter les PV de 1 %/s,
+  même à 0 ; en match l'état Dead est coupé (FIX-11), donc le mort repassait à ~1 PV au bout d'une seconde et
+  `UI/SpectateController` s'arrêtait aussitôt. Nouveau `StarterPlayer/StarterCharacterScripts/Health` vide (remplace celui
+  de Roblox ; les PV qui comptent sont dans `DamageService`). En plus, `SpectateController` et `FirstPersonController`
+  considèrent l'attribut `KS_Corpse` comme mort. Vérifié en Studio : PV restent à 0 après 3 s. Test à plusieurs : Hugo.
+- **Code `BETATEST25`** (`CodeConfig`) : titre `title_betatesteur` « Bêta-testeur » + 4 skins « Prototype β »
+  (`skin_katana_beta`, `skin_shuriken_beta`, `skin_fan_beta`, `skin_blowgun_beta`, modèles `blender/beta_skins_ks.py`,
+  asset 72200486990957, effets dans `SkinFxController`). Nouvelle rareté **Exclusif** (`ItemConfig.RarityOrder`, couleur
+  cyan, dégradé cyan → violet) : jamais en caisse, jamais en vente, non recyclable (`exclusive = true`).
+- **Lobby** : `Workspace/KS_Limites` : les 4 murs du carré (rangés dans `ServerStorage/_Backup_FIX14/KS_Limites_carre`)
+  remplacés par un cercle de 96 murs invisibles (`KS_Limites/Cercle`, centre (0, 0), rayon 420) qui suit la côte de l'île :
+  plus d'accès aux montagnes. Le plafond reste.
+- **Cartes de combat** (`ServerStorage/Maps` Foret, Village, Entrainement, Port ; anciennes dans `_Backup_FIX14/Maps_avant`) :
+  reconstruites par le nouvel outil `ServerStorage/MapTools/FightMapKit` sur un plan commun inspiré des cartes
+  compétitives (Rivals, Call of Duty, Gears of War) : arène 124 × 176, **3 couloirs** séparés par des bâtiments percés de
+  passages, **centre surélevé** (plateau, rampes côté équipes, marches latérales, murets), une tour par camp, abris
+  utilisables dans les deux sens, spawns protégés, **symétrie centrale parfaite** (même carte pour les deux équipes).
+  Chaque couloir a une moitié « longue portée » et une moitié « corps à corps ». 6 barils explosifs et 26 à 36 objets
+  destructibles par carte. Thèmes propres (forêt : cèdres, ruisseaux et passerelles ; village : maisons à portes shoji,
+  place du puits ; entraînement : hangars, estrade du taiko, mannequins ; port : pontons, bassins, barques). Aperçus du
+  vote refaits (`MapConfig`). Vérifié : aucun spawn bloqué. Reconstruire une carte :
+  `require(ServerStorage.MapTools.FightMapKit)` → `K.Finish(K.Build("Village"), "Village")`.
+
 ## D-063 — Corrections FIX-10 : classe respectée, mort, menus, clans et modes retirés, défi 1v1
 - **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo. **À relire par Colin** (fichiers de Colin touchés, voir HANDOFF).
 - Plus d'événement du week-end ni de classe imposée : chaque joueur joue la classe choisie.
