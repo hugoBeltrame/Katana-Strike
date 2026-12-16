@@ -2,6 +2,9 @@
 
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
+## 2026-12-16
+- **Hugo (IA)** · BOT-001 (D-065, demande de Hugo) · **Bots** : en Unranked, après 25 s de recherche sans adversaire, le match se lance avec des bots (alliés pour compléter le groupe + adversaires). Nouveau `Combat/BotService` + `Shared/Config/BotConfig` + `Shared/Util/Combatants`. Les bots ont un pseudo, une classe (Katana, Shuriken, Sarbacane), un skin et une tenue, votent la carte, apparaissent à l'écran d'avant-match, au tableau des scores, au fil des éliminations et à l'écran de mort ; IA avec temps de réaction, visée imparfaite, esquives, parades, rafales, repli. Pas de MMR ni de déblocage Ranked contre des bots. Testé en Studio (recherche → match avec bots → vote → avant-match → manches), aucune erreur. Place v352.
+
 ## 2026-12-15
 - **Hugo (IA)** · FIX-14 (D-064, demande de Hugo) · (1) **Surbrillance des alliés** : `UI/TeamHudController` plantait à chaque image (fonction `make` utilisée avant sa déclaration) : corrigé. (2) **Spectateur** : le script Health de Roblox faisait remonter les PV du mort à ~1 en une seconde, ce qui coupait la vue : remplacé par un `StarterCharacterScripts/Health` vide ; `KS_Corpse` compte comme mort. (3) **Code `BETATEST25`** : titre « Bêta-testeur » + 4 skins exclusifs « Prototype β » (rareté Exclusif, hors caisses, non recyclables), testé (code accepté une fois, objets reçus, shuriken β en main). (4) **Lobby** : limite ronde (rayon 420) autour de l'île, montagnes inaccessibles. (5) **Cartes** : Forêt, Village, Entraînement, Port refaites (3 couloirs, centre surélevé, symétrie, barils et destructibles gardés, aperçus du vote neufs) avec `MapTools/FightMapKit`. Place v351. ⚠ À publier ; `ZZ_TestCoins` toujours présent.
 

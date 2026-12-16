@@ -3,6 +3,35 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-065 — Bots de combat quand un joueur ne trouve personne (BOT-001)
+- **Date** : 2026-12-16 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (dossiers de Colin modifiés avec l'accord donné par Hugo)
+- **Quand** : un groupe qui cherche en **Unranked** depuis `BotConfig.FillAfterSec` (25 s) sans adversaire part en match
+  avec des bots (`MatchmakingService.startBotMatch` : ticket réservé, `MatchSpec.bots` = alliés pour compléter son équipe
+  + adversaires, puis chemin normal : serveur réservé et téléportation, ou match local dans Studio). **Jamais en Ranked.**
+  Résultats : XP et pièces normaux, mais **ni MMR caché ni victoire de déblocage du Ranked** (`BotConfig.AffectsMMR`).
+- **Bot** = personnage R15 dans `workspace.KS_Bots` (attributs `KS_BotId` < 0, `KS_DisplayName`, `ClassId`, `TeamId`),
+  habillé par `CosmeticService.ApplyEquipped` (costume ou tenue, skin d'arme tiré au hasard parmi les skins des caisses),
+  pseudo crédible généré (syllabes + nombres), animations R15 serveur + gestes de combat dessinés par les clients via
+  les mêmes événements que les joueurs (`userId` = `KS_BotId`). Classes jouées : Katana, Shuriken, Sarbacane
+  (l'Éventail pas encore).
+- **IA** (`Combat/BotService`, réglages `Shared/Config/BotConfig`) : mêmes valeurs de combat que les joueurs ; vision
+  (portée, champ de vision, ligne de vue, camouflage), ouïe, mémoire courte, **temps de réaction** 0,3-0,75 s, **visée
+  imparfaite** (2-7,5° d'erreur, anticipation partielle, moins précis en bougeant), rafales puis repositionnement, pas de
+  côté, sauts, esquives, parades (Katana), projection, repli blessé vers les alliés, chemins (`PathfindingService`) et
+  patrouille vers le centre / les abris / le côté adverse. Niveau tiré entre 0,32 et 0,62 par bot.
+- **Branchements** : les capacités des joueurs touchent les bots via un adaptateur des cibles d'entraînement
+  (`BotService.WrapTraining`, posé dans `AbilityService`) ; bot → joueur par `DamageService.ApplyDamage` (attaquant nil,
+  `info.bot`) ; `RoundService` (entrées `bot`, apparition, mort, santé d'équipe, test Studio solo = 2v2 contre bots sur
+  une vraie carte, attribut `KS_StudioTestMap`) ; fil des éliminations, écran de mort, tableau des scores (stats des bots),
+  barils, écran d'avant-match (les bots attendent avec le joueur), vote de carte (les bots votent).
+- **Clients** : `Shared/Util/Combatants` (bots vus comme des joueurs : `ByUserId`, `All`) utilisé par VFX, BodyMotion,
+  Sound, FanRig, Cloth, WeaponSkinAnimator, BloodFx, SkinFx, EquippedEffect, TeamHud (portrait = vraie tête du bot),
+  Spectate (on peut regarder un allié bot), Lineup.
+- **Correctifs trouvés en testant** : propriétaire réseau des bots forcé au serveur (sinon le joueur proche le prenait et
+  les bots ne marchaient plus) ; `TrainingService` ne retire plus le statut de combattant d'un joueur que le match vient
+  de faire réapparaître ; `FightMapKit` : le mur placé au milieu de la sortie des spawns (kit tourné dans le mauvais sens)
+  est retiré des 4 cartes.
+
 ## D-064 — FIX-14 : surbrillance et spectateur réparés, code BETATEST25, bordure ronde du lobby, cartes de combat refaites
 - **Date** : 2026-12-15 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (dossiers de Colin avec son accord donné par Hugo)
 - **Surbrillance des alliés** : vraie cause trouvée dans `UI/TeamHudController` : `plateFor` appelait `make` alors que la
