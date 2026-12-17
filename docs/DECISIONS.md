@@ -3,6 +3,14 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-066 — Grosse mise à jour UI / gameplay / cartes (UI-101, GP-001, MAP-020)
+- **Date** : 2026-12-17 · **Statut** : Acceptée (demande de Hugo ; dossiers de Colin modifiés avec l'accord de Hugo)
+- **UI** : tout l'affichage de match suit le style du menu UI-100. `RoundEvent` porte en plus `endsAt` (fin de manche, heure serveur) et `roundsToWin` (affichage). Catégorie « Packs » : `EconomyConfig.Packs` (4 packs, achat unique par compte, `data.economy.packs[id]`), produit Robux `pack:<id>` dans `RequestEconomyProduct`. Les 3 nouveaux packs ont `ProductId = 0` (« Bientôt ») tant que les Developer Products n'existent pas.
+- **Gel du décompte** : attribut `KS_Frozen` sur les combattants pendant le décompte (vitesse / saut à 0, racine ancrée, déplacements spéciaux refusés par `MovementService`).
+- **Glissade** : `MovementService.SlideFollow` remplace `Displace` pour la glissade (suit le sol, pente, glace : `CombatConfig.Movement.SlideFollow`).
+- **Éventail** : un skin n'est articulé que si ses pièces ont `FanBase` / `FanAngle` (base, Plumes du corbeau) ; les autres restent tels quels.
+- **Cartes** : `MapTools/FightMapKit` v2 (6 cartes, +20 %, plan dans `docs/LEVEL_DESIGN.md`), nouveaux kits Blender `ArenaKit/Snow` et `ArenaKit/Volcano` (`blender/arena4_ks.py`, modèle 129538027605922). `workspace.KS_ActiveMap` (posé par `RoundService`) pilote l'ambiance client (`UI/MapAmbienceController`). Au début du décompte, la caméra est tournée vers le centre de la carte (`RoundFxController`).
+
 ## D-065 — Bots de combat quand un joueur ne trouve personne (BOT-001)
 - **Date** : 2026-12-16 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (dossiers de Colin modifiés avec l'accord donné par Hugo)
 - **Quand** : un groupe qui cherche en **Unranked** depuis `BotConfig.FillAfterSec` (25 s) sans adversaire part en match
