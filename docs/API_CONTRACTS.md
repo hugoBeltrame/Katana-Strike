@@ -1,6 +1,6 @@
 # API_CONTRACTS — Katana Strike
 
-> Dernière mise à jour : 2026-12-05 · Version des contrats : **v1.10** (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
+> Dernière mise à jour : 2026-12-13 · Version des contrats : **v1.21** (v1.20 + social lot 8 : Social/PlayEmote, EmotePlayed, GetEmotes, ClanAction, type d'objet Emote, data.matchHistory, data.clan, profil public enrichi, D-062). v1.20 (v1.19 + modes lot 7 : Competitive/StartPrivate, MatchSpec.mode "Private" / forceClass / eventId, Combat/DuelAction, DuelState, GetDuelState, TutorialAction, DuelService.AreOpponents, D-061). v1.19 (v1.18 + économie lot 6 : Progression/GetEconomy, BuyOffer, ClaimPass, RequestEconomyProduct, EconomyState, data.economy, data.seasonPass, D-060). v1.18 (v1.17 + FighterStats.assists, Died info.assists, Remote Competitive/GetScoreboard, KillFeed assists, RoundService.GetMatchEntries, D-059). v1.17 (v1.16 + Remotes Social/FriendAction, FriendState, FriendNotify, FriendProfile, data.friends, D-058). v1.16 (v1.15 + DamageService.Died(info), DestructibleService.Break, Remotes Combat/KillFeed, Combat/Barrel, Progression/Recycle, inventory.copies dans le profil public, D-057). v1.15 (v1.14 + RoundService.IsInActiveMatch, DamageService.CanDamage, D-056). v1.14 (v1.13 + Remotes Combat/Trade*, data.tradeLog, settings.tradeRequests, D-055). v1.13 (v1.12 + DestructibleService.HitEvent / Restore, D-053). v1.12 (v1.11 + Competitive/Lineup, D-052). v1.11 (v1.10 + Competitive/LeaveMatch, D-050). v1.10 (v1.9 + invitations interserveurs SOC-003). v1.9 (v1.8 + classements et saisons). v1.8 (v1.7 + mises à jour hors ligne, D-018). v1.7 (v1.6 + écrans : SelectClass, profil public enrichi). v1.6 (v1.5 + MatchService et MatchSummary détaillés). v1.5 (v1.4 + progression, inventaire, boutique). v1.4 (v1.3 + RankedService détaillé). v1.3 (v1.2 + extensions CombatService D-016, Remotes/Core du profil). v1.2 = matchmaking et MMR caché, D-015. v1.1 = groupes et lobby, D-014. v1.0 = v0.1 + D-012 + D-013, validée par Hugo et Colin
 > Règle : un service n'utilise que ce qui est écrit ici. Changer un contrat = accord du propriétaire + entrée dans `DECISIONS.md`
 > + incrément de version ci-dessus.
 
@@ -90,6 +90,7 @@ C'est le **point de contact principal** entre les deux périmètres.
 | `StartMatch(spec: MatchSpec): (boolean, string?)` | lance le match ; refuse si un match est déjà en cours |
 | `AbortMatch(reason: string)` | arrête proprement (serveur qui ferme, trop de joueurs absents) ; déclenche `MatchEnded` avec `reason = "Aborted"` |
 | `GetMatchState(): { phase: "Waiting" \| "Countdown" \| "Fighting" \| "RoundEnd" \| "Ended", round: number, score: {A: number, B: number}, countdown: number? }` | état courant |
+| `IsInActiveMatch(player): boolean` | D-056 : le joueur est dans le match en cours (non terminé) ; utilisé pour le PvP |
 | `GetAvailableMaps(): { string }` | cartes de `ServerStorage/Maps` utilisables ; MatchService choisit le `mapId` |
 | `RoundStarted: Signal(roundNumber: number)` | |
 | `RoundEnded: Signal(result: RoundResult)` | |
@@ -136,6 +137,11 @@ tester le combat sans matchmaking. Dans ce cas `MatchService` n'applique aucun r
 | `CombatService.DespawnFighter(player)` | |
 | `CombatService.SetCombatEnabled(enabled: boolean)` | gèle / dégèle les entrées (compte à rebours) |
 | `CombatService.FighterDied: Signal(victim: Player, killer: Player?)` | utilisé par RoundService |
+| `Combat/KillFeed` (S→C) | `{ killer = { name, userId, team, classId }?, victim = {…}, weapon, head, kind }` à chaque mort (FX-003) |
+| `Combat/Barrel` (S→C) | `{ kind = "Boom", pos, radius, by? }` à tous ; `{ kind = "Blast", pos, strength, up }` au joueur soufflé (FX-003) |
+| `Progression/Recycle` (C→S, Function, Hugo) | `(itemId) -> { ok, reason?, coins? }` recycle un exemplaire (FX-003, D-057) |
+| `DamageService.Died: Signal(victim: Player, killer: Player?, info)` | info = { source, head, … } (FX-003, D-057) ; utilisé par KillFeedService |
+| `DestructibleService.Break(model, attacker?, from?)` | casse tout de suite (barils en chaîne, D-057) |
 | `ClassService.GetClass(player): ClassId?` | |
 | `ClassService.SetClass(player, classId): (boolean, string?)` | refusé pendant une manche |
 | `ClassService.GetAvailableClasses(): { ClassId }` | lu par l'UI de sélection (Hugo) |
@@ -145,6 +151,8 @@ tester le combat sans matchmaking. Dans ce cas `MatchService` n'applique aucun r
 | `CombatService.IsCombatEnabled()`, `GetFighter(player)`, `SendEvent(payload, to?)`, `SendRoundEvent(payload)` | internes au combat (Colin) |
 | `DamageService.GetStats()` / `ResetStats()` | stats par userId, recopiées par RoundService dans `MatchResult.playerStats` |
 | Type `PlayerState` | dans `Shared/Types/GameTypes` |
+| `DestructibleService.HitEvent: RBXScriptSignal(model, amount, attacker: Player?, broken: boolean)` | chaque coup sur un objet `KS_Destructible` (D-053) |
+| `DestructibleService.Restore(model): boolean` | remet un objet cassé en état (utilisé par `KoiService`) |
 
 `CombatService` est appelé par **RoundService** uniquement (côté Hugo, personne n'appelle directement les services de combat,
 sauf `ClassService.GetAvailableClasses` / `SetClass` pour la sélection de classe dans le lobby).
@@ -218,6 +226,8 @@ Les refus d'action sont envoyés en texte par `Remotes/Core/Notify` (`kind = "Pa
 | `CastVote` | RemoteEvent | C→S | `mapId: string` (une carte de `MapConfig.Order`) | 6/s |
 | `GetLeaderboard` | RemoteFunction | C→S | `format: Format` ; renvoie `{ { position, userId, name, mmr, rankId, division } }` (top 50 de la saison, cache 60 s) | 3/5 s |
 | `MatchSummary` | RemoteEvent | S→C | `{ matchId, mode, format, yourTeam, winnerTeam?, score, reason, xpGained, coinsGained, levelsGained, itemsGained, mmrDelta?, rankBefore?, rankAfter?, rankedUnlock, justUnlockedRanked }` (`rank*` = `{ rankId, division }`, Ranked seulement) | — |
+| `LeaveMatch` | RemoteEvent | C→S | UI-022 : aucun argument. Accepté seulement entre l'envoi de `MatchSummary` et le retour automatique : le joueur part tout de suite au lobby | 2/s |
+| `Lineup` | RemoteEvent | S→C | UI-023 / D-052 : `{ kind = "Start", endsAt, seconds, players = { { userId, name, teamId } }, yourTeam, mapId, mode, format }` puis `{ kind = "End" }` ; le choix de classe passe par `Progression/SelectClass` | — |
 
 ### `Remotes/Progression` (Hugo)
 | Nom | Type | Sens | Arguments | Limite |
@@ -265,6 +275,13 @@ D-026 : remote `Slide` (C→S, `Vector3?` direction unitaire, 3/s) ; événement
 D-024 : `DashHit = { userId, victim?, pos }`, `Vanish = { userId, active, duration? }`, `Inspect = { userId, classId }` ;
 remote `Inspect` (C→S, sans argument, 1/s) ; capacité Shuriken `Vanish` ; `SetSprint` et `AirJump` acceptés aussi hors combat sur un serveur lobby.
 
+D-055 (échanges, serveur `Combat/TradeService`, client `Combat/TradeController`) : `TradeRequest` (C→S, `targetUserId`, 3 / 5 s),
+`TradeRespond` (C→S, `fromUserId, accept: boolean`, 5 / 5 s), `TradeAction` (C→S, `op: "add" | "remove" | "coins" | "ready" | "unready" | "cancel" | "askMore" | "setRequests"`,
+`arg: { itemId?, index?, amount?, version?, enabled? }`, 12/s ; `ready` exige `version` = version actuelle), `TradeState` (S→C, état complet vu par ce joueur
+ou `{ state = "closed", reason }`), `TradeIncoming` (S→C, `{ fromUserId, name, seconds }`), `TradeAsked` (S→C, `{ from, itemId?, itemName? }`),
+`TradeNotify` (S→C, `{ text, kind }`). D-056 : `targetUserId` / `fromUserId` = entier non nul (négatif en test Studio), pas de limite de distance ;
+`TradeController.OpenPicker()` / `ClosePicker()` (liste des joueurs du menu). `DamageService.CanDamage(target, attacker?, info?): boolean` (PvP seulement en match actif). Données : `data.tradeLog`, `data.settings.tradeRequests` (via `DataService.Update` seulement).
+
 ---
 
 ## 7. Config (lecture libre, écriture par le propriétaire)
@@ -278,3 +295,79 @@ remote `Inspect` (C→S, sans argument, 1/s) ; capacité Shuriken `Vanish` ; `Se
 - `LevelConfig` (Hugo) : courbe d'XP, XP par victoire / défaite / manche, récompenses par niveau.
 - `CombatConfig` + `Classes/*` (Colin) : PV, règles de blocage, durées d'états, valeurs de chaque capacité, munitions, rechargement,
   distance de bascule tir simple / tir triple, durée du compte à rebours, durée max d'une manche.
+
+### Social/Friend* (UI-024, D-058, v1.17)
+- `FriendAction` (C→S) : `(action: "Request" | "Accept" | "Decline" | "Cancel" | "Remove", userId)`, 6 / 5 s.
+- `FriendState` (S→C) : `{ friends = { { userId, name, level, here } }, incoming = { { userId, name } }, outgoing = { userId } }`.
+- `FriendNotify` (S→C) : `(texte, kind?)`.
+- `FriendProfile` (C→S, Function) : `(userId) -> { userId, name, level, here, title?, stats?, ranked?, rankedUnlocked?, lastClassId?, inventory? = { owned, equipped, copies } }` (inventory : UI-025) (jamais le MMR caché ; stats seulement si le joueur est présent).
+- Profil : `data.friends` (ajouté aux anciens profils par `reconcile`). API serveur : `FriendService.AreFriends(a, b)`.
+
+### Assistances et tableau des scores (UI-027, D-059, v1.18)
+- `DamageService.FighterStats` : `{ damageDealt, kills, deaths, assists }`. `DamageService.Died(victim, killer?, info)` : `info` est une copie avec `assists = { Player }`.
+- `CombatConfig.Assist.DamageShare = 0.3`.
+- `Combat/KillFeed` : champ `assists = { { name, userId, team, classId } }`.
+- `RoundService.GetMatchEntries() -> ({ { userId, teamId } }?, score?)` ; `playerStats[userId].assists` en fin de match.
+- `Competitive/GetScoreboard` (C→S, Function, 8 / 2 s) : `() -> { score = { A, B }, myTeam, players = { { userId, name, teamId, classId, kills, deaths, assists, alive, connected } } } | nil` (nil hors match ou si le joueur n'est pas du match).
+
+### Social, lot 1 (AM-01)
+- `Social/FriendAction` accepte aussi `"Join"` (rejoindre un ami au lobby d'un autre serveur).
+- `Social/FriendState.friends[i]` : `+ wins, kills, online, joinable, inMatch`.
+- `Social/ReportPlayer` (C→S, Event, 2 / 10 s) : `(userId, reason: string ≤ 40, details: string ≤ 200)`.
+- `Social/GetTradeLog` (C→S, Function, 4 / 5 s) : `() -> { { with, name?, gave, got, coinsGave, coinsGot, t } }`.
+- MemoryStore HashMap `KS_Presence` : `[userId] = { jobId, role, t }` (TTL 150 s). DataStore `KS_Reports`.
+- AM-02 : `Progression/SaveSettings` accepte aussi `sens, fov, crosshair, reduceFx` ; attributs joueur (client) `KS_FOV: number`, `KS_CrosshairColor: Color3`, `KS_ReducedEffects: boolean`.
+
+### Quêtes (AM-03)
+- `Progression/GetQuests` (Function) : `() -> { daily, weekly, dailyResetIn, weeklyResetIn, login = { streak, claimable, rewards }, achievements, partyBonus }`.
+- `Progression/ClaimQuest` (Function, 6 / 3 s) : `(kind: "daily"|"weekly"|"login", index?) -> (ok, message)`.
+- `Progression/QuestState` (Event S→C) : `(état, { completed = { text }, achievements = { name } }?)`.
+- `QuestService.Progress(player, { [stat] = n })` (serveur) ; stats : `kills, kills_<ClassId>, headshots, assists, matches, wins`.
+- `RewardService.MatchRewarded : Signal(player, { won, draw, mode, format, partyBonus })` ; résumé de fin de match : `partyBonus`.
+- Profil : `questData = { day, daily, week, weekly, life, ach, login }`.
+
+### Retours de combat (AM-04)
+- `Competitive/HitFeedback` (S→C) : `{ kind = "taken", from: Vector3?, dmg, blocked }` à la victime ; `{ kind = "dealt", head, blocked, killed }` à l'attaquant (pas pour le poison).
+- `Competitive/DeathInfo` (S→C) : `{ killer = { name, userId, classId }?, weapon, head, killerHealth?, killerMaxHealth?, assists = { name } }`.
+- Résumé de fin de match : `mvp = { userId, name, teamId, kills, deaths, assists }`.
+- AM-05 : `RewardService.MatchRewarded` payload `+ classId, coins, stats` ; `AnalyticsGateway.Source/Sink/Custom/Onboarding` (serveur) ; DataStore `KS_Balance` : `jour_<n>` = `{ [classId] = { matches, wins, losses, draws, kills, deaths, assists, damage } }` ; attribut joueur `KS_AvgFps`.
+
+### Économie, lot 6 (AM-06, D-060, v1.19)
+- Config : `Shared/Config/EconomyConfig` (`DailyOffer`, `SeasonPass`, `StarterPack` ; produits Robux à 0 = pas en vente).
+- `Progression/GetEconomy` (Function, 3 / s) : `() -> { offers = { { id, price, basePrice, featured, bought, owned } }, offerResetIn, discount, pass = { season, xp, premium, free, prem, xpPerTier, onSale, priceText }, starter = { bought, eligible, onSale, priceText } }`.
+- `Progression/BuyOffer` (Function, 2 / s) : `(itemId) -> { ok, reason?, state }` (une fois par objet et par jour, prix décidé par le serveur).
+- `Progression/ClaimPass` (Function, 4 / s) : `(kind: "free"|"premium", tier: 1..100) -> { ok, reason?, got?, state }`.
+- `Progression/RequestEconomyProduct` (Function, 2 / s) : `(kind: "pass"|"starter") -> { ok, productId?, reason? }` ; le client appelle ensuite `PromptProductPurchase`, l'achat est accordé dans `ShopService.processReceipt` (le seul `ProcessReceipt`).
+- `Progression/EconomyState` (Event S→C) : même table que `GetEconomy`, après un achat Robux.
+- Serveur : `ShopService.GetDailyOffer(day?)`, `GetEconomyState(player)`, `BuyDailyOffer`, `ClaimPassTier`, `CheckEconomyProduct`, `AddSeasonXP(data, amount)` (appelé par `ProgressionService.AddXP` dans la même mise à jour).
+- Profil (champs nouveaux, absents = vides, pas de nouvelle version) : `economy = { offerDay, offerBought = { [itemId] = true }, starterPack? }`, `seasonPass = { season, xp, premium, free = { ["n"] = true }, prem = { ["n"] = true } }`.
+
+### Modes, lot 7 (AM-07, D-061, v1.20)
+- Config : `Shared/Config/ModesConfig` (`Private`, `Duel`, `Events` + `GetEvent(now?) -> (enCours?, prochain, heure)`, `FindEvent(id)`, `Tutorial`).
+- `Competitive/StartPrivate` (Function, 2 / 10 s) : `(mapId: string, roundsToWin: int) -> { ok, reason? }` (chef du groupe, 2 à 6 membres présents et disponibles).
+  `MatchSpec` : `mode = "Private"`, `private = true`, `mapId` fixé. `MatchService` n'applique **rien** au profil pour ce mode (écran de fin seulement) ; attribut `ReplicatedStorage.KS_PrivateMatch` pendant le match.
+- Événement : `MatchService` met `spec.forceClass` / `spec.eventId` en Unranked le week-end ; `RoundService.classFor` renvoie `forceClass` pour toutes les manches. Studio : attribut `KS_ForceEvent = "<id>"` sur ServerScriptService.
+- Duel : `Combat/DuelAction` (C→S, 4 / 2 s) : `("join" | "leave")` ; `Combat/DuelState` (S→C, à tous) et `Combat/GetDuelState` (Function) : `{ champion = { userId, name, streak }?, fight = { a, aName, b, bName, phase = "countdown"|"fight", endsAt }?, queue = { { userId, name } }, available }`.
+  Serveur : `DuelService.AreOpponents(a, b)` (utilisé par `DamageService.CanDamage`), `IsDueling(player)`, `GetState()`. Attribut joueur `KS_InDuel` (TrainingService l'ignore). Arène : `Workspace/KS_DuelArena` (`Center`, `PadA`, `PadB`, panneau tagué `KS_DuelSign`).
+- Tutoriel : `Combat/TutorialAction` (C→S, 2 / 5 s) : `("go" | "done")` ; profil `tutorialDone` (champ nouveau) ; attribut joueur `KS_TutorialDone`.
+- `QuestService` : une élimination ne compte que si le tueur est dans le match actif (`RoundService.IsInActiveMatch`) et pas en partie privée.
+
+### Social, lot 8 (AM-08, D-062, v1.21)
+- Config : `Shared/Config/SocialConfig` (`Profile.HistorySize`, `Emotes`, `Clans`, `BestRank(data)`).
+- Profil (champs nouveaux) : `matchHistory = { { t, mode, format, r = "W"|"L"|"D", k, dth, c } }` (10 derniers, écrit par `MatchService`, pas les parties privées), `clan = { tag, name }`.
+  `Core/ProfileUpdated` ajoute `matchHistory`, `bestRank = { rankId, name, color, seasonId }?`, `clan`, `tutorialDone`.
+  `Social/FriendProfile` ajoute `recent` (= matchHistory), `bestRank`, `clan`, `skins = { [classId] = itemId équipé }`.
+- Emotes : objets `ItemConfig` de type `"Emote"` (`emote_salut`, `emote_defi` gratuits ; `emote_applaudir`, `emote_rire`, `emote_danse`). `Social/PlayEmote` (C→S, 3 / 4 s) : `(emoteId)` ;
+  `Social/EmotePlayed` (S→C, à tous) : `{ userId, emote }` ; `Social/GetEmotes` (Function) : `() -> { [emoteId] = true }`. Joué par le serveur (Animator), jamais pendant un combat de match ni un duel.
+- Clans : `Social/ClanAction` (Function, 4 / 10 s) : `(action: "state"|"create"|"join"|"leave"|"info", a?, b?) -> { ok, reason?, state = { clan = { tag, name, wins, members = { { userId, name, owner } }, max }?, board = { { rank, tag, wins } }, cost } , info? }`.
+  `create(nom, tag)`, `join(tag)`, `info(tag)`. DataStore `KS_Clans` (+ `_Studio`), OrderedDataStore `KS_ClanBoard`. `ClanService.AddWin(player)` (MatchService, victoire en match). Attribut joueur `KS_ClanTag` (étiquette `[TAG]` au-dessus du pseudo).
+
+### Corrections FIX-10 (D-063, v1.22)
+- **Supprimé** : pages `Modes`, `Offers`, `Quests`, `Clan` du menu ; remotes `Combat/TutorialAction`, `Social/ClanAction` ; `Combat/DuelService` ; `Social/ClanService` ; `SocialConfig.Clans` ;
+  champ `clan` de `Core/ProfileUpdated` et `Social/FriendProfile` ; attribut joueur `KS_ClanTag` ; `tutorialDone` ; `spec.forceClass`. `ModesConfig` ne garde que `Private`.
+- **Menu** : page `Pass` (« Passe de combat ») avec cadres `PassHost` et `QuestHost` ; `UI/QuestsController` dessine dans `QuestHost`.
+- **UI/OffersController** : `Mount(frame, "offer"|"starter")`, `OnState(fn)`, `FeaturedItem("daily"|"starter") -> itemId?`, `Open(which)`.
+- **Combat/CorpseService** (serveur) : ragdoll du corps à `DamageService.Died` ; groupe de collision `KS_Corpse` ; attribut du personnage `KS_Corpse`.
+- **Défi 1v1** : `Social/FriendAction` accepte aussi `"Duel"`, `"DuelAccept"`, `"DuelDecline"` (userId = défié, puis challenger) ; `Social/DuelInvite` (S→C) : `(fromUserId, fromName, expiresInSec)`.
+  `MatchmakingService.StartDuel(challenger, target) -> (ok, reason?)` (partie privée 1v1, `spec.private = true`, `spec.duel = true`).
+- **OverheadConfig** : `SizeStuds`, `CanvasPixels`, `HeadGap` (étiquette en studs) ; `SizePixels` n'est plus utilisé.

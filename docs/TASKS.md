@@ -90,7 +90,7 @@
 | MAP-004 | Map principale japonaise (île-lobby, zones 1v1/2v2/3v3) | Colin | haute | En vérification | P7 | MAP-003, UI-004 |
 | MAP-005 | Refonte visuelle de la map : ambiance dynamique (jour/nuit, lune de sang, pluie), limites, grotte, eau | Colin | haute | En vérification | P7 | MAP-004 |
 | MAP-006 | Lobby explorable : temple principal = hub matchmaking, maisons ouvertes, temple d'entraînement, mannequins ragdoll | Colin | haute | En cours | P7 | MAP-005 |
-| BAL-001 | Équilibrage des classes | Colin | moyenne | À faire | P8 | INT-001 |
+| BAL-001 | Équilibrage des classes | Colin (1re passe : IA de Hugo) | moyenne | En vérification | P8 | INT-001 |
 | TEST-001 | Tests de sécurité des Remotes | Hugo + Colin | haute | En attente | P8 | INT-001 |
 | TEST-002 | Tests multiserveurs publiés (1v1, 2v2, 3v3) | Hugo + Colin | haute | À faire | P8 | INT-001 |
 | TEST-003 | Tests de sauvegarde et de déconnexion | Hugo | haute | À faire | P8 | DATA-002, INT-001 |
@@ -106,8 +106,8 @@
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 | UI-011 | Menu « Choisissez votre voie » (4 classes), sauvegarde de la classe, réticules par classe | Hugo | haute | En vérification | P3 | FPS-014 |
 | OUTFIT-002 | Bras de la tenue en 1re personne + touche H pour masquer arme, bras et barre de compétences (D-049) | Colin (IA) | moyenne | En vérification | P5 | OUTFIT-001 |
-| ARSENAL-001 | Arsenal : 96 armes Blender, 4 par rareté × 6 raretés × 4 classes, Divin en Robux (D-050) | Colin (IA, accord de Colin pour les dossiers de Hugo) | haute | En vérification (6/6 vagues faites ; 16 produits Robux Divin créés) | P5 | CRATE-003, OUTFIT-001 |
-| FOND-001 | Skins Fondateur (1 par classe), rareté Fondateur, code FONDATEUR (D-066) | Colin (IA) | moyenne | En vérification | P5 | ARSENAL-001 |
+| ARSENAL-001 | Arsenal : 96 armes Blender, 4 par rareté × 6 raretés × 4 classes, Divin en Robux (D-068) | Colin (IA, accord de Colin pour les dossiers de Hugo) | haute | En vérification (6/6 vagues faites ; 16 produits Robux Divin créés) | P5 | CRATE-003, OUTFIT-001 |
+| FOND-001 | Skins Fondateur (1 par classe), rareté Fondateur, code FONDATEUR (D-069) | Colin (IA) | moyenne | En vérification | P5 | ARSENAL-001 |
 | OUTFIT-001 | Tenues complètes par classe (24, 6 raretés dont Divin en Robux), PNJ et boutique Kimono (D-048) | Colin (IA, accord de Colin pour les dossiers de Hugo) | haute | En vérification | P5 | CRATE-003 |
 | COS-010 | Animations liées au skin : gerbes synchronisées, traînées et lueur aux couleurs du skin (D-044) | Hugo (IA) | haute | En vérification | P8 | COS-009 |
 | COS-009 | 30 inspections spectaculaires (arme libre devant la caméra), vérifiées en FPS (D-043) | Hugo (IA) | haute | En vérification | P8 | COS-008 |
@@ -139,7 +139,49 @@
 | MAP-012 | Temple des Trois : escalier et palier qui flottent au-dessus du chemin, dalles du chemin mal alignées | Hugo (IA, dossier de Colin avec l'accord de Hugo) | haute | En vérification | P7 | MAP-006 |
 | SHOP-003 | Boutique en 4 catégories à icônes (Box d'armes, Skins Divin, Titres, Effets) avec aperçus 3D | Hugo (IA) | haute | En vérification | P7 | SHOP-002 |
 | UI-020 | Inventaire à onglets (Armes, Tenues, Effets, Titres, Caisses), état équipé lisible, rendu sans tout reconstruire | Hugo (IA) | haute | En vérification | P7 | UI-008, SHOP-002 |
+| ANIM-002 | Katana FPS : charge qui ne masque plus l'écran, 4 coups et frappe lourde refaits, garde-fou pour tous les skins | Hugo (IA, dossier de Colin à la demande de Hugo) | haute | En vérification (relecture Colin) | P7 | FPS-011, COMBAT-012 |
+| QUEST-UI | Menu des quêtes plus lisible et graphique : onglets Du jour / De la semaine / Succès avec pastille, cartes à pictogramme, grande barre « p / but », récompenses en pastilles (pièces, XP, titre), bouton RÉCUPÉRER qui pulse, temps restant | Colin (IA ; fichiers de Hugo, à relire par Hugo) | haute | En vérification | AM-03 | 2026-12-13 |
+| FIX-10 | Bugs et nettoyage : classe respectée, corps au sol et caméra spectateur, alliés en surbrillance, modes, tutoriel et clans retirés, menus (Boutique, Passe de combat + Quêtes), aperçus 3D, pseudos fixes, défi 1v1 entre amis | Hugo (IA) | haute | En vérification (défi 1v1 et vue d'un allié à tester à 2 joueurs) | AM-08 | 2026-12-13 |
+| FIX-11 | Correctifs : spectateur jusqu'à la fin de la manche (plus de réapparition auto), cour de temple d'attente, images des récompenses du passe, pack de démarrage | Hugo (IA) | haute | En vérification (à tester sur le jeu publié à 2 joueurs) | FIX-10 | 2026-12-13 |
+| FIX-12 | Correctifs : caisses sans socle, skins Étoile de jade et Braise supprimés (Hira-shuriken dans le pack), Divin en haut de la forge, classement entre amis retiré de Social, clic dans le vide ferme le menu | Hugo (IA) | moyenne | En vérification | FIX-11 | 2026-12-13 |
+| BOT-001 | Bots de combat quand personne ne cherche (Unranked, après 25 s) : IA crédible et pas trop forte, vus comme des joueurs partout (D-065) | Hugo (IA) | haute | En vérification (testé en Studio : match solo contre bots via le matchmaking ; à tester sur le jeu publié) | FIX-14 | 2026-12-16 |
+| FIX-14 | Surbrillance des alliés et spectateur (vraies causes), code BETATEST25 (titre + 4 skins exclusifs), bordure ronde du lobby, 4 cartes de combat refaites (D-064) | Hugo (IA) | haute | En vérification (surbrillance et spectateur à tester sur le jeu publié à plusieurs) | FIX-13 | 2026-12-15 |
+| FIX-13 | Correctifs : spectateur jusqu'à la fin de la manche sur le vrai serveur de match, alliés toujours chargés (surbrillance), sang plus visible | Hugo (IA) | haute | En cours (sang : gouttes sur le corps à régler ; reste à tester sur le jeu publié à 2 joueurs) | FIX-12 | 2026-12-13 |
+| UI-100 | Refonte complète de l'interface (menus, HUD lobby et combat) : étape 1 = analyse des écrans + 3 concepts (A Encre & Sceau, B Néon Rōnin, C Laque & Or), maquettes sur le canevas https://claude.ai/artifact/MtLdqoTjGqq2A4NguPq84H ; étape 2 = implémentation du concept choisi | Hugo (IA) ; HUD de combat avec accord de Colin | haute | En cours (concept A clair essayé puis refusé par Hugo : ancien style sombre gardé et retravaillé ; menu principal refait et validé ; pages Inventaire, Boutique, Passe, Social, Classement animées et habillées ; page Jouer refaite ; caisses ouvertes dès l'achat avec récap, onglet Caisses retiré ; reste : HUD, fenêtres hors menu) | — | 2026-12-16 |
+| UI-101 | Grosse MAJ (demande de Hugo, 2026-12-17) — UI : HUD en jeu refait, Passe de combat repensé, catégorie « Packs » (3 packs progressifs), vote de carte et choix de classe d'avant-match, écrans de transition / victoire / défaite, au style UI-100 | Hugo (IA) ; HUD de combat dans les dossiers de Colin avec l'accord de Hugo | haute | En vérification (UI faite et testée en Studio ; produits Robux des 3 nouveaux packs à créer) | UI-100 | 2026-12-17 |
+| GP-001 | Grosse MAJ — gameplay : déplacement bloqué pendant le décompte (serveur + client), glissade qui suit la pente du sol, éventail fermé par défaut (ouvert à la frappe, skins non compatibles inchangés) | Hugo (IA) ; dossiers Combat de Colin avec l'accord de Hugo | haute | En vérification (testé en Studio ; à revoir à 2 joueurs sur le jeu publié) | UI-101 | 2026-12-17 |
+| MAP-020 | Grosse MAJ — cartes : document de level design, 4 cartes refaites ~20 % plus grandes (assets propres, destructibles, intérieurs accessibles), 2 nouvelles cartes (Sommet enneigé, Forge volcanique) | Hugo (IA) ; ServerStorage/Maps de Colin avec l'accord de Hugo | haute | En vérification (6 cartes en place et testées en Studio ; à jouer à plusieurs sur le jeu publié) | GP-001 | 2026-12-17 |
+| BAL-002 | Rééquilibrage des classes (Katana résistance + parade miroir, Sarbacane tête one-shot + mobilité au rechargement, Ninja dégâts + invisibilité + fumigène, Éventail dash de brume) (D-067) | Hugo (IA) ; dossiers Combat de Colin avec l'accord de Hugo | haute | En vérification (testé en Studio ; à jouer à plusieurs sur le jeu publié) | — | 2026-12-17 |
+| MAP-021 | Refonte complète des 6 cartes : décor naturel / organique, ligne de vue coupée entre spawns au décompte, destructibles en 1 coup, interactions propres à chaque carte, ~40 modèles Blender par carte, une carte à la fois | Hugo (IA) ; ServerStorage/Maps de Colin avec l'accord de Hugo | haute | En vérification (6 cartes refaites et testées en match en Studio, place v363 ; à valider par Hugo et Colin en jeu à plusieurs) | BAL-002 | 2026-12-17 |
+| AM-08 | Lot 8 social : profil public enrichi, emotes et salut, clans (V1) | Colin (IA ; fichiers de Hugo, à relire par Hugo) | moyenne | En vérification (emotes vues par un 2e joueur à vérifier) | AM-07 | 2026-12-13 |
+| AM-07 | Lot 7 modes : partie privée entre amis, duel en chaîne au lobby, mode événement, tutoriel guidé | Colin (IA ; fichiers de Hugo, à relire par Hugo) | haute | En vérification (duel, partie privée et événement à tester à 2 joueurs) | AM-06 | 2026-12-13 |
+| AM-06 | Lot 6 économie : offre du jour (rotation, -30 %), passe de saison (gratuit + premium Robux), packs de démarrage | Colin (IA ; fichiers de Hugo, à relire par Hugo) | haute | En vérification (IDs Robux en place, vrai achat à tester sur le jeu publié) | AM-05 | 2026-12-13 |
+| AM-05 | Lot 5 technique : statistiques d'équilibrage par classe, analytique (économie, découverte, fins de match), conseil anti-lag si le jeu rame | Hugo (IA) | moyenne | En vérification (analytique visible seulement sur le jeu publié) | AM-04 | 2026-12-13 |
+| AM-04 | Lot 4 combat : direction des dégâts, marqueurs et sons de touche, écran de mort, MVP de fin de match | Hugo (IA) | haute | En vérification (à voir en vrai match) | AM-03 | 2026-12-13 |
+| AM-03 | Lot 3 : quêtes du jour et de la semaine, connexion 7 jours, succès + titres, bonus d'XP en groupe | Hugo (IA) | haute | En vérification (à tester en vrai match) | AM-02 | 2026-12-13 |
+| AM-02 | Lot 2 confort : sensibilité, champ de vision, couleur du réticule, effets réduits, astuces au chargement | Hugo (IA ; fichiers Combat de Colin) | moyenne | En vérification (relecture Colin) | AM-01 | 2026-12-13 |
+| AM-01 | Lot 1 social : pastille Social, présence + Rejoindre un ami, Signaler, classement entre amis, historique des échanges | Hugo (IA) | haute | En vérification (Rejoindre à tester en jeu publié) | UI-028 | 2026-12-13 |
+| UI-028 | Recherche toujours visible dans « Échanger avec… », KD au lieu du KDA dans le tableau TAB, liste d'améliorations (docs/AMELIORATIONS.md) | Hugo (IA) | moyenne | En vérification | UI-027 | 2026-12-13 |
+| UI-027 | Échange dans le thème du menu, recherche pour ajouter un ami, onglet Mail (invitations d'ami), assistances (30 % des dégâts) dans le fil, tableau des scores TAB (K, M, A, KDA) | Hugo (IA ; fichiers Combat et Config de Colin à la demande de Hugo) | haute | En vérification (relecture Colin : TradeController, DamageService, RoundService, KillFeedService, CombatConfig.Assist ; test en match à plusieurs) | UI-026 | 2026-12-13 |
+| UI-025 | Social : Inviter à côté de Profil (toujours affiché, UI-026), bouton Voir l’inventaire sur le profil d’un ami (Inviter retiré du profil) | Hugo (IA) | moyenne | En vérification (test à 2 joueurs) | UI-024 | 2026-12-13 |
+| UI-024 | Fil des éliminations plus petit, crâne brisé à la tête, retour bref quand on est touché à la tête, onglet Social (Amis, Profil, Échange), amis (point vert au lobby), groupe en surbrillance, menus allégés | Hugo (IA ; fichiers Combat de Colin à la demande de Hugo) | haute | En vérification (relecture Colin : Combat/KillFeedController, Combat/HeadshotController, Combat/HeadHitController ; test à 2 joueurs) | FX-003 | 2026-12-13 |
+| FX-003 | Tirs à la tête satisfaisants, fil des éliminations, barils explosifs, décor du lobby et des arènes, Espace pour quitter la fin de match, écran de chargement, doublons ×N, recyclage, titres échangeables | Hugo (IA ; fichiers Combat, Workspace et Maps de Colin à la demande de Hugo) | haute | En vérification (relecture Colin : DamageService.Died, DestructibleService, TradeConfig, Combat/Barrel*, Combat/KillFeed*, Combat/HeadshotController, décors FX003_Decor) | FX-002 | — |
+| FX-002 | Traces de katana sans débord, vie basse plus sombre, course et glissade plus rapides, vitrine des skins chez le forgeron, maison des caisses avec PNJ | Hugo (IA ; fichiers Combat, Classes/Config et Workspace de Colin à la demande de Hugo) | haute | En vérification (relecture Colin : VFXController, CombatConfig, MovementService, WeaponShopNpcController, Maison_CAISSES) | FX-001 | — |
+| FX-001 | Alliés visibles à travers les murs, flaques de sang, traces de katana, essoufflement à vie basse, spectateur après la mort en équipe | Hugo (IA ; fichiers Combat de Colin à la demande de Hugo) | haute | En vérification (test à 2+ joueurs ; relecture Colin pour Combat) | P7 | — |
+| UI-023 | Titre au-dessus de la tête (encart selon la rareté), pseudos cachés aux ennemis, écran d'avant-match 10 s (équipe en 3D + changement de classe) | Hugo (IA ; OverheadController dans le dossier de Colin à la demande de Hugo) | haute | En vérification (match publié à 2+ joueurs ; relecture Colin pour Combat/OverheadController) | P7 | UI-022 |
+| UI-022 | Version téléphone (menus à la bonne taille, boutons de combat tactiles, course auto) + CONTINUER = retour immédiat au lobby | Hugo (IA ; Combat tactile dans le dossier de Colin à la demande de Hugo) | haute | En vérification (test sur vrai téléphone + match publié ; relecture Colin pour Combat) | P7 | — |
+| ANIM-003 | Éventail / Shuriken FPS : skins trop grands réduits (MaxExtent), coups refaits pour ne plus masquer l'écran | Hugo (IA, dossier de Colin à la demande de Hugo) | haute | En vérification (relecture Colin) | P7 | ANIM-002 |
 | UI-021 | Menus plus lisibles et dynamiques : défilement corrigé partout, armes centrées, icônes animées Titres / Effets, animations d'apparition et de survol | Hugo (IA) | haute | En vérification | P7 | SHOP-003, UI-020 |
+| OVH-001 | Overhead : pseudo + titre équipé (couleur de rareté) au-dessus des joueurs ; en match, pseudos ennemis cachés (alliés seulement) | Colin (IA) | haute | En vérification | P7 | UI-020 |
+| NPC-001 | PNJ forgeron dans `Maison_ARMES` : ProximityPrompt qui ouvre la page des armes Divin (achat existant côté serveur) | Colin (IA) | moyenne | En vérification | P7 | SHOP-003 |
+| MAP-016 | Courant visible de la cascade à la mer (Beams qui défilent, écume) | Colin (IA) | moyenne | En vérification | P7 | MAP-007 |
+| KOI-001 | Carpes koï Blender dans les 4 bassins de la place centrale (bassins creusés, nage côté client) | Colin (IA) | moyenne | En vérification | P7 | MAP-004 |
+| KOI-002 | Koï : dos vers le haut, plus de « points » dans les bassins, koï attaquables (mort, retour après 20 s, +5 pièces au tueur côté serveur) | Colin (IA) | haute | En vérification | P7 | KOI-001 |
+| DIVIN-001 | Forgeron : acheter les armes Divin (Robux) dans sa vitrine ; armes et tenues rachetables (exemplaire en plus pour un futur échange), avertissement avant | Colin (IA) | haute | En vérification | P7 | NPC-001, FX-002 |
+| TRADE-001 | Échanges entre joueurs : demande (T / `/echange`), offres objets + pièces, Robux contre Robux, double validation + compte à rebours 4 s, anti-arnaque (version, blocage 3 s), indice d'équité, transfert serveur + sauvegarde | Colin (IA) | haute | En vérification | P7 | DIVIN-001 |
+| TRADE-002 | Échange réparé (UserId négatifs des tests Studio refusés par `Net.T.userId`) ; bouton « Échange » dans le menu principal (liste des joueurs + recherche), carte de demande en bas à droite, plus de limite de distance | Colin (IA) | haute | En vérification | P7 | TRADE-001 |
+| SAFE-001 | Lobby sans PvP : dégâts joueur → joueur seulement entre joueurs du match actif (`DamageService.CanDamage`, `CombatConfig.PvP`) ; koï, destructibles, mannequins toujours attaquables | Colin (IA) | haute | En vérification | P3 | COMBAT-004 |
+| TRADE-003 | Échange demandé uniquement par le menu principal : invite « Échanger » (T) sur les joueurs et `/echange <nom>` retirées | Colin (IA) | haute | En vérification | P7 | TRADE-002 |
 
 ---
 
@@ -865,7 +907,8 @@ skin_blowgun_mukade   = { type = "BlowgunSkin", classId = "Blowgun", price = nil
 
 #### BAL-001 — Équilibrage des classes
 - **Description** : ajuster `CombatConfig` et `Shared/Classes` après des matchs Katana vs Shuriken ; consigner chaque changement dans `CHANGELOG.md`.
-- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : À faire
+- **Responsable** : Colin · 1re passe faite par l'IA de Hugo à sa demande (2026-12-12) · **Priorité** : moyenne · **Statut** : En vérification (relecture Colin, puis matchs réels à plusieurs)
+- **1re passe (2026-12-12)** : calcul du temps pour tuer (100 PV). Avant : Katana 1,2 s au corps à corps ; Shuriken tir simple 1,4 s au corps et 0,4 s en 3 têtes jusqu'à 160 studs ; triple tir 1 s à bout portant ; Éventail 3,45 s ; Sarbacane ~2,8 s (tête + corps). Changements : Shuriken tir simple recharge 0,2 -> 0,28 s, tête 34 -> 26, vitesse 340 -> 300, portée 160 -> 120 ; triple tir 13 -> 11 par shuriken (tête 26 -> 20) ; le camouflage s'arrête quand on lance (`Vanish.BreakOnAttack = true`) ; Éventail onde 26 -> 34, recharge 1,15 -> 1,0 s (3 ondes, 2 s). Katana et Sarbacane inchangés. Vérifié sur mannequin (34 par onde, tirs simples refusés sous 0,28 s, 11 par shuriken du triple tir). Copies d'avant : `ServerStorage/_Backup_BAL001`.
 - **Dépendances** : INT-001
 - **Dossiers / fichiers** : `Shared/Config/CombatConfig`, `Shared/Classes`
 - **Validation** : aucune classe ne gagne plus de 60 % des duels sur une série de tests.
@@ -975,3 +1018,46 @@ Date de toutes les tâches : 2026-12-05.
 #### FPS-010 — Animations définitives
 - **Description** : animations FPS et troisième personne définitives (repos, marche, course, sauts, attaques, parade, dash, esquive, tirs, recharge, inspection) d'après les vidéos de référence de Hugo ; publication depuis le compte de Colin.
 - **Statut** : En attente des vidéos de référence (en attendant, animations procédurales FPS améliorées le 2026-12-05 : coups alternés, lancers, recharge, effets de caméra, place v66)
+
+#### TRADE-002 / SAFE-001 — Échange réparé, bouton menu, lobby sans PvP (Colin, IA, 2026-12-13)
+- **À relire par Hugo** : aucun fichier de Hugo modifié. Le bouton « Échange » est ajouté **depuis** `Combat/TradeController` dans
+  `KS_Menus/Root/Hub/Column` (entrée `Item_Trade`, LayoutOrder 15) : si Hugo renomme `Root`, `Hub` ou `Column` de `UI/MainMenuController`,
+  le bouton n'apparaît plus (pas d'erreur). Il appelle `MainMenuController.SetVisible(false)` puis `TradeController.OpenPicker()`.
+- `TradeService` accepte les UserId négatifs (joueurs de test Studio) ; `Net` n'est pas modifié (`T.userId()` refuse toujours < 1).
+- `RoundService.IsInActiveMatch(player)` (nouveau, contrats v1.15), utilisé par `DamageService.CanDamage`.
+- Copies d'avant : `ServerStorage/_Backup_TRADE002` (TradeController, TradeService, TradeConfig, DamageService, CombatConfig, RoundService, TrainingService).
+- Reste à tester : vrai coup (sabre / shuriken / onde) entre 2 joueurs au lobby à la main, demande via le menu sur le jeu publié (vrais UserId).
+
+#### TRADE-003 — Échange par le menu principal seulement (Colin, IA, 2026-12-13)
+- `Combat/TradeController` ne pose plus de ProximityPrompt sur les joueurs et ne crée plus `/echange` (code gardé derrière
+  `TradeConfig.PlayerPrompt` / `ChatRequest`, false). `/echanges on|off` reste. Aucun changement serveur. Aucun fichier de Hugo touché.
+- Copies d'avant : `ServerStorage/_Backup_TRADE003` (TradeController, TradeConfig).
+
+#### QUEST-UI — Quêtes plus lisibles (Colin, IA, 2026-12-13)
+- **À relire par Hugo** : `UI/QuestsController` réécrit (même API : `Get`, `Changed`, nouveau `ShowTab(id)`), `Config/QuestConfig.Display`
+  (pictogramme et couleur par compteur ; `kills_<Classe>` prend le kanji et la couleur de `ClassPresentation`). Serveur inchangé.
+- Copies d'avant : `ServerStorage/_Backup_QUESTUI`. Capture : `katana-strike/captures/quest-ui-jour.jpg` sur le Mac de Colin (pas dans Git).
+
+#### AM-06 — Lot 6 économie (Colin, IA, 2026-12-13, D-060)
+- **À relire par Hugo** : `Progression/ShopService` (bloc AM-06 + `processReceipt` reconnaît les produits du lot 6), `Progression/ProgressionService`
+  (`AddXP` remplit aussi le passe), `UI/MainMenuController` (entrée « Offres »). Nouveaux : `Shared/Config/EconomyConfig`, `UI/OffersController`.
+- **Fait (2026-12-13)** : Colin a créé les 2 Developer Products ; ID dans `EconomyConfig` : `SeasonPass.PremiumProductId = 3744997536`
+  (« Passe de saison premium », 399 R$) et `StarterPack.ProductId = 3744997740` (« Pack de démarrage », 99 R$). Vérifié en Studio (place v327) : boutons en vente, bon productId renvoyé.
+- Copies d'avant : `ServerStorage/_Backup_AM06`.
+
+#### AM-07 — Lot 7 modes (Colin, IA, 2026-12-13, D-061)
+- **À relire par Hugo** : `Competitive/MatchmakingService` (`startPrivate`, Remote `StartPrivate`), `Competitive/MatchService` (mode `Private` sans effet,
+  événement `forceClass`, attribut `KS_PrivateMatch`), `Progression/QuestService` (éliminations seulement en match, pas en privée), `UI/MainMenuController` (entrée « Modes »).
+- **Colin (tes dossiers)** : nouveau `Combat/DuelService` ; `Combat/DamageService.CanDamage` (duel) ; `Combat/RoundService.classFor` (classe imposée) ;
+  `Combat/TrainingService` (ignore `KS_InDuel`, tutoriel « Y aller » / « terminé ») ; arène `Workspace/KS_DuelArena` (sol de terrain mis en « Ground » dessous, pin `PineNiwaki` décalé de 8 studs).
+- Nouveaux : `Shared/Config/ModesConfig`, `UI/ModesController`, `UI/TutorialController`. Copies d'avant : `ServerStorage/_Backup_AM07`.
+- **À tester à 2 joueurs** (Studio : Test > Serveur et clients, 2) : duel complet (file, compte à rebours, dégâts seulement entre les 2, mort, champion, série) ;
+  partie privée (groupe de 2, carte et manches, fin sans gain) ; événement (`KS_ForceEvent = "all_ninja"` sur ServerScriptService puis un match Unranked).
+
+#### AM-08 — Lot 8 social (Colin, IA, 2026-12-13, D-062)
+- **À relire par Hugo** : `Config/ItemConfig` (5 emotes), `Config/EconomyConfig` (emotes dans l'offre du jour et 3 paliers premium), `Competitive/MatchService`
+  (`matchHistory`, `ClanService.AddWin`), `Core/ProfileSyncService`, `Social/FriendService` (carte enrichie), `UI/SocialController` (profil d'un ami),
+  `UI/ProfileController` (section PROFIL + DERNIERS MATCHS), `UI/MainMenuController` (entrée « Clan »).
+- **Colin (tes dossiers)** : `Combat/OverheadController` (`[TAG]` devant le pseudo).
+- Nouveaux : `Shared/Config/SocialConfig`, `Social/EmoteService`, `Social/ClanService`, `UI/EmoteController`, `UI/ClanController`. Copies d'avant : `ServerStorage/_Backup_AM08`.
+- À tester à 2 joueurs : l'autre joueur voit l'emote (animation + bulle) et le tag `[TAG]` ; rejoindre le clan d'un autre ; victoire en match comptée pour le clan.
