@@ -24,6 +24,7 @@
 	skin_blowgun_ninigi = { type = "BlowgunSkin", classId = "Blowgun", name = "Ninigi, l'envoyé du ciel", rarity = "Divin", price = nil, arsenal = true, productId = 3744128690 }, -- Developer Product (399 R$), jamais en caisse
 	skin_blowgun_takemikazuchi = { type = "BlowgunSkin", classId = "Blowgun", name = "Foudre de Takemikazuchi", rarity = "Divin", price = nil, arsenal = true, productId = 3744128661 }, -- Developer Product (399 R$), jamais en caisse
 	skin_blowgun_uzume = { type = "BlowgunSkin", classId = "Blowgun", name = "Danse d'Uzume", rarity = "Divin", price = nil, arsenal = true, productId = 3744128717 }, -- Developer Product (399 R$), jamais en caisse
+	skin_blowgun_fondateur = { type = "BlowgunSkin", classId = "Blowgun", name = "Souffle du Fondateur", rarity = "Fondateur", price = nil, arsenal = true, exclusive = true }, -- FOND-001 : code FONDATEUR uniquement (jamais en caisse, en vente ni recyclable)
 	-- Arsenal · Fan
 	skin_fan_bambou = { type = "FanSkin", classId = "Fan", name = "Éventail de bambou", rarity = "Commun", price = nil, arsenal = true },
 	skin_fan_gunsen = { type = "FanSkin", classId = "Fan", name = "Gunsen de fer", rarity = "Commun", price = nil, arsenal = true },
@@ -49,6 +50,7 @@
 	skin_fan_kannon = { type = "FanSkin", classId = "Fan", name = "Mille bras de Kannon", rarity = "Divin", price = nil, arsenal = true, productId = 3744128508 }, -- Developer Product (399 R$), jamais en caisse
 	skin_fan_ryugu = { type = "FanSkin", classId = "Fan", name = "Palais de Ryūgū", rarity = "Divin", price = nil, arsenal = true, productId = 3744128568 }, -- Developer Product (399 R$), jamais en caisse
 	skin_fan_tenjin = { type = "FanSkin", classId = "Fan", name = "Tenjin céleste", rarity = "Divin", price = nil, arsenal = true, productId = 3744128604 }, -- Developer Product (399 R$), jamais en caisse
+	skin_fan_fondateur = { type = "FanSkin", classId = "Fan", name = "Éventail impérial du Fondateur", rarity = "Fondateur", price = nil, arsenal = true, exclusive = true }, -- FOND-001 : code FONDATEUR uniquement (jamais en caisse, en vente ni recyclable)
 	-- Arsenal · Katana
 	skin_katana_ashigaru = { type = "KatanaSkin", classId = "Katana", name = "Sabre d'ashigaru", rarity = "Commun", price = nil, arsenal = true },
 	skin_katana_bokken = { type = "KatanaSkin", classId = "Katana", name = "Bokken de chêne", rarity = "Commun", price = nil, arsenal = true },
@@ -74,6 +76,7 @@
 	skin_katana_izanagi = { type = "KatanaSkin", classId = "Katana", name = "Lame d'Izanagi", rarity = "Divin", price = nil, arsenal = true, productId = 3744128389 }, -- Developer Product (399 R$), jamais en caisse
 	skin_katana_kusanagi = { type = "KatanaSkin", classId = "Katana", name = "Kusanagi, l'épée des cieux", rarity = "Divin", price = nil, arsenal = true, productId = 3744127825 }, -- Developer Product (399 R$), jamais en caisse
 	skin_katana_totsuka = { type = "KatanaSkin", classId = "Katana", name = "Totsuka divine", rarity = "Divin", price = nil, arsenal = true, productId = 3744128365 }, -- Developer Product (399 R$), jamais en caisse
+	skin_katana_fondateur = { type = "KatanaSkin", classId = "Katana", name = "Tenka, la lame du Fondateur", rarity = "Fondateur", price = nil, arsenal = true, exclusive = true }, -- FOND-001 : code FONDATEUR uniquement (jamais en caisse, en vente ni recyclable)
 	-- Arsenal · Shuriken
 	skin_shuriken_bo = { type = "ShurikenSkin", classId = "Shuriken", name = "Bō-shuriken", rarity = "Commun", price = nil, arsenal = true },
 	skin_shuriken_happo = { type = "ShurikenSkin", classId = "Shuriken", name = "Hachi-hō de fer", rarity = "Commun", price = nil, arsenal = true },
@@ -99,4 +102,5 @@
 	skin_shuriken_bishamon = { type = "ShurikenSkin", classId = "Shuriken", name = "Kunaï de Bishamon", rarity = "Divin", price = nil, arsenal = true, productId = 3744128481 }, -- Developer Product (399 R$), jamais en caisse
 	skin_shuriken_kagutsuchi = { type = "ShurikenSkin", classId = "Shuriken", name = "Étoile de Kagutsuchi", rarity = "Divin", price = nil, arsenal = true, productId = 3744128442 }, -- Developer Product (399 R$), jamais en caisse
 	skin_shuriken_yata = { type = "ShurikenSkin", classId = "Shuriken", name = "Miroir Yata", rarity = "Divin", price = nil, arsenal = true, productId = 3744128412 }, -- Developer Product (399 R$), jamais en caisse
+	skin_shuriken_fondateur = { type = "ShurikenSkin", classId = "Shuriken", name = "Sceau du Fondateur", rarity = "Fondateur", price = nil, arsenal = true, exclusive = true }, -- FOND-001 : code FONDATEUR uniquement (jamais en caisse, en vente ni recyclable)
 	-- ARSENAL-001 fin

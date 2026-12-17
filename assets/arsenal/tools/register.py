@@ -16,8 +16,8 @@ OUT = os.path.join(ROOT, "arsenal", "luau", "ItemConfig_arsenal.luau")
 
 TYPE = {"Katana": "KatanaSkin", "Shuriken": "ShurikenSkin", "Fan": "FanSkin", "Blowgun": "BlowgunSkin"}
 CLASS_CRATE = {"Katana": "crate_katana", "Shuriken": "crate_shuriken", "Fan": "crate_eventail", "Blowgun": "crate_sarbacane"}
-LABEL = {"Commun": "Commun", "Rare": "Rare", "Epique": "Épique", "Legendaire": "Légendaire", "Mythique": "Mythique", "Divin": "Divin"}
-ORDER = ["Commun", "Rare", "Epique", "Legendaire", "Mythique", "Divin"]
+LABEL = {"Commun": "Commun", "Rare": "Rare", "Epique": "Épique", "Legendaire": "Légendaire", "Mythique": "Mythique", "Divin": "Divin", "Fondateur": "Fondateur"}
+ORDER = ["Commun", "Rare", "Epique", "Legendaire", "Mythique", "Divin", "Fondateur"]
 PRODUCTS = os.path.join(ROOT, "arsenal", "export", "product_ids.json")  # Divin : { itemId: productId }
 
 
@@ -35,8 +35,9 @@ products = {k: v for k, v in json.load(open(PRODUCTS)).items() if not k.startswi
 cfg = json.load(open(CRATES))
 crates = {c["id"]: c for c in cfg["crates"]}
 added = 0
+NO_CRATE = ("Divin", "Fondateur")  # Divin = Robux ; Fondateur = code FONDATEUR (CodeConfig) : jamais en caisse
 for m in weapons:
-    if m["rarity"] == "Divin":
+    if m["rarity"] in NO_CRATE:
         continue
     for cid in ("crate_ronin", CLASS_CRATE[m["classId"]]):
         pool = crates[cid]["pool"].setdefault(m["rarity"], [])
@@ -44,10 +45,10 @@ for m in weapons:
             pool.append(m["itemId"])
             added += 1
 # garde-fou : aucune arme Divin dans aucune caisse
-divin = {m["itemId"] for m in weapons if m["rarity"] == "Divin"}
+divin = {m["itemId"] for m in weapons if m["rarity"] in NO_CRATE}
 for c in cfg["crates"]:
     for r, pool in c["pool"].items():
-        assert r != "Divin", f"rareté Divin dans {c['id']}"
+        assert r not in NO_CRATE, f"rareté {r} dans {c['id']}"
         bad = divin.intersection(pool)
         assert not bad, f"arme Divin dans {c['id']} : {bad}"
 json.dump(cfg, open(CRATES, "w"), ensure_ascii=False, indent=2)
@@ -59,6 +60,8 @@ for m in weapons:
         cur = m["classId"]
         lines.append(f"\t-- Arsenal · {cur}")
     tail = " },"
+    if m["rarity"] == "Fondateur":
+        tail = ", exclusive = true }, -- FOND-001 : code FONDATEUR uniquement (jamais en caisse, en vente ni recyclable)"
     if m["rarity"] == "Divin":
         tail = f", productId = {int(products.get(m['itemId'], 0))} }}, -- Developer Product (399 R$), jamais en caisse"
     lines.append(f"\t{m['itemId']} = {{ type = {lstr(TYPE[m['classId']])}, classId = {lstr(m['classId'])}, "

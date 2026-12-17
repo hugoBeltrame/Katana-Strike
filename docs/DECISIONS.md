@@ -3,6 +3,20 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-066 — Skins Fondateur (un par classe), code FONDATEUR (FOND-001)
+- **Date** : 2026-12-17 · **Statut** : Acceptée (Colin, propriétaire du jeu, « feu vert » au plan) · IA de Colin
+- **4 skins** (un par classe, choix recommandé faute de réponse sur « un par arme ») : Tenka, la lame du Fondateur (katana),
+  Sceau du Fondateur (shuriken), Éventail impérial du Fondateur, Souffle du Fondateur (sarbacane). Faits dans Blender
+  (`assets/arsenal/blender/weapons_fondateur.py`, construits en direct dans la scène Blender ouverte de Colin par le module MCP
+  Blender, `live_fondateur.py`), 6 000 à 12 000 triangles, noir laqué / or royal / rouge impérial Neon. Même chaîne que
+  l'Arsenal (D-050) : Open Cloud (asset 117240317920265, inséré par `insert_asset` : `InsertService:LoadAsset` est maintenant
+  refusé) → `WeaponImporter` → `Assets/Cosmetics/<ItemId>`.
+- **Rareté `Fondateur`** (`ItemConfig.RarityOrder`, au sommet, couleur or, dégradé rouge → or → noir) ; `exclusive = true` :
+  jamais en caisse (absent de `CrateConfig`, `register.py` refuse), jamais en vente, non recyclable, jamais donné aux bots.
+- **Obtention** : uniquement le code `FONDATEUR` (`CodeConfig.Codes`, système existant D-029 : serveur, une fois par joueur,
+  `redeemedCodes`), qui donne les 4 skins. Aura propre (`SkinFxController`, `RARITY_FX.Fondateur`, or et rouge).
+- **Hugo, à relire** : `ItemConfig` (4 lignes + couleur / dégradé / ordre), `CodeConfig` (1 code). Copies : `ServerStorage/_Backup_FOND001`.
+
 ## D-050 — Arsenal : 96 armes Blender (4 par rareté × 6 raretés × 4 classes), Divin en Robux (ARSENAL-001)
 - **Date** : 2026-12-12 · **Statut** : Acceptée (Colin, propriétaire du jeu) · IA de Colin · **Hugo, à relire**
 - **Autorisation** : Colin autorise l'IA de Colin à modifier les dossiers de Hugo pour ce chantier (`ItemConfig`, caisses,
