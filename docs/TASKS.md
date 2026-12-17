@@ -1,6 +1,6 @@
 # TASKS — Katana Strike
 
-> Dernière mise à jour du fichier : 2026-12-05 (fin des fondations CORE)
+> Dernière mise à jour du fichier : 2026-12-06 (CRATE-001, CRATE-002, CRATE-003 le 2026-12-11)
 > **Avant de commencer une tâche** : `git pull`, vérifier les dépendances, passer le statut à « En cours », commit + push.
 > **Après** : tester, passer à « En vérification » ou « Terminé », mettre à jour la date, `CHANGELOG.md`, et `HANDOFF.md` si important.
 
@@ -64,6 +64,12 @@
 | COS-001 | Modèles des cosmétiques et application au spawn | Colin | basse | Terminé | P5 | INV-001, COMBAT-006 |
 | COS-002 | Katanas 3D (Blender) pour les skins | Colin | basse | Terminé | P5 | COS-001 |
 | COS-003 | Ajouter `skin_katana_or` dans `ItemConfig` | Hugo | basse | Terminé | P5 | COS-002 |
+| COS-004 | 16 skins d'armes par rareté (importés dans Studio, animés ; ItemConfig en attente) | Colin | basse | En vérification | P5 | COS-002 |
+| COS-005 | ItemConfig + types `FanSkin` / `BlowgunSkin` pour les 16 skins COS-004 (D-036) | Hugo | basse | Terminé | P5 | COS-004 |
+| CRATE-001 | Caisses de skins : raretés, probabilités, pity, tirage, animations Blender | Colin | moyenne | Terminé | P5 | COS-004 |
+| CRATE-002 | Caisses de skins : achat, inventaire, ouverture (DataService, boutique, inventaire, remotes) | Hugo | moyenne | En vérification | P5 | CRATE-001, COS-005 |
+| CRATE-003 | Une caisse par sorte : Katana, Éventail, Sarbacane, Shuriken, Titres, Effets ; 15 titres et 9 effets nouveaux ; pity par caisse (D-046). Posé par l'IA de Colin dans `ItemConfig`, `ShopController`, `AdminCommandService` : **Hugo, à relire** | Colin (IA) | moyenne | En vérification | P5 | CRATE-002, COS-006 |
+| CRATE-004 | Menus sans saut ni attaque ; titre au centre de l'écran ; effet montré et porté sur l'arme équipée, trajectoires et textures Blender (D-047). `InventoryController` (Hugo) modifié à la demande de Colin : **Hugo, à relire** | Colin (IA) | moyenne | En vérification | P5 | CRATE-003 |
 | MMR-001 | UnrankedMMRService (MMR caché) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-001 | RankConfig et RankedService (MMR, rangs, divisions) | Hugo | haute | Terminé | P6 | DATA-001 |
 | RANK-002 | Déblocage du Ranked (10 victoires) | Hugo | haute | Terminé | P6 | MATCH-002 |
@@ -100,6 +106,7 @@
 | FPS-010 | Animations définitives FPS (après les vidéos de référence) | Hugo | moyenne | En attente | P3 | FPS-001 à FPS-009 |
 | UI-011 | Menu « Choisissez votre voie » (4 classes), sauvegarde de la classe, réticules par classe | Hugo | haute | En vérification | P3 | FPS-014 |
 | OUTFIT-002 | Bras de la tenue en 1re personne + touche H pour masquer arme, bras et barre de compétences (D-049) | Colin (IA) | moyenne | En vérification | P5 | OUTFIT-001 |
+| ARSENAL-001 | Arsenal : 96 armes Blender, 4 par rareté × 6 raretés × 4 classes, Divin en Robux (D-068) | Colin (IA, accord de Colin pour les dossiers de Hugo) | haute | En vérification (6/6 vagues faites ; 16 produits Robux Divin créés) | P5 | CRATE-003, OUTFIT-001 |
 | OUTFIT-001 | Tenues complètes par classe (24, 6 raretés dont Divin en Robux), PNJ et boutique Kimono (D-048) | Colin (IA, accord de Colin pour les dossiers de Hugo) | haute | En vérification | P5 | CRATE-003 |
 | COS-010 | Animations liées au skin : gerbes synchronisées, traînées et lueur aux couleurs du skin (D-044) | Hugo (IA) | haute | En vérification | P8 | COS-009 |
 | COS-009 | 30 inspections spectaculaires (arme libre devant la caméra), vérifiées en FPS (D-043) | Hugo (IA) | haute | En vérification | P8 | COS-008 |
@@ -602,6 +609,68 @@
 - **Dossiers / fichiers** : `ReplicatedStorage/Shared/Config/ItemConfig`
 - **Validation** : le katana Or apparaît dans la boutique et s'équipe.
 - **Date** : 2026-12-05
+
+#### COS-004 — 16 skins d'armes par rareté (Blender, en stock)
+- **Description** : demande de Colin (2026-12-06). 4 classes (Katana, Éventail, Sarbacane, Ninja = Shuriken) × 4 raretés (Commun/Rare, Épique, Légendaire, Mythique). Géométrie propre à chaque skin (aucun recolor), rig à os rigides et 4 animations par skin (Equip, Idle en boucle, Attack, Inspect ; 30 i/s, position + rotation seulement). Katana : `skin_katana_shirasaya`, `_oni`, `_homura`, `_tenku`. Éventail : `skin_fan_tessen`, `_karasu`, `_raijin`, `_fujin`. Sarbacane : `skin_blowgun_bambou`, `_vipere`, `_jade`, `_mukade`. Shuriken : `skin_shuriken_hira`, `_fuma`, `_lotus`, `_eclipse`. **Pas encore importés ni branchés** (HUD, inventaire, boutique, `ItemConfig` inchangés).
+- **Responsable** : Colin · **Priorité** : basse · **Statut** : En vérification — 16/16 modèles importés et rangés dans `Assets/Cosmetics/<ItemId>` (échelle, rotation de 180°, couleurs, `Handle`, Neon corrigés), 64 animations en `KeyframeSequence` dans `Assets/Animations/WeaponSkins`, `Combat/WeaponSkinAnimator` branché (viewmodel + arme tenue, Equip / Idle / Attack / Inspect). Testé en playtest Studio sur 1 skin par classe (Oni, Raijin, Vipère, Éclipse) + Homura (éclats animés), aucune erreur. `skin_katana_homura.fbx` corrigé (maillages `Shard1/2/3` renommés `Blade1/2/3`, ils avaient le nom de leurs os) puis réimporté. **Reste** : vrai test en jeu après COS-005 (Hugo)
+- **Dépendances** : COS-002
+- **Dossiers / fichiers** : fichiers du projet `combat/skins-armes/` (README, `.blend` rangé Classe > Rareté > Skin, FBX modèle + 1 FBX par animation, `skins_meta.json` / `.csv`, `WeaponSkinsStock.luau`, rendus, vidéos, scripts). Cible à l'import : `Assets/Cosmetics/<ItemId>` et `Assets/Animations/WeaponSkins/<ItemId>` (Colin).
+- **Pour Hugo (plus tard)** : ItemId à ajouter dans `ItemConfig` ; types `FanSkin` / `BlowgunSkin` et emplacements équipés correspondants à créer (changement de contrat).
+- **Validation** : chaque skin s'importe comme rig dans Studio, les 4 animations se jouent sur l'arme, `Handle` présent. Test en jeu réel (skin acheté puis équipé) après COS-005.
+- **Date** : 2026-12-06
+
+#### COS-005 — ItemConfig pour les 16 skins COS-004 (Hugo)
+- **Description** : demande de Colin (2026-12-06). Ajouter les 16 ItemId de COS-004 dans `ItemConfig` et créer les types `FanSkin` / `BlowgunSkin` avec leurs emplacements équipés (`fanSkin`, `blowgunSkin` dans `GetEquipped`, `Unequip`, profil). C'est un **changement de contrat** (`API_CONTRACTS.md` §5–6 + entrée `DECISIONS.md`) : accord de Hugo requis. Colin ne touche ni `ItemConfig`, ni `InventoryService`, ni les contrats.
+- **Responsable** : Hugo · **Priorité** : basse · **Statut** : En attente (accord de Hugo)
+- **Dépendances** : COS-004 (modèles dans `Assets/Cosmetics/<ItemId>` ; un ItemId sans modèle donne l'arme par défaut, sans erreur)
+- **Remarque** : Éventail et Sarbacane ne sont pas des classes jouables en V1 (CLAUDE.md §1). Les 8 skins `FanSkin` / `BlowgunSkin` peuvent rester hors vente (`price = nil`) tant que ces classes n'existent pas ; à décider par Hugo.
+- **Bloc proposé** (prix indicatifs, repère : `skin_katana_or` Légendaire = 2000 ; format `[ItemId] = { type, classId?, price, rarity, displayName, assetPath }`) :
+```lua
+-- COS-004 · Katana
+skin_katana_shirasaya = { type = "KatanaSkin", classId = "Katana", price = 500,  rarity = "Rare",       displayName = "Shirasaya de Cerisier",           assetPath = "Assets/Cosmetics/skin_katana_shirasaya" },
+skin_katana_oni       = { type = "KatanaSkin", classId = "Katana", price = 1000, rarity = "Epique",     displayName = "Kiba de l'Oni",                    assetPath = "Assets/Cosmetics/skin_katana_oni" },
+skin_katana_homura    = { type = "KatanaSkin", classId = "Katana", price = 2000, rarity = "Legendaire", displayName = "Homura, la Lame Brisée",           assetPath = "Assets/Cosmetics/skin_katana_homura" },
+skin_katana_tenku     = { type = "KatanaSkin", classId = "Katana", price = 3500, rarity = "Mythique",   displayName = "Tenkū, la Lame Céleste",           assetPath = "Assets/Cosmetics/skin_katana_tenku" },
+-- COS-004 · Shuriken (classe « Ninja » du stock)
+skin_shuriken_hira    = { type = "ShurikenSkin", classId = "Shuriken", price = 500,  rarity = "Rare",       displayName = "Hira-Shuriken d'Argent",     assetPath = "Assets/Cosmetics/skin_shuriken_hira" },
+skin_shuriken_fuma    = { type = "ShurikenSkin", classId = "Shuriken", price = 1000, rarity = "Epique",     displayName = "Fūma Démoniaque",            assetPath = "Assets/Cosmetics/skin_shuriken_fuma" },
+skin_shuriken_lotus   = { type = "ShurikenSkin", classId = "Shuriken", price = 2000, rarity = "Legendaire", displayName = "Lotus Tournoyant",           assetPath = "Assets/Cosmetics/skin_shuriken_lotus" },
+skin_shuriken_eclipse = { type = "ShurikenSkin", classId = "Shuriken", price = 3500, rarity = "Mythique",   displayName = "Éclipse Noire",              assetPath = "Assets/Cosmetics/skin_shuriken_eclipse" },
+-- COS-004 · Éventail (nouveau type, classe non jouable en V1 : hors vente proposé)
+skin_fan_tessen       = { type = "FanSkin", classId = "Fan", price = nil, rarity = "Rare",       displayName = "Tessen Laqué",               assetPath = "Assets/Cosmetics/skin_fan_tessen" },
+skin_fan_karasu       = { type = "FanSkin", classId = "Fan", price = nil, rarity = "Epique",     displayName = "Aile du Tengu Corbeau",      assetPath = "Assets/Cosmetics/skin_fan_karasu" },
+skin_fan_raijin       = { type = "FanSkin", classId = "Fan", price = nil, rarity = "Legendaire", displayName = "Roue du Raijin",             assetPath = "Assets/Cosmetics/skin_fan_raijin" },
+skin_fan_fujin        = { type = "FanSkin", classId = "Fan", price = nil, rarity = "Mythique",   displayName = "Fūjin, l'Œil du Typhon",     assetPath = "Assets/Cosmetics/skin_fan_fujin" },
+-- COS-004 · Sarbacane (nouveau type, classe non jouable en V1 : hors vente proposé)
+skin_blowgun_bambou   = { type = "BlowgunSkin", classId = "Blowgun", price = nil, rarity = "Rare",       displayName = "Fukiya de Bambou Noble",           assetPath = "Assets/Cosmetics/skin_blowgun_bambou" },
+skin_blowgun_vipere   = { type = "BlowgunSkin", classId = "Blowgun", price = nil, rarity = "Epique",     displayName = "Crochet de la Vipère",             assetPath = "Assets/Cosmetics/skin_blowgun_vipere" },
+skin_blowgun_jade     = { type = "BlowgunSkin", classId = "Blowgun", price = nil, rarity = "Legendaire", displayName = "Souffle de Jade",                  assetPath = "Assets/Cosmetics/skin_blowgun_jade" },
+skin_blowgun_mukade   = { type = "BlowgunSkin", classId = "Blowgun", price = nil, rarity = "Mythique",   displayName = "Ōmukade, le Mille-Pattes Céleste", assetPath = "Assets/Cosmetics/skin_blowgun_mukade" },
+```
+  Vérifier les noms de rareté déjà utilisés dans `ItemConfig` (le stock utilise `Rare` / `Epique` / `Legendaire` / `Mythique`) et les aligner.
+- **Validation** : les 8 skins Katana / Shuriken achetables (ou donnés en test) et équipables ; `GetEquipped` inchangé pour les emplacements existants.
+#### CRATE-001 — Caisses de skins : tirage et animations (Colin)
+- **Description** : config des raretés et des taux (Mythique ≈ 1 sur 300 en moyenne, pity), module de tirage pur et testé,
+  animations d'ouverture faites dans Blender (caisse, montée en tension, ouverture, révélation selon la rareté), lecteur
+  client de l'animation. Brouillons dans `assets/caisses/` (voir son README).
+- **Responsable** : Colin · **Priorité** : moyenne · **Statut** : En vérification — fait hors Studio : config, tirage,
+  calibrage + simulation (4,5 M d'ouvertures, tous les contrôles OK), caisse et 4 animations Blender, export FBX + données,
+  vidéos d'aperçu, `CrateReveal`, `PrepareCrate`. **Reste à faire dans Studio** : Import 3D de `Caisse_Ronin.fbx`,
+  `PrepareCrate`, poser `CrateReveal` + `CrateAnimData`, lancer `_TestCrateRoll`, jouer les 4 raretés (D-045).
+- **Dépendances** : COS-004 (les 16 skins)
+- **Dossiers / fichiers** : `Assets/Cosmetics/Crates`, `Assets/VFX/CrateReveal`, `Shared/Config/CrateConfig` (dossier à confirmer avec Hugo)
+- **Date** : 2026-12-06
+
+#### CRATE-002 — Caisses de skins : achat, inventaire, ouverture (Hugo)
+- **Description** : acheter des caisses en pièces, les garder dans l'inventaire (avec quantité), les ouvrir depuis l'inventaire
+  (caisse retirée, skin tiré et donné dans la même mise à jour), taux affichés avant l'achat. Code proposé par l'IA de Colin
+  dans `assets/caisses/hugo/` : **rien n'est posé dans les dossiers de Hugo sans son accord**.
+- **Responsable** : Hugo · **Priorité** : moyenne · **Statut** : En vérification — **posé dans Studio le 2026-12-06 par l'IA de Colin, à la demande de Colin, sans l'accord préalable de Hugo : Hugo doit relire** (place v191, copies de ses 7 scripts dans `ServerStorage/_Backup_CRATE002`). Testé en Play : boutique avec taux, achat ×1/×5/×10, refus de pièces, ouverture depuis l'inventaire avec animation, pity, doublon remboursé, double clic refusé. Ancien texte : En attente — accord de Hugo sur le schéma du profil
+  (`inventory.crates`, `crateState`), les remotes `Progression/BuyCrate`, `OpenCrate`, `GetCrateOdds`, le prix des caisses
+  et les pages Boutique / Inventaire. Les 16 skins sont déjà dans `ItemConfig` (COS-005, D-036).
+- **Dépendances** : CRATE-001, COS-005
+- **Dossiers / fichiers** : `Core/DataService`, `Progression/CrateService` (nouveau), `ShopService`, `InventoryService`, `Remotes/Progression`, `UI/ShopController`, `UI/InventoryController`
+- **Date** : 2026-12-06
 
 ### P6 — Compétition (Hugo)
 

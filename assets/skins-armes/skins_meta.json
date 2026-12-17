@@ -1,0 +1,1272 @@
+[
+ {
+  "ItemId": "skin_katana_shirasaya",
+  "DisplayName": "Shirasaya de Cerisier",
+  "ClassId": "Katana",
+  "Rarity": "Rare",
+  "Concept": "Monture shirasaya sans garde : bois de cerisier poli, lame miroir à gorge (bohi), fleurs de sakura incrustées en nacre, viroles d'argent.",
+  "ClassName": "Katana",
+  "RarityRank": 1,
+  "RarityName": "Commun / Rare",
+  "Collection": "Katana (Katana) / Katana > 1 Commun / Rare / skin_katana_shirasaya | Shirasaya de Cerisier",
+  "Bones": [
+   "Root"
+  ],
+  "Parts": [
+   "Blade",
+   "Root_bohi",
+   "Handle",
+   "Root_horn",
+   "Root_silver",
+   "Root_nacre"
+  ],
+  "Triangles": 2226,
+  "Animations": {
+   "Equip": {
+    "action": "skin_katana_shirasaya_Equip",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.8,
+    "Description": "Dégainé iaijutsu à l'horizontale puis coup de poignet (chiburi)",
+    "Fbx": "Katana/1_Commun-Rare/skin_katana_shirasaya/skin_katana_shirasaya_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_katana_shirasaya_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Respiration lente de la lame",
+    "Fbx": "Katana/1_Commun-Rare/skin_katana_shirasaya/skin_katana_shirasaya_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_katana_shirasaya_Attack",
+    "frames": 22,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.73,
+    "Description": "Coupe horizontale rapide façon iai",
+    "Fbx": "Katana/1_Commun-Rare/skin_katana_shirasaya/skin_katana_shirasaya_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_katana_shirasaya_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Pointe levée vers le ciel, rotation, puis tour complet",
+    "Fbx": "Katana/1_Commun-Rare/skin_katana_shirasaya/skin_katana_shirasaya_Inspect.fbx"
+   }
+  },
+  "Folder": "Katana/1_Commun-Rare/skin_katana_shirasaya",
+  "ModelFbx": "Katana/1_Commun-Rare/skin_katana_shirasaya/skin_katana_shirasaya.fbx",
+  "Preview": "Katana/1_Commun-Rare/skin_katana_shirasaya/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_katana_oni",
+  "DisplayName": "Kiba de l'Oni",
+  "ClassId": "Katana",
+  "Rarity": "Epique",
+  "Concept": "Sabre démoniaque : lame large au dos en dents de scie, pointe en biseau, veines gravées rouge sang, garde en tête d'oni à cornes mobiles et crocs, pommeau en corne.",
+  "ClassName": "Katana",
+  "RarityRank": 2,
+  "RarityName": "Épique",
+  "Collection": "Katana (Katana) / Katana > 2 Épique / skin_katana_oni | Kiba de l'Oni",
+  "Bones": [
+   "Root",
+   "HornR",
+   "HornL"
+  ],
+  "Parts": [
+   "Blade",
+   "Root_vein",
+   "Handle",
+   "Root_iron",
+   "Root_diam",
+   "Root_bone",
+   "Root_eye",
+   "HornR_bone",
+   "HornR_iron",
+   "HornL_bone",
+   "HornL_iron"
+  ],
+  "Triangles": 4028,
+  "Animations": {
+   "Equip": {
+    "action": "skin_katana_oni_Equip",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.8,
+    "Description": "Dégainé, les cornes de l'oni se déploient d'un coup",
+    "Fbx": "Katana/2_Epique/skin_katana_oni/skin_katana_oni_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_katana_oni_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Cornes qui frémissent, balancement lourd",
+    "Fbx": "Katana/2_Epique/skin_katana_oni/skin_katana_oni_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_katana_oni_Attack",
+    "frames": 22,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.73,
+    "Description": "Coupe plus ample et plus lourde, cornes qui claquent",
+    "Fbx": "Katana/2_Epique/skin_katana_oni/skin_katana_oni_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_katana_oni_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Tour de lame, cornes qui s'écartent puis reviennent",
+    "Fbx": "Katana/2_Epique/skin_katana_oni/skin_katana_oni_Inspect.fbx"
+   }
+  },
+  "Folder": "Katana/2_Epique/skin_katana_oni",
+  "ModelFbx": "Katana/2_Epique/skin_katana_oni/skin_katana_oni.fbx",
+  "Preview": "Katana/2_Epique/skin_katana_oni/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_katana_homura",
+  "DisplayName": "Homura, la Lame Brisée",
+  "ClassId": "Katana",
+  "Rarity": "Legendaire",
+  "Concept": "Lame brisée en quatre éclats qui flottent en ligne, tenus par des flammes ; tranchant chauffé à blanc, garde soleil noir à rayons ondulés, braises en orbite.",
+  "ClassName": "Katana",
+  "RarityRank": 3,
+  "RarityName": "Légendaire",
+  "Collection": "Katana (Katana) / Katana > 3 Légendaire / skin_katana_homura | Homura, la Lame Brisée",
+  "Bones": [
+   "Root",
+   "Shard1",
+   "Shard2",
+   "Shard3",
+   "Flames",
+   "Embers"
+  ],
+  "Parts": [
+   "Blade",
+   "Root_hot",
+   "Shard1",
+   "Shard1_hot",
+   "Shard1_flame",
+   "Shard2",
+   "Shard2_hot",
+   "Shard2_flame",
+   "Shard3",
+   "Shard3_hot",
+   "Shard3_flame",
+   "Flames_flame",
+   "Root_core",
+   "Root_gold",
+   "Handle",
+   "Embers_core"
+  ],
+  "Triangles": 4678,
+  "Animations": {
+   "Equip": {
+    "action": "skin_katana_homura_Equip",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.8,
+    "Description": "Les trois éclats volent depuis l'air et se réassemblent en ligne",
+    "Fbx": "Katana/3_Legendaire/skin_katana_homura/skin_katana_homura_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_katana_homura_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Éclats en lévitation décalée, flammes vacillantes, braises en orbite",
+    "Fbx": "Katana/3_Legendaire/skin_katana_homura/skin_katana_homura_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_katana_homura_Attack",
+    "frames": 22,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.73,
+    "Description": "Coupe où les éclats suivent la lame avec retard (traînée)",
+    "Fbx": "Katana/3_Legendaire/skin_katana_homura/skin_katana_homura_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_katana_homura_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "La lame s'écarte en morceaux le long de son axe puis se ressoude",
+    "Fbx": "Katana/3_Legendaire/skin_katana_homura/skin_katana_homura_Inspect.fbx"
+   }
+  },
+  "Folder": "Katana/3_Legendaire/skin_katana_homura",
+  "ModelFbx": "Katana/3_Legendaire/skin_katana_homura/skin_katana_homura.fbx",
+  "Preview": "Katana/3_Legendaire/skin_katana_homura/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_katana_tenku",
+  "DisplayName": "Tenkū, la Lame Céleste",
+  "ClassId": "Katana",
+  "Rarity": "Mythique",
+  "Concept": "Lame ajourée en cadre d'or blanc avec un cristal d'étoile flottant en guise de fil, garde lune et soleil, halo d'étoiles tournant, deux anneaux orbitaux, gemme de pommeau en lévitation.",
+  "ClassName": "Katana",
+  "RarityRank": 4,
+  "RarityName": "Mythique",
+  "Collection": "Katana (Katana) / Katana > 4 Mythique / skin_katana_tenku | Tenkū, la Lame Céleste",
+  "Bones": [
+   "Root",
+   "Core",
+   "Gem",
+   "Halo",
+   "OrbitA",
+   "OrbitB"
+  ],
+  "Parts": [
+   "Blade",
+   "Root_star",
+   "Core_crystal",
+   "Root_moon",
+   "Root_gold",
+   "Handle",
+   "Root_navy",
+   "Gem_crystal",
+   "Gem_gold",
+   "Halo_gold",
+   "Halo_star",
+   "OrbitA_moon",
+   "OrbitA_star",
+   "OrbitB_moon",
+   "OrbitB_star"
+  ],
+  "Triangles": 6930,
+  "Animations": {
+   "Equip": {
+    "action": "skin_katana_tenku_Equip",
+    "frames": 28,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.93,
+    "Description": "Le cristal glisse dans le cadre, le halo et les anneaux s'allument en tournant",
+    "Fbx": "Katana/4_Mythique/skin_katana_tenku/skin_katana_tenku_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_katana_tenku_Idle",
+    "frames": 90,
+    "fps": 30,
+    "loop": true,
+    "seconds": 3.0,
+    "Description": "Halo et anneaux en rotation continue, gemme du pommeau qui tourne",
+    "Fbx": "Katana/4_Mythique/skin_katana_tenku/skin_katana_tenku_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_katana_tenku_Attack",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.8,
+    "Description": "Coupe, le cristal jaillit vers la pointe",
+    "Fbx": "Katana/4_Mythique/skin_katana_tenku/skin_katana_tenku_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_katana_tenku_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Le halo remonte le long de la lame en tournant puis redescend",
+    "Fbx": "Katana/4_Mythique/skin_katana_tenku/skin_katana_tenku_Inspect.fbx"
+   }
+  },
+  "Folder": "Katana/4_Mythique/skin_katana_tenku",
+  "ModelFbx": "Katana/4_Mythique/skin_katana_tenku/skin_katana_tenku.fbx",
+  "Preview": "Katana/4_Mythique/skin_katana_tenku/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_fan_tessen",
+  "DisplayName": "Tessen Laqué",
+  "ClassId": "Fan",
+  "Rarity": "Rare",
+  "Concept": "Éventail de guerre classique : 11 baleines de bois laqué noir, baleines de garde en fer incrusté d'or, feuille de washi plissée avec soleil rouge, rivet doré et gland de soie.",
+  "ClassName": "Éventail",
+  "RarityRank": 1,
+  "RarityName": "Commun / Rare",
+  "Collection": "Fan (Éventail) / Fan > 1 Commun / Rare / skin_fan_tessen | Tessen Laqué",
+  "Bones": [
+   "Root",
+   "Rib0",
+   "Rib1",
+   "Rib2",
+   "Rib3",
+   "Rib4",
+   "Rib5",
+   "Rib6",
+   "Rib7",
+   "Rib8",
+   "Rib9",
+   "Rib10",
+   "Tassel"
+  ],
+  "Parts": [
+   "Rib0_iron",
+   "Rib0_gold",
+   "Rib0_paper",
+   "Rib1_lacquer",
+   "Rib1_paper",
+   "Rib2_lacquer",
+   "Rib2_paper",
+   "Rib3_lacquer",
+   "Rib3_paper",
+   "Rib3_sun",
+   "Rib4_lacquer",
+   "Rib4_paper",
+   "Rib4_sun",
+   "Handle",
+   "Rib5_paper",
+   "Rib5_sun",
+   "Rib6_lacquer",
+   "Rib6_paper",
+   "Rib6_sun",
+   "Rib7_lacquer",
+   "Rib7_paper",
+   "Rib8_lacquer",
+   "Rib8_paper",
+   "Rib9_lacquer",
+   "Rib9_paper",
+   "Rib10_iron",
+   "Rib10_gold",
+   "Root_gold",
+   "Tassel_silk",
+   "Tassel_gold"
+  ],
+  "Triangles": 1466,
+  "Animations": {
+   "Equip": {
+    "action": "skin_fan_tessen_Equip",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.8,
+    "Description": "Sorti fermé puis ouvert d'un coup de poignet",
+    "Fbx": "Eventail/1_Commun-Rare/skin_fan_tessen/skin_fan_tessen_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_fan_tessen_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Léger éventement, gland qui se balance",
+    "Fbx": "Eventail/1_Commun-Rare/skin_fan_tessen/skin_fan_tessen_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_fan_tessen_Attack",
+    "frames": 22,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.73,
+    "Description": "Balayage ouvert de droite à gauche",
+    "Fbx": "Eventail/1_Commun-Rare/skin_fan_tessen/skin_fan_tessen_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_fan_tessen_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Fermé, retourné, puis rouvert baleine par baleine",
+    "Fbx": "Eventail/1_Commun-Rare/skin_fan_tessen/skin_fan_tessen_Inspect.fbx"
+   }
+  },
+  "Folder": "Eventail/1_Commun-Rare/skin_fan_tessen",
+  "ModelFbx": "Eventail/1_Commun-Rare/skin_fan_tessen/skin_fan_tessen.fbx",
+  "Preview": "Eventail/1_Commun-Rare/skin_fan_tessen/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_fan_karasu",
+  "DisplayName": "Aile du Tengu Corbeau",
+  "ClassId": "Fan",
+  "Rarity": "Epique",
+  "Concept": "Sept plumes d'acier noirci aux bords crantés, nervures gravées d'or, montées sur une garde en fer forgé ; pommeau en bec de corbeau, griffes autour du rivet.",
+  "ClassName": "Éventail",
+  "RarityRank": 2,
+  "RarityName": "Épique",
+  "Collection": "Fan (Éventail) / Fan > 2 Épique / skin_fan_karasu | Aile du Tengu Corbeau",
+  "Bones": [
+   "Root",
+   "Rib0",
+   "Rib1",
+   "Rib2",
+   "Rib3",
+   "Rib4",
+   "Rib5",
+   "Rib6"
+  ],
+  "Parts": [
+   "Feather0",
+   "Rib0_beak",
+   "Rib0_gold",
+   "Rib0_edge",
+   "Feather1",
+   "Rib1_beak",
+   "Rib1_gold",
+   "Rib1_edge",
+   "Feather2",
+   "Rib2_beak",
+   "Rib2_gold",
+   "Rib2_edge",
+   "Feather3",
+   "Rib3_beak",
+   "Rib3_gold",
+   "Rib3_edge",
+   "Feather4",
+   "Rib4_beak",
+   "Rib4_gold",
+   "Rib4_edge",
+   "Feather5",
+   "Rib5_beak",
+   "Rib5_gold",
+   "Rib5_edge",
+   "Feather6",
+   "Rib6_beak",
+   "Rib6_gold",
+   "Rib6_edge",
+   "Handle",
+   "Root_beak",
+   "Root_eye",
+   "Root_gold"
+  ],
+  "Triangles": 3036,
+  "Animations": {
+   "Equip": {
+    "action": "skin_fan_karasu_Equip",
+    "frames": 26,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.87,
+    "Description": "Les plumes se déplient en cascade",
+    "Fbx": "Eventail/2_Epique/skin_fan_karasu/skin_fan_karasu_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_fan_karasu_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Plumes qui frissonnent chacune à son rythme",
+    "Fbx": "Eventail/2_Epique/skin_fan_karasu/skin_fan_karasu_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_fan_karasu_Attack",
+    "frames": 22,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.73,
+    "Description": "Balayage, les plumes extérieures traînent",
+    "Fbx": "Eventail/2_Epique/skin_fan_karasu/skin_fan_karasu_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_fan_karasu_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Plumes repliées puis déployées une à une",
+    "Fbx": "Eventail/2_Epique/skin_fan_karasu/skin_fan_karasu_Inspect.fbx"
+   }
+  },
+  "Folder": "Eventail/2_Epique/skin_fan_karasu",
+  "ModelFbx": "Eventail/2_Epique/skin_fan_karasu/skin_fan_karasu.fbx",
+  "Preview": "Eventail/2_Epique/skin_fan_karasu/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_fan_raijin",
+  "DisplayName": "Roue du Raijin",
+  "ClassId": "Fan",
+  "Rarity": "Legendaire",
+  "Concept": "Éventail de guerre rigide en forme de tambour de tonnerre : anneau clouté, turbine de six pales courbes qui tourne, tomoe central en contre-rotation, éclairs flottants autour du cadre.",
+  "ClassName": "Éventail",
+  "RarityRank": 3,
+  "RarityName": "Légendaire",
+  "Collection": "Fan (Éventail) / Fan > 3 Légendaire / skin_fan_raijin | Roue du Raijin",
+  "Bones": [
+   "Root",
+   "Wheel",
+   "Tomoe",
+   "Bolts"
+  ],
+  "Parts": [
+   "Handle",
+   "Root_gold",
+   "Root_frame",
+   "Root_lacq",
+   "Wheel_vane",
+   "Wheel_frame",
+   "Tomoe_gold",
+   "Bolts_bolt"
+  ],
+  "Triangles": 5680,
+  "Animations": {
+   "Equip": {
+    "action": "skin_fan_raijin_Equip",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.8,
+    "Description": "La turbine démarre, les éclairs se mettent en place",
+    "Fbx": "Eventail/3_Legendaire/skin_fan_raijin/skin_fan_raijin_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_fan_raijin_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Turbine et tomoe en rotation inverse, éclairs qui crépitent",
+    "Fbx": "Eventail/3_Legendaire/skin_fan_raijin/skin_fan_raijin_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_fan_raijin_Attack",
+    "frames": 22,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.73,
+    "Description": "Balayage, turbine à pleine vitesse",
+    "Fbx": "Eventail/3_Legendaire/skin_fan_raijin/skin_fan_raijin_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_fan_raijin_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Face retournée pendant que tout tourne",
+    "Fbx": "Eventail/3_Legendaire/skin_fan_raijin/skin_fan_raijin_Inspect.fbx"
+   }
+  },
+  "Folder": "Eventail/3_Legendaire/skin_fan_raijin",
+  "ModelFbx": "Eventail/3_Legendaire/skin_fan_raijin/skin_fan_raijin.fbx",
+  "Preview": "Eventail/3_Legendaire/skin_fan_raijin/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_fan_fujin",
+  "DisplayName": "Fūjin, l'Œil du Typhon",
+  "ClassId": "Fan",
+  "Rarity": "Mythique",
+  "Concept": "Deux demi-éventails de lames-faux en spirale qui se referment en un vortex complet autour d'un œil de tempête flottant ; deux anneaux d'orbite, manche en double hélice, pommeau nuage.",
+  "ClassName": "Éventail",
+  "RarityRank": 4,
+  "RarityName": "Mythique",
+  "Collection": "Fan (Éventail) / Fan > 4 Mythique / skin_fan_fujin | Fūjin, l'Œil du Typhon",
+  "Bones": [
+   "Root",
+   "HalfA",
+   "HalfB",
+   "Eye",
+   "RingA",
+   "RingB"
+  ],
+  "Parts": [
+   "Handle",
+   "Root_dark",
+   "Root_gold",
+   "HalfA_blade",
+   "HalfA_wind",
+   "HalfA_gold",
+   "HalfB_blade",
+   "HalfB_wind",
+   "HalfB_gold",
+   "Eye_eye",
+   "Eye_iris",
+   "Eye_dark",
+   "RingA_gold",
+   "RingA_wind",
+   "RingB_gold",
+   "RingB_wind"
+  ],
+  "Triangles": 8640,
+  "Animations": {
+   "Equip": {
+    "action": "skin_fan_fujin_Equip",
+    "frames": 28,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.93,
+    "Description": "Le second demi-vortex pivote pour fermer le cercle, l'œil arrive au centre",
+    "Fbx": "Eventail/4_Mythique/skin_fan_fujin/skin_fan_fujin_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_fan_fujin_Idle",
+    "frames": 90,
+    "fps": 30,
+    "loop": true,
+    "seconds": 3.0,
+    "Description": "Vortex en rotation lente, l'œil regarde autour, anneaux d'orbite",
+    "Fbx": "Eventail/4_Mythique/skin_fan_fujin/skin_fan_fujin_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_fan_fujin_Attack",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.8,
+    "Description": "Balayage, vortex accéléré, l'œil se projette vers l'avant",
+    "Fbx": "Eventail/4_Mythique/skin_fan_fujin/skin_fan_fujin_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_fan_fujin_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Les deux moitiés se séparent et tournent en sens opposé",
+    "Fbx": "Eventail/4_Mythique/skin_fan_fujin/skin_fan_fujin_Inspect.fbx"
+   }
+  },
+  "Folder": "Eventail/4_Mythique/skin_fan_fujin",
+  "ModelFbx": "Eventail/4_Mythique/skin_fan_fujin/skin_fan_fujin.fbx",
+  "Preview": "Eventail/4_Mythique/skin_fan_fujin/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_blowgun_bambou",
+  "DisplayName": "Fukiya de Bambou Noble",
+  "ClassId": "Blowgun",
+  "Rarity": "Rare",
+  "Concept": "Bambou doré à nœuds marqués, ligatures de rotin laqué noir, embout et bouche en laiton ciselé, petit carquois à fléchettes suspendu par un cordon.",
+  "ClassName": "Sarbacane",
+  "RarityRank": 1,
+  "RarityName": "Commun / Rare",
+  "Collection": "Blowgun (Sarbacane) / Blowgun > 1 Commun / Rare / skin_blowgun_bambou | Fukiya de Bambou Noble",
+  "Bones": [
+   "Root",
+   "Quiver",
+   "Dart"
+  ],
+  "Parts": [
+   "Handle",
+   "Root_node",
+   "Root_rattan",
+   "Root_brass",
+   "Quiver_cord",
+   "Quiver_node",
+   "Quiver_fletch",
+   "Dart_brass",
+   "Dart_fletch"
+  ],
+  "Triangles": 9100,
+  "Animations": {
+   "Equip": {
+    "action": "skin_blowgun_bambou_Equip",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.8,
+    "Description": "Porté de la hanche à la bouche avec un demi-tour",
+    "Fbx": "Sarbacane/1_Commun-Rare/skin_blowgun_bambou/skin_blowgun_bambou_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_blowgun_bambou_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Balancement léger, carquois qui oscille",
+    "Fbx": "Sarbacane/1_Commun-Rare/skin_blowgun_bambou/skin_blowgun_bambou_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_blowgun_bambou_Attack",
+    "frames": 20,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.67,
+    "Description": "Inspiration, souffle sec, la fléchette part puis une nouvelle est en place",
+    "Fbx": "Sarbacane/1_Commun-Rare/skin_blowgun_bambou/skin_blowgun_bambou_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_blowgun_bambou_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Tube roulé sur lui-même pour montrer les ligatures",
+    "Fbx": "Sarbacane/1_Commun-Rare/skin_blowgun_bambou/skin_blowgun_bambou_Inspect.fbx"
+   }
+  },
+  "Folder": "Sarbacane/1_Commun-Rare/skin_blowgun_bambou",
+  "ModelFbx": "Sarbacane/1_Commun-Rare/skin_blowgun_bambou/skin_blowgun_bambou.fbx",
+  "Preview": "Sarbacane/1_Commun-Rare/skin_blowgun_bambou/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_blowgun_vipere",
+  "DisplayName": "Crochet de la Vipère",
+  "ClassId": "Blowgun",
+  "Rarity": "Epique",
+  "Concept": "Tube écaillé en serpent : rangs d'écailles gravées, tête de vipère à la bouche avec mâchoire articulée et crochets, capuchon de cobra dépliable, queue enroulée autour de la poignée.",
+  "ClassName": "Sarbacane",
+  "RarityRank": 2,
+  "RarityName": "Épique",
+  "Collection": "Blowgun (Sarbacane) / Blowgun > 2 Épique / skin_blowgun_vipere | Crochet de la Vipère",
+  "Bones": [
+   "Root",
+   "Jaw",
+   "HoodR",
+   "HoodL",
+   "Tail",
+   "Dart"
+  ],
+  "Parts": [
+   "Handle",
+   "Root_dark",
+   "Head",
+   "Root_eye",
+   "Root_fang",
+   "Jaw_belly",
+   "Jaw_mouth",
+   "Jaw_venom",
+   "HoodR_scale",
+   "HoodR_belly",
+   "HoodL_scale",
+   "HoodL_belly",
+   "Tail_dark",
+   "Dart_dark",
+   "Dart_venom"
+  ],
+  "Triangles": 6874,
+  "Animations": {
+   "Equip": {
+    "action": "skin_blowgun_vipere_Equip",
+    "frames": 26,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.87,
+    "Description": "Le capuchon du cobra s'ouvre, la mâchoire claque",
+    "Fbx": "Sarbacane/2_Epique/skin_blowgun_vipere/skin_blowgun_vipere_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_blowgun_vipere_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Queue qui ondule, la vipère sort la mâchoire de temps en temps",
+    "Fbx": "Sarbacane/2_Epique/skin_blowgun_vipere/skin_blowgun_vipere_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_blowgun_vipere_Attack",
+    "frames": 20,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.67,
+    "Description": "Mâchoire grande ouverte au tir, capuchon tendu",
+    "Fbx": "Sarbacane/2_Epique/skin_blowgun_vipere/skin_blowgun_vipere_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_blowgun_vipere_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Capuchon déployé en éventail, morsure dans le vide",
+    "Fbx": "Sarbacane/2_Epique/skin_blowgun_vipere/skin_blowgun_vipere_Inspect.fbx"
+   }
+  },
+  "Folder": "Sarbacane/2_Epique/skin_blowgun_vipere",
+  "ModelFbx": "Sarbacane/2_Epique/skin_blowgun_vipere/skin_blowgun_vipere.fbx",
+  "Preview": "Sarbacane/2_Epique/skin_blowgun_vipere/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_blowgun_jade",
+  "DisplayName": "Souffle de Jade",
+  "ClassId": "Blowgun",
+  "Rarity": "Legendaire",
+  "Concept": "Tube sans corps : six anneaux de jade sculptés qui lévitent autour d'un fil de poison lumineux, poignée d'or ajourée, couronne de quatre pétales mobiles à la bouche, lotus flottant à l'arrière.",
+  "ClassName": "Sarbacane",
+  "RarityRank": 3,
+  "RarityName": "Légendaire",
+  "Collection": "Blowgun (Sarbacane) / Blowgun > 3 Légendaire / skin_blowgun_jade | Souffle de Jade",
+  "Bones": [
+   "Root",
+   "Core",
+   "Ring0",
+   "Ring1",
+   "Ring2",
+   "Ring3",
+   "Ring4",
+   "Ring5",
+   "Petal0",
+   "Petal1",
+   "Petal2",
+   "Petal3",
+   "Lotus"
+  ],
+  "Parts": [
+   "Handle",
+   "Root_jadeD",
+   "Core_poison",
+   "Ring0_jade",
+   "Ring0_gold",
+   "Ring1_jade",
+   "Ring1_gold",
+   "Ring2_jade",
+   "Ring2_gold",
+   "Ring3_jade",
+   "Ring3_gold",
+   "Ring4_jade",
+   "Ring4_gold",
+   "Ring5_jade",
+   "Ring5_gold",
+   "Petal0_petal",
+   "Petal1_petal",
+   "Petal2_petal",
+   "Petal3_petal",
+   "Lotus_petal",
+   "Lotus_poison"
+  ],
+  "Triangles": 4624,
+  "Animations": {
+   "Equip": {
+    "action": "skin_blowgun_jade_Equip",
+    "frames": 26,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.87,
+    "Description": "Les anneaux de jade arrivent de l'arrière et s'alignent un à un",
+    "Fbx": "Sarbacane/3_Legendaire/skin_blowgun_jade/skin_blowgun_jade_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_blowgun_jade_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Vague de lévitation le long des anneaux, lotus qui tourne",
+    "Fbx": "Sarbacane/3_Legendaire/skin_blowgun_jade/skin_blowgun_jade_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_blowgun_jade_Attack",
+    "frames": 20,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.67,
+    "Description": "Onde de rotation qui court de l'arrière vers la bouche, pétales qui s'ouvrent",
+    "Fbx": "Sarbacane/3_Legendaire/skin_blowgun_jade/skin_blowgun_jade_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_blowgun_jade_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Les anneaux s'écartent en tournant, la couronne fleurit",
+    "Fbx": "Sarbacane/3_Legendaire/skin_blowgun_jade/skin_blowgun_jade_Inspect.fbx"
+   }
+  },
+  "Folder": "Sarbacane/3_Legendaire/skin_blowgun_jade",
+  "ModelFbx": "Sarbacane/3_Legendaire/skin_blowgun_jade/skin_blowgun_jade.fbx",
+  "Preview": "Sarbacane/3_Legendaire/skin_blowgun_jade/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_blowgun_mukade",
+  "DisplayName": "Ōmukade, le Mille-Pattes Céleste",
+  "ClassId": "Blowgun",
+  "Rarity": "Mythique",
+  "Concept": "Sarbacane vivante : carapace segmentée de mille-pattes géant en laque noire et or, 18 paires de pattes qui ondulent, tête à mandibules articulées et antennes, veine de venin violet lumineuse.",
+  "ClassName": "Sarbacane",
+  "RarityRank": 4,
+  "RarityName": "Mythique",
+  "Collection": "Blowgun (Sarbacane) / Blowgun > 4 Mythique / skin_blowgun_mukade | Ōmukade, le Mille-Pattes Céleste",
+  "Bones": [
+   "Root",
+   "Seg0",
+   "Seg1",
+   "Seg2",
+   "Seg3",
+   "Seg4",
+   "Seg5",
+   "Seg6",
+   "Seg7",
+   "Seg8",
+   "Head",
+   "MandR",
+   "MandL"
+  ],
+  "Parts": [
+   "Handle",
+   "Root_leg",
+   "Root_venom",
+   "Seg0_shell",
+   "Seg0_gold",
+   "Seg0_venom",
+   "Seg0_leg",
+   "Seg1_shell",
+   "Seg1_gold",
+   "Seg1_venom",
+   "Seg1_leg",
+   "Seg2_shell",
+   "Seg2_gold",
+   "Seg2_venom",
+   "Seg2_leg",
+   "Seg3_shell",
+   "Seg3_gold",
+   "Seg3_venom",
+   "Seg3_leg",
+   "Seg4_shell",
+   "Seg4_gold",
+   "Seg4_venom",
+   "Seg4_leg",
+   "Seg5_shell",
+   "Seg5_gold",
+   "Seg5_venom",
+   "Seg5_leg",
+   "Seg6_shell",
+   "Seg6_gold",
+   "Seg6_venom",
+   "Seg6_leg",
+   "Seg7_shell",
+   "Seg7_gold",
+   "Seg7_venom",
+   "Seg7_leg",
+   "Seg8_shell",
+   "Seg8_gold",
+   "Seg8_venom",
+   "Seg8_leg",
+   "Head_shell",
+   "Head_gold",
+   "Head_eye",
+   "MandR_gold",
+   "MandL_gold"
+  ],
+  "Triangles": 6238,
+  "Animations": {
+   "Equip": {
+    "action": "skin_blowgun_mukade_Equip",
+    "frames": 30,
+    "fps": 30,
+    "loop": false,
+    "seconds": 1.0,
+    "Description": "Le mille-pattes se déroule segment par segment",
+    "Fbx": "Sarbacane/4_Mythique/skin_blowgun_mukade/skin_blowgun_mukade_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_blowgun_mukade_Idle",
+    "frames": 90,
+    "fps": 30,
+    "loop": true,
+    "seconds": 3.0,
+    "Description": "Ondulation continue du corps, mandibules qui s'agitent",
+    "Fbx": "Sarbacane/4_Mythique/skin_blowgun_mukade/skin_blowgun_mukade_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_blowgun_mukade_Attack",
+    "frames": 22,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.73,
+    "Description": "Contraction du corps au souffle, mandibules qui claquent",
+    "Fbx": "Sarbacane/4_Mythique/skin_blowgun_mukade/skin_blowgun_mukade_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_blowgun_mukade_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Grande ondulation, la tête se tourne vers le joueur",
+    "Fbx": "Sarbacane/4_Mythique/skin_blowgun_mukade/skin_blowgun_mukade_Inspect.fbx"
+   }
+  },
+  "Folder": "Sarbacane/4_Mythique/skin_blowgun_mukade",
+  "ModelFbx": "Sarbacane/4_Mythique/skin_blowgun_mukade/skin_blowgun_mukade.fbx",
+  "Preview": "Sarbacane/4_Mythique/skin_blowgun_mukade/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_shuriken_hira",
+  "DisplayName": "Hira-Shuriken d'Argent",
+  "ClassId": "Shuriken",
+  "Rarity": "Rare",
+  "Concept": "Étoile à quatre pointes en argent poli aux flancs creusés, gouttières bleuies, moyeu de laiton gravé d'un cercle et percé, petit ruban de soie.",
+  "ClassName": "Ninja (Shuriken)",
+  "RarityRank": 1,
+  "RarityName": "Commun / Rare",
+  "Collection": "Shuriken (Ninja (Shuriken)) / Shuriken > 1 Commun / Rare / skin_shuriken_hira | Hira-Shuriken d'Argent",
+  "Bones": [
+   "Root",
+   "Ribbon"
+  ],
+  "Parts": [
+   "Handle",
+   "Root_blued",
+   "Root_brass",
+   "Ribbon_silk"
+  ],
+  "Triangles": 1244,
+  "Animations": {
+   "Equip": {
+    "action": "skin_shuriken_hira_Equip",
+    "frames": 20,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.67,
+    "Description": "Retourné dans la main en tournoyant",
+    "Fbx": "Ninja_Shuriken/1_Commun-Rare/skin_shuriken_hira/skin_shuriken_hira_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_shuriken_hira_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Roulé entre les doigts, ruban qui flotte",
+    "Fbx": "Ninja_Shuriken/1_Commun-Rare/skin_shuriken_hira/skin_shuriken_hira_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_shuriken_hira_Attack",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.8,
+    "Description": "Armé à l'oreille, lancé en rotation, un autre revient dans la main",
+    "Fbx": "Ninja_Shuriken/1_Commun-Rare/skin_shuriken_hira/skin_shuriken_hira_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_shuriken_hira_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Retourné à plat pour montrer les deux faces",
+    "Fbx": "Ninja_Shuriken/1_Commun-Rare/skin_shuriken_hira/skin_shuriken_hira_Inspect.fbx"
+   }
+  },
+  "Folder": "Ninja_Shuriken/1_Commun-Rare/skin_shuriken_hira",
+  "ModelFbx": "Ninja_Shuriken/1_Commun-Rare/skin_shuriken_hira/skin_shuriken_hira.fbx",
+  "Preview": "Ninja_Shuriken/1_Commun-Rare/skin_shuriken_hira/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_shuriken_fuma",
+  "DisplayName": "Fūma Démoniaque",
+  "ClassId": "Shuriken",
+  "Rarity": "Epique",
+  "Concept": "Grand fūma-shuriken pliant : quatre lames-crochets courbes au fil intérieur dentelé, montées sur charnières autour d'un anneau de prise clouté, sceau d'oni gravé rouge au centre.",
+  "ClassName": "Ninja (Shuriken)",
+  "RarityRank": 2,
+  "RarityName": "Épique",
+  "Collection": "Shuriken (Ninja (Shuriken)) / Shuriken > 2 Épique / skin_shuriken_fuma | Fūma Démoniaque",
+  "Bones": [
+   "Root",
+   "Blade0",
+   "Blade1",
+   "Blade2",
+   "Blade3"
+  ],
+  "Parts": [
+   "Blade0_steel",
+   "Blade0_edge",
+   "Blade0_iron",
+   "Blade1_steel",
+   "Blade1_edge",
+   "Blade1_iron",
+   "Blade2_steel",
+   "Blade2_edge",
+   "Blade2_iron",
+   "Blade3_steel",
+   "Blade3_edge",
+   "Blade3_iron",
+   "Handle",
+   "Root_wrap",
+   "Root_edge",
+   "Root_seal"
+  ],
+  "Triangles": 2768,
+  "Animations": {
+   "Equip": {
+    "action": "skin_shuriken_fuma_Equip",
+    "frames": 26,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.87,
+    "Description": "Les quatre lames-crochets se déplient",
+    "Fbx": "Ninja_Shuriken/2_Epique/skin_shuriken_fuma/skin_shuriken_fuma_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_shuriken_fuma_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Lames qui jouent sur leurs charnières",
+    "Fbx": "Ninja_Shuriken/2_Epique/skin_shuriken_fuma/skin_shuriken_fuma_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_shuriken_fuma_Attack",
+    "frames": 26,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.87,
+    "Description": "Lancé déplié, le suivant arrive replié et se déplie",
+    "Fbx": "Ninja_Shuriken/2_Epique/skin_shuriken_fuma/skin_shuriken_fuma_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_shuriken_fuma_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Replié puis rouvert d'un claquement",
+    "Fbx": "Ninja_Shuriken/2_Epique/skin_shuriken_fuma/skin_shuriken_fuma_Inspect.fbx"
+   }
+  },
+  "Folder": "Ninja_Shuriken/2_Epique/skin_shuriken_fuma",
+  "ModelFbx": "Ninja_Shuriken/2_Epique/skin_shuriken_fuma/skin_shuriken_fuma.fbx",
+  "Preview": "Ninja_Shuriken/2_Epique/skin_shuriken_fuma/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_shuriken_lotus",
+  "DisplayName": "Lotus Tournoyant",
+  "ClassId": "Shuriken",
+  "Rarity": "Legendaire",
+  "Concept": "Deux couronnes de lames-pétales superposées qui tournent en sens inverse autour d'un cœur de lotus lumineux en lévitation ; liserés d'or, pétales de nacre rose.",
+  "ClassName": "Ninja (Shuriken)",
+  "RarityRank": 3,
+  "RarityName": "Légendaire",
+  "Collection": "Shuriken (Ninja (Shuriken)) / Shuriken > 3 Légendaire / skin_shuriken_lotus | Lotus Tournoyant",
+  "Bones": [
+   "Root",
+   "LayerA",
+   "LayerB",
+   "Core"
+  ],
+  "Parts": [
+   "Handle",
+   "LayerA_petal",
+   "LayerA_gold",
+   "LayerB_petal2",
+   "LayerB_gold",
+   "Core_core",
+   "Core_gold"
+  ],
+  "Triangles": 3104,
+  "Animations": {
+   "Equip": {
+    "action": "skin_shuriken_lotus_Equip",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.8,
+    "Description": "Les deux couronnes démarrent en sens inverse, le cœur monte",
+    "Fbx": "Ninja_Shuriken/3_Legendaire/skin_shuriken_lotus/skin_shuriken_lotus_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_shuriken_lotus_Idle",
+    "frames": 60,
+    "fps": 30,
+    "loop": true,
+    "seconds": 2.0,
+    "Description": "Couronnes en contre-rotation, cœur de lotus qui flotte",
+    "Fbx": "Ninja_Shuriken/3_Legendaire/skin_shuriken_lotus/skin_shuriken_lotus_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_shuriken_lotus_Attack",
+    "frames": 24,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.8,
+    "Description": "Lancé, couronnes à pleine vitesse",
+    "Fbx": "Ninja_Shuriken/3_Legendaire/skin_shuriken_lotus/skin_shuriken_lotus_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_shuriken_lotus_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Les couronnes se séparent en hauteur et tournent",
+    "Fbx": "Ninja_Shuriken/3_Legendaire/skin_shuriken_lotus/skin_shuriken_lotus_Inspect.fbx"
+   }
+  },
+  "Folder": "Ninja_Shuriken/3_Legendaire/skin_shuriken_lotus",
+  "ModelFbx": "Ninja_Shuriken/3_Legendaire/skin_shuriken_lotus/skin_shuriken_lotus.fbx",
+  "Preview": "Ninja_Shuriken/3_Legendaire/skin_shuriken_lotus/apercu.jpg"
+ },
+ {
+  "ItemId": "skin_shuriken_eclipse",
+  "DisplayName": "Éclipse Noire",
+  "ClassId": "Shuriken",
+  "Rarity": "Mythique",
+  "Concept": "Anneau-lame en couronne solaire (24 rayons de longueurs inégales) autour d'un astre noir cerclé de lumière ; trois éclats en croissant de lune gravitent autour, halo de cristaux en contre-rotation.",
+  "ClassName": "Ninja (Shuriken)",
+  "RarityRank": 4,
+  "RarityName": "Mythique",
+  "Collection": "Shuriken (Ninja (Shuriken)) / Shuriken > 4 Mythique / skin_shuriken_eclipse | Éclipse Noire",
+  "Bones": [
+   "Root",
+   "Corona",
+   "Moon0",
+   "Moon1",
+   "Moon2",
+   "Halo"
+  ],
+  "Parts": [
+   "Corona_obsidian",
+   "Corona_corona",
+   "Handle",
+   "Root_rim",
+   "Root_obsidian",
+   "Moon0_moon",
+   "Moon1_moon",
+   "Moon2_moon",
+   "Halo_crys"
+  ],
+  "Triangles": 4497,
+  "Animations": {
+   "Equip": {
+    "action": "skin_shuriken_eclipse_Equip",
+    "frames": 28,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.93,
+    "Description": "Les trois croissants tombent en orbite",
+    "Fbx": "Ninja_Shuriken/4_Mythique/skin_shuriken_eclipse/skin_shuriken_eclipse_Equip.fbx"
+   },
+   "Idle": {
+    "action": "skin_shuriken_eclipse_Idle",
+    "frames": 90,
+    "fps": 30,
+    "loop": true,
+    "seconds": 3.0,
+    "Description": "Couronne, halo et croissants en rotation à vitesses différentes",
+    "Fbx": "Ninja_Shuriken/4_Mythique/skin_shuriken_eclipse/skin_shuriken_eclipse_Idle.fbx"
+   },
+   "Attack": {
+    "action": "skin_shuriken_eclipse_Attack",
+    "frames": 26,
+    "fps": 30,
+    "loop": false,
+    "seconds": 0.87,
+    "Description": "Lancé en rotation rapide, croissants en orbite serrée",
+    "Fbx": "Ninja_Shuriken/4_Mythique/skin_shuriken_eclipse/skin_shuriken_eclipse_Attack.fbx"
+   },
+   "Inspect": {
+    "action": "skin_shuriken_eclipse_Inspect",
+    "frames": 72,
+    "fps": 30,
+    "loop": false,
+    "seconds": 2.4,
+    "Description": "Les croissants gravitent en montant et descendant",
+    "Fbx": "Ninja_Shuriken/4_Mythique/skin_shuriken_eclipse/skin_shuriken_eclipse_Inspect.fbx"
+   }
+  },
+  "Folder": "Ninja_Shuriken/4_Mythique/skin_shuriken_eclipse",
+  "ModelFbx": "Ninja_Shuriken/4_Mythique/skin_shuriken_eclipse/skin_shuriken_eclipse.fbx",
+  "Preview": "Ninja_Shuriken/4_Mythique/skin_shuriken_eclipse/apercu.jpg"
+ }
+]
