@@ -4,7 +4,7 @@ import bpy, sys, os, math, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mathutils import Vector, Matrix
 import ks_outfit_lib as L
-import outfits_katana, outfits_shuriken, outfits_blowgun, outfits_fan
+import outfits_katana, outfits_shuriken, outfits_blowgun, outfits_fan, outfits_fondateur
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 EXPORT = args[0] if len(args) > 0 else "/tmp/ks_out"
@@ -14,9 +14,10 @@ VIEW = args[3] if len(args) > 3 else "front"
 DO_EXPORT = (args[4] if len(args) > 4 else "1") == "1"
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-MODS = {"katana": outfits_katana, "shuriken": outfits_shuriken, "blowgun": outfits_blowgun, "fan": outfits_fan}
-CLASS_LABEL = {"Katana": "KATANA", "Shuriken": "SHURIKEN", "Blowgun": "SARBACANE", "Fan": "ÉVENTAIL"}
-RARITY_COL = {"Commun": "#9ca1ad", "Rare": "#5fa0ff", "Épique": "#b46ef0", "Légendaire": "#f2c14e", "Mythique": "#e63c46", "Divin": "#fff1c2"}
+MODS = {"katana": outfits_katana, "shuriken": outfits_shuriken, "blowgun": outfits_blowgun, "fan": outfits_fan,
+        "fondateur": outfits_fondateur}
+CLASS_LABEL = {"Fondateur": "FONDATEUR", "Katana": "KATANA", "Shuriken": "SHURIKEN", "Blowgun": "SARBACANE", "Fan": "ÉVENTAIL"}
+RARITY_COL = {"Commun": "#9ca1ad", "Rare": "#5fa0ff", "Épique": "#b46ef0", "Légendaire": "#f2c14e", "Mythique": "#e63c46", "Divin": "#fff1c2", "Fondateur": "#e8b848"}
 
 rows = []
 summary = []
