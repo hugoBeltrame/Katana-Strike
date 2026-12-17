@@ -3,6 +3,14 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-067 — Rééquilibrage des classes et nouvelles compétences (BAL-002)
+- **Date** : 2026-12-17 · **Statut** : Acceptée (demande de Hugo ; fichiers de combat de Colin modifiés avec l'accord de Hugo)
+- `CombatConfig.ClassBalance` : `DamageTaken.Katana = 0.9` (tous les dégâts reçus, tête et poison compris, joueurs et bots) ; `MirrorParryStun = 2` (Katana paré par un Katana : 2 s au lieu de 1 s).
+- Sarbacane : tête 105 (tue toute classe à 100 PV, le Katana garde 5,5 PV) ; **pas de poison après une tête**. Course et glissade autorisées pendant l'état `Reloading` (`MovementService`).
+- Ninja : shuriken 18 / 32, triple 13 / 24, invisibilité 6,5 s à 0,88 de transparence ; nouvelle capacité **`Smoke`** (touche G / croix haut) : nuage 2,5 s, `MovementService.SetSpeedBoost` ×1,3 pendant 7 s, recharge 25 s.
+- Éventail : nouvelle capacité **`MistDash`** (touche R / X) : dash serveur de 18 studs en 0,28 s, recharge 6 s, état `Dashing` (autorisé par `StateService` aux classes qui ont `Dash` ou `MistDash`) — exception voulue par Hugo à « dash réservé au Katana ».
+- Effets : `Combat/MistFxController` (brume, fumée) ; HUD : cases « Brume » (霧) et « Fumigène » (煙), barre bleue du bonus de vitesse.
+
 ## D-066 — Grosse mise à jour UI / gameplay / cartes (UI-101, GP-001, MAP-020)
 - **Date** : 2026-12-17 · **Statut** : Acceptée (demande de Hugo ; dossiers de Colin modifiés avec l'accord de Hugo)
 - **UI** : tout l'affichage de match suit le style du menu UI-100. `RoundEvent` porte en plus `endsAt` (fin de manche, heure serveur) et `roundsToWin` (affichage). Catégorie « Packs » : `EconomyConfig.Packs` (4 packs, achat unique par compte, `data.economy.packs[id]`), produit Robux `pack:<id>` dans `RequestEconomyProduct`. Les 3 nouveaux packs ont `ProductId = 0` (« Bientôt ») tant que les Developer Products n'existent pas.
