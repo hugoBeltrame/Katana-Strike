@@ -3,7 +3,7 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
-## D-050 — Arsenal : 96 armes Blender (4 par rareté × 6 raretés × 4 classes), Divin en Robux (ARSENAL-001)
+## D-068 — Arsenal : 96 armes Blender (4 par rareté × 6 raretés × 4 classes), Divin en Robux (ARSENAL-001)
 - **Date** : 2026-12-12 · **Statut** : Acceptée (Colin, propriétaire du jeu) · IA de Colin · **Hugo, à relire**
 - **Autorisation** : Colin autorise l'IA de Colin à modifier les dossiers de Hugo pour ce chantier (`ItemConfig`, caisses,
   boutique, inventaire), à condition que **tout** soit dans GitHub. Originaux copiés dans `ServerStorage/_Backup_ARSENAL`.
@@ -23,6 +23,219 @@
 - **Données** : `assets/arsenal/tools/register.py` ajoute les armes non Divin aux caisses du Ronin et de leur classe
   (`assets/caisses/config/crate_config.json` → calibrate / simulate / gen_luau → `CrateConfig`) et écrit le bloc
   `ItemConfig` (entre les repères « ARSENAL-001 début / fin », attribut `arsenal = true`). Taux par rareté inchangés.
+
+## D-067 — Rééquilibrage des classes et nouvelles compétences (BAL-002)
+- **Date** : 2026-12-17 · **Statut** : Acceptée (demande de Hugo ; fichiers de combat de Colin modifiés avec l'accord de Hugo)
+- `CombatConfig.ClassBalance` : `DamageTaken.Katana = 0.9` (tous les dégâts reçus, tête et poison compris, joueurs et bots) ; `MirrorParryStun = 2` (Katana paré par un Katana : 2 s au lieu de 1 s).
+- Sarbacane : tête 105 (tue toute classe à 100 PV, le Katana garde 5,5 PV) ; **pas de poison après une tête**. Course et glissade autorisées pendant l'état `Reloading` (`MovementService`).
+- Ninja : shuriken 18 / 32, triple 13 / 24, invisibilité 6,5 s à 0,88 de transparence ; nouvelle capacité **`Smoke`** (touche G / croix haut) : nuage 2,5 s, `MovementService.SetSpeedBoost` ×1,3 pendant 7 s, recharge 25 s.
+- Éventail : nouvelle capacité **`MistDash`** (touche R / X) : dash serveur de 18 studs en 0,28 s, recharge 6 s, état `Dashing` (autorisé par `StateService` aux classes qui ont `Dash` ou `MistDash`) — exception voulue par Hugo à « dash réservé au Katana ».
+- Effets : `Combat/MistFxController` (brume, fumée) ; HUD : cases « Brume » (霧) et « Fumigène » (煙), barre bleue du bonus de vitesse.
+
+## D-066 — Grosse mise à jour UI / gameplay / cartes (UI-101, GP-001, MAP-020)
+- **Date** : 2026-12-17 · **Statut** : Acceptée (demande de Hugo ; dossiers de Colin modifiés avec l'accord de Hugo)
+- **UI** : tout l'affichage de match suit le style du menu UI-100. `RoundEvent` porte en plus `endsAt` (fin de manche, heure serveur) et `roundsToWin` (affichage). Catégorie « Packs » : `EconomyConfig.Packs` (4 packs, achat unique par compte, `data.economy.packs[id]`), produit Robux `pack:<id>` dans `RequestEconomyProduct`. Les 3 nouveaux packs ont `ProductId = 0` (« Bientôt ») tant que les Developer Products n'existent pas.
+- **Gel du décompte** : attribut `KS_Frozen` sur les combattants pendant le décompte (vitesse / saut à 0, racine ancrée, déplacements spéciaux refusés par `MovementService`).
+- **Glissade** : `MovementService.SlideFollow` remplace `Displace` pour la glissade (suit le sol, pente, glace : `CombatConfig.Movement.SlideFollow`).
+- **Éventail** : un skin n'est articulé que si ses pièces ont `FanBase` / `FanAngle` (base, Plumes du corbeau) ; les autres restent tels quels.
+- **Cartes** : `MapTools/FightMapKit` v2 (6 cartes, +20 %, plan dans `docs/LEVEL_DESIGN.md`), nouveaux kits Blender `ArenaKit/Snow` et `ArenaKit/Volcano` (`blender/arena4_ks.py`, modèle 129538027605922). `workspace.KS_ActiveMap` (posé par `RoundService`) pilote l'ambiance client (`UI/MapAmbienceController`). Au début du décompte, la caméra est tournée vers le centre de la carte (`RoundFxController`).
+
+## D-065 — Bots de combat quand un joueur ne trouve personne (BOT-001)
+- **Date** : 2026-12-16 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (dossiers de Colin modifiés avec l'accord donné par Hugo)
+- **Quand** : un groupe qui cherche en **Unranked** depuis `BotConfig.FillAfterSec` (25 s) sans adversaire part en match
+  avec des bots (`MatchmakingService.startBotMatch` : ticket réservé, `MatchSpec.bots` = alliés pour compléter son équipe
+  + adversaires, puis chemin normal : serveur réservé et téléportation, ou match local dans Studio). **Jamais en Ranked.**
+  Résultats : XP et pièces normaux, mais **ni MMR caché ni victoire de déblocage du Ranked** (`BotConfig.AffectsMMR`).
+- **Bot** = personnage R15 dans `workspace.KS_Bots` (attributs `KS_BotId` < 0, `KS_DisplayName`, `ClassId`, `TeamId`),
+  habillé par `CosmeticService.ApplyEquipped` (costume ou tenue, skin d'arme tiré au hasard parmi les skins des caisses),
+  pseudo crédible généré (syllabes + nombres), animations R15 serveur + gestes de combat dessinés par les clients via
+  les mêmes événements que les joueurs (`userId` = `KS_BotId`). Classes jouées : Katana, Shuriken, Sarbacane
+  (l'Éventail pas encore).
+- **IA** (`Combat/BotService`, réglages `Shared/Config/BotConfig`) : mêmes valeurs de combat que les joueurs ; vision
+  (portée, champ de vision, ligne de vue, camouflage), ouïe, mémoire courte, **temps de réaction** 0,3-0,75 s, **visée
+  imparfaite** (2-7,5° d'erreur, anticipation partielle, moins précis en bougeant), rafales puis repositionnement, pas de
+  côté, sauts, esquives, parades (Katana), projection, repli blessé vers les alliés, chemins (`PathfindingService`) et
+  patrouille vers le centre / les abris / le côté adverse. Niveau tiré entre 0,32 et 0,62 par bot.
+- **Branchements** : les capacités des joueurs touchent les bots via un adaptateur des cibles d'entraînement
+  (`BotService.WrapTraining`, posé dans `AbilityService`) ; bot → joueur par `DamageService.ApplyDamage` (attaquant nil,
+  `info.bot`) ; `RoundService` (entrées `bot`, apparition, mort, santé d'équipe, test Studio solo = 2v2 contre bots sur
+  une vraie carte, attribut `KS_StudioTestMap`) ; fil des éliminations, écran de mort, tableau des scores (stats des bots),
+  barils, écran d'avant-match (les bots attendent avec le joueur), vote de carte (les bots votent).
+- **Clients** : `Shared/Util/Combatants` (bots vus comme des joueurs : `ByUserId`, `All`) utilisé par VFX, BodyMotion,
+  Sound, FanRig, Cloth, WeaponSkinAnimator, BloodFx, SkinFx, EquippedEffect, TeamHud (portrait = vraie tête du bot),
+  Spectate (on peut regarder un allié bot), Lineup.
+- **Correctifs trouvés en testant** : propriétaire réseau des bots forcé au serveur (sinon le joueur proche le prenait et
+  les bots ne marchaient plus) ; `TrainingService` ne retire plus le statut de combattant d'un joueur que le match vient
+  de faire réapparaître ; `FightMapKit` : le mur placé au milieu de la sortie des spawns (kit tourné dans le mauvais sens)
+  est retiré des 4 cartes.
+
+## D-064 — FIX-14 : surbrillance et spectateur réparés, code BETATEST25, bordure ronde du lobby, cartes de combat refaites
+- **Date** : 2026-12-15 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo (dossiers de Colin avec son accord donné par Hugo)
+- **Surbrillance des alliés** : vraie cause trouvée dans `UI/TeamHudController` : `plateFor` appelait `make` alors que la
+  fonction locale était déclarée plus bas dans le fichier (donc nil à cet endroit) : erreur à chaque image dès qu'un allié
+  était vivant, ni panneau ni Highlight. `make` est maintenant déclarée avant. Corps en ragdoll (`KS_Corpse`) exclus.
+- **Spectateur** : vraie cause = le script « Health » que Roblox ajoute à chaque personnage fait remonter les PV de 1 %/s,
+  même à 0 ; en match l'état Dead est coupé (FIX-11), donc le mort repassait à ~1 PV au bout d'une seconde et
+  `UI/SpectateController` s'arrêtait aussitôt. Nouveau `StarterPlayer/StarterCharacterScripts/Health` vide (remplace celui
+  de Roblox ; les PV qui comptent sont dans `DamageService`). En plus, `SpectateController` et `FirstPersonController`
+  considèrent l'attribut `KS_Corpse` comme mort. Vérifié en Studio : PV restent à 0 après 3 s. Test à plusieurs : Hugo.
+- **Code `BETATEST25`** (`CodeConfig`) : titre `title_betatesteur` « Bêta-testeur » + 4 skins « Prototype β »
+  (`skin_katana_beta`, `skin_shuriken_beta`, `skin_fan_beta`, `skin_blowgun_beta`, modèles `blender/beta_skins_ks.py`,
+  asset 72200486990957, effets dans `SkinFxController`). Nouvelle rareté **Exclusif** (`ItemConfig.RarityOrder`, couleur
+  cyan, dégradé cyan → violet) : jamais en caisse, jamais en vente, non recyclable (`exclusive = true`).
+- **Lobby** : `Workspace/KS_Limites` : les 4 murs du carré (rangés dans `ServerStorage/_Backup_FIX14/KS_Limites_carre`)
+  remplacés par un cercle de 96 murs invisibles (`KS_Limites/Cercle`, centre (0, 0), rayon 420) qui suit la côte de l'île :
+  plus d'accès aux montagnes. Le plafond reste.
+- **Cartes de combat** (`ServerStorage/Maps` Foret, Village, Entrainement, Port ; anciennes dans `_Backup_FIX14/Maps_avant`) :
+  reconstruites par le nouvel outil `ServerStorage/MapTools/FightMapKit` sur un plan commun inspiré des cartes
+  compétitives (Rivals, Call of Duty, Gears of War) : arène 124 × 176, **3 couloirs** séparés par des bâtiments percés de
+  passages, **centre surélevé** (plateau, rampes côté équipes, marches latérales, murets), une tour par camp, abris
+  utilisables dans les deux sens, spawns protégés, **symétrie centrale parfaite** (même carte pour les deux équipes).
+  Chaque couloir a une moitié « longue portée » et une moitié « corps à corps ». 6 barils explosifs et 26 à 36 objets
+  destructibles par carte. Thèmes propres (forêt : cèdres, ruisseaux et passerelles ; village : maisons à portes shoji,
+  place du puits ; entraînement : hangars, estrade du taiko, mannequins ; port : pontons, bassins, barques). Aperçus du
+  vote refaits (`MapConfig`). Vérifié : aucun spawn bloqué. Reconstruire une carte :
+  `require(ServerStorage.MapTools.FightMapKit)` → `K.Finish(K.Build("Village"), "Village")`.
+
+## D-063 — Corrections FIX-10 : classe respectée, mort, menus, clans et modes retirés, défi 1v1
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo. **À relire par Colin** (fichiers de Colin touchés, voir HANDOFF).
+- Plus d'événement du week-end ni de classe imposée : chaque joueur joue la classe choisie.
+- À la mort, le corps tombe en ragdoll (serveur), sans collision avec les vivants ; caméra sur un allié vivant, sinon au-dessus du corps.
+- Retirés : page Modes, duel en chaîne et son arène, tutoriel, **clans** (données gardées mais plus lues ; remplace la partie clans de D-062).
+- Menus : Boutique = offre du jour, pack de départ, caisses, skins, titres, effets ; « Passe de combat » = passe + quêtes.
+- Défi 1v1 entre amis présents sur le même serveur, par le chemin de la partie privée (aucune récompense ni MMR).
+
+## D-062 — Social lot 8 : profil enrichi, emotes, clans V1 (AM-08)
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (ItemConfig, MatchService, ProfileSyncService, FriendService, SocialController, ProfileController, MainMenuController).
+- **Profil** : 10 derniers matchs gardés dans le profil (`matchHistory`, écrit dans la même mise à jour que les statistiques), meilleur rang de saison calculé
+  (rang max de la saison en cours et de `season.history`), skin équipé de la classe favorite, clan. Visible sur « Mon profil » et sur le profil d'un ami.
+- **Emotes** : nouveau type d'objet `Emote` (gratuites : Salut, Défi ; à gagner : Applaudir, Rire, Danse du vainqueur via l'offre du jour et le passe premium).
+  Animations R15 par défaut de Roblox (pas d'upload). Le serveur vérifie et joue l'animation ; interdit pendant un combat de match ou un duel. Touche B (roue).
+- **Clans V1** : création payante (2 000 pièces), tag unique 2 à 4 lettres / chiffres, nom filtré par Roblox (TextService), 20 membres max, clan ouvert (on rejoint avec le tag).
+  Fiches dans un DataStore à part (`KS_Clans`, UpdateAsync) — exception assumée au « seul DataService » comme `KS_Reports` / `KS_Balance` : ce ne sont pas des profils.
+  Classement = victoires en match des membres. Pas encore : exclure un membre, inviter, renommer, chat de clan.
+
+## D-061 — Modes lot 7 : partie privée, duel en chaîne, événement du week-end, tutoriel (AM-07)
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (MatchmakingService, MatchService, QuestService, MainMenuController).
+- **Partie privée** : lancée par le chef d'un groupe (2 à 6 joueurs), carte et manches gagnantes au choix, équipes alternées. Même chemin qu'un match trouvé
+  (ReserveServer, fiches MemoryStore, téléportation avec le seul matchId) mais `mode = "Private"` : **aucun** effet sur le profil (stats, MMR, Ranked, XP, pièces, quêtes)
+  pour éviter qu'on « farme » entre amis. En Studio, le match se joue sur le serveur de test (comme D-033).
+- **Duel en chaîne** : nouvelle arène au lobby (`Workspace/KS_DuelArena`, au nord du dojo d'entraînement), file d'attente, le gagnant reste champion.
+  Exception à D-056 : le PvP est permis entre les 2 duellistes **et seulement pendant leur combat** (`DuelService.AreOpponents` dans `DamageService.CanDamage`).
+  Défaite : élimination, sortie de l'arène, abandon, départ ; au bout de 90 s, le plus de PV gagne. Aucune récompense (série affichée seulement).
+- **Événement** : samedi et dimanche (UTC), un événement par semaine à tour de rôle ; en Unranked, tout le monde joue la classe imposée (Ninja, Samouraï, Éventail, Sarbacane).
+- **Tutoriel** : 6 étapes vérifiées par le client à partir de ce que le serveur envoie déjà ; le serveur note seulement « terminé » (pas de récompense, le client ne peut rien gagner).
+
+## D-060 — Économie lot 6 : offre du jour, passe de saison, pack de démarrage (AM-06)
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin dans les dossiers de Hugo. **À relire par Hugo** (ShopService, ProgressionService, MainMenuController).
+- **Offre du jour** : 4 objets tirés par le serveur avec la graine « jour UTC » (même offre pour tous, change à minuit UTC), dont 1 promo -30 %
+  de rareté Épique ou plus. Exception assumée à D-040 (pas de vente directe de skins) : seulement pour ces 4 objets du jour. Prix : `price` d'ItemConfig,
+  sinon `EconomyConfig.DailyOffer.PriceByRarity`. Jamais Divin, tenues ou titres. Un achat par objet et par jour ; un objet déjà possédé devient un exemplaire en plus (DIVIN-001).
+- **Passe de saison** : 20 paliers de 500 XP, saison = `RankConfig.SeasonId` (changer de saison remet le passe à zéro). Toute l'XP de `ProgressionService.AddXP`
+  remplit aussi le passe, dans la même mise à jour. Récompenses gratuites pour tous, premium si le passe est acheté (Developer Product, une saison).
+- **Pack de démarrage** : Developer Product, un seul par compte, jusqu'au niveau 10 : 2 500 pièces, 4 objets, 2 caisses.
+- **Robux** : un seul `ProcessReceipt` (ShopService) ; les produits du lot 6 sont reconnus par leur ID dans `EconomyConfig` avant `ItemConfig.ItemForProduct`.
+  Tant que l'ID vaut 0, le bouton affiche « Bientôt » et le serveur refuse.
+
+## D-059 — Assistances et tableau des scores (UI-027)
+- **Décision** : une assistance revient à tout joueur, autre que le tueur et la victime, qui a infligé à la victime au moins 30 % de ses PV max pendant sa vie en cours (`CombatConfig.Assist.DamageShare`). Compté par `DamageService` (serveur), affiché dans le fil des éliminations et dans le tableau TAB. KD = K / max(1, M) (UI-028, remplace le KDA).
+- Le tableau des scores n'existe qu'en match (joueurs du match seulement, `Competitive/GetScoreboard`) ; la liste des joueurs Roblox est masquée pendant un match pour libérer TAB.
+- Les invitations d'ami passent par un onglet **Mail** de Social.
+- **Pourquoi** : demande de Hugo.
+
+## D-058 — Amis du jeu et onglet Social (UI-024)
+- **Décision** : les amis sont des amis *du jeu*, gardés dans le profil (`data.friends[tostring(userId)] = { name, level, since }`), indépendants des amis Roblox. Amitié réciproque : demande à un joueur présent sur le serveur, l'autre accepte, les deux profils sont écrits. Retirer un ami le retire des deux côtés (hors ligne : `DataService.QueuePatch`). Demandes en mémoire (60 s).
+- Le menu principal regroupe Amis, Profil et Échange dans un onglet **Social** pour alléger la colonne. Le bouton Échange ajouté par `Combat/TradeController` est masqué dans la colonne (nom `Item_Trade` gardé) et ouvert depuis Social.
+- Lobby seulement : point vert devant le pseudo des amis, membres du groupe en surbrillance à travers les murs (local, rien n'est répliqué).
+- **Pourquoi** : demande de Hugo (menus moins chargés, amis visibles). Les amis Roblox restent utilisés pour les invitations entre serveurs (SOC-003).
+
+## D-057 — Kill feed, barils, doublons gardés, recyclage (FX-003)
+- **Date** : 2026-12-13 · **Statut** : Appliquée (demande de Hugo) · IA de Hugo. **Colin doit relire** (ses dossiers).
+- `DamageService.Died` passe un 3e argument `info` (source, head…) : `Died:Fire(victim, killer?, info)`. Les anciens abonnés l'ignorent.
+- Nouvelle source de dégâts `Explosion`. Dégâts du baril sur son auteur : `attacker = nil`, `env = true` (pas de kill sur soi-même).
+- Barils = objets destructibles `Kind = "Barrel"`, `MaxHealth` = nombre de coups (`BarrelConfig.Hits`) : un coup vaut 1 quel que soit le dégât. `DestructibleService.Break(model, attacker?, from?)`.
+- Doublon de caisse : gardé dans `inventory.copies` (avant : remboursé). Le profil public envoie `inventory.copies`.
+- Recyclage serveur seulement (`Progression/Recycle`) : retire d'abord une copie, sinon l'objet (déséquipé). Peu de pièces, toujours bien moins qu'une caisse.
+- Titres échangeables (D-055 les excluait) ; un objet `base = true` n'est ni échangeable ni recyclable.
+- Fin de match : `LeaveMatch` accepté tant que le match est fini et que le joueur n'est pas déjà parti.
+
+## D-056 — Lobby sans PvP, échange sans limite de distance (SAFE-001, TRADE-002)
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À lire par Hugo** (contrat RoundService v1.15).
+- Un joueur ne peut blesser un autre joueur que si les deux font partie du match actif du serveur (`RoundService.IsInActiveMatch`).
+  Le contrôle est à un seul endroit : `DamageService.CanDamage` (appelé par `ApplyDamage` et `ApplyPoison`). Le lobby (y compris le
+  « combat partout » de D-030 et le mode test Studio de D-024) devient une zone sans dégâts entre joueurs ; les compétences restent
+  utilisables sur le décor (koï, destructibles, mannequins). Dégât sans attaquant hors match : seulement si `info.env = true`.
+  Réglages : `CombatConfig.PvP.LobbyAllowed` (futur mode duel) et `StudioLobbyAllowed` (tests), false par défaut.
+- Échange : la demande ne demande plus d'être près du joueur (`TradeConfig.RequestDistance = 0`), car elle se fait depuis le menu.
+  Les autres contrôles serveur restent (rate limit, cible, `tradeRequests`, pas en match).
+- TRADE-003 (demande de Colin) : la demande d'échange se fait **uniquement** par le bouton « Échange » du menu principal.
+  Plus d'invite « Échanger » (touche T) sur les joueurs ni de commande `/echange <nom>` (`TradeConfig.PlayerPrompt` / `ChatRequest` = false ;
+  `/echanges on|off` reste). Le serveur ne dépend pas de l'invite (même Remote `TradeRequest`).
+- Les UserId de test Studio sont négatifs : un Remote qui reçoit un UserId ne doit pas exiger > 0 (`Net.T.userId()` le fait).
+
+## D-055 — Système d'échange (TRADE-001)
+- **Date** : 2026-12-13 · **Statut** : Proposée (demande de Colin, appliquée) · IA de Colin. **Hugo doit valider** (données joueur, nouveaux champs).
+- Code dans les dossiers de Colin (`Combat/TradeService`, `Combat/TradeController`, `Config/TradeConfig`, `Remotes/Combat/Trade*`) car `Net`
+  (catégories) et `ServerMain` (ordre des dossiers) n'acceptent pas de nouveau dossier « Trade ». Si Hugo préfère un dossier à lui, il faut l'ajouter dans ces deux fichiers.
+- Échangeables : skins d'armes, tenues achetables, effets. Non : costumes de classe, titres, caisses. Robux (objet avec `productId`) seulement contre Robux ;
+  objets pièces contre objets pièces ou pièces. On peut donner son seul exemplaire (il est déséquipé).
+- Données : retire d'abord un exemplaire de `inventory.copies`, sinon `owned[itemId] = nil` ; recevoir un objet déjà possédé = `copies += 1`.
+  Nouveaux champs (absents = vides, pas de changement de version) : `data.tradeLog` (20 derniers : id, with, gave, got, coinsGave, coinsGot, t),
+  `data.settings.tradeRequests` (false = plus de demandes). Attribut joueur `KS_TradeRequests`.
+- Les deux profils sont modifiés l'un après l'autre sans pause ; si le second échoue, le premier est remis comme avant. Puis `ForceSave` des deux.
+- Indice d'équité : prix en pièces, sinon prix Robux lu chez Roblox, sinon valeur par rareté (`TradeConfig.RarityValue`). Purement informatif.
+
+## D-054 — Rachat d'objets possédés et Divin au forgeron (DIVIN-001)
+- **Date** : 2026-12-13 · **Statut** : Proposée (demande de Colin, appliquée) · IA de Colin. **Hugo doit valider** (ses fichiers, données joueur).
+- Un objet possédé (arme ou tenue) peut être racheté. Le premier achat met `inventory.owned[itemId] = true` (inchangé) ; chaque achat
+  suivant fait `inventory.copies[itemId] += 1` (nombre d'exemplaires EN PLUS). Champ nouveau, absent = 0 : pas de changement de version.
+  Prévu pour un futur système d'échange (pas encore fait). Les doublons de caisse restent remboursés en pièces (inchangé).
+- Le client avertit toujours avant un rachat (`ShopController.ConfirmRebuy`). Le serveur décide (refus retirés dans `ShopService`).
+- Le forgeron vend les armes Divin (Robux) dans sa vitrine, par `ShopController.BuyDivine` (même Remote `RequestWeaponRobux`).
+
+## D-053 — Koï attaquables (KOI-002)
+- **Date** : 2026-12-13 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (pièces données hors match).
+- Les koï passent par `DestructibleService` (pas de nouveau système de dégâts) : chaque koï a une cible serveur invisible
+  (`Workspace/KS_Koi`, Kind `Koi`). `DestructibleService` gagne `HitEvent` (BindableEvent `(model, amount, attacker, broken)`),
+  `Restore(model)` et une liste de types silencieux (pas de débris réseau pour `Koi`).
+- Le serveur déplace la cible à 15 Hz ; le client calcule le même trajet (`Assets/Koi/KoiSwim`, heure serveur) : aucun Remote ajouté.
+- Pièces : `Combat/KoiService` appelle seulement `DataService.Update` (API de Hugo), 5 pièces par koï, plafond 120 par minute
+  et par joueur (`KoiConfig`). L'attaquant vient du serveur (DestructibleService), jamais du client.
+- Les anciens koï de MAP-005 (`LobbyAmbienceController`, attribut `KoiPond`) ne sont plus posés dans les 4 bassins.
+
+## D-052 — Titres au-dessus de la tête et écran d'avant-match (UI-023)
+- **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Titres** : même système (`OverheadService` / `OverheadController`, pas de doublon) ; le titre est dans un encart aux couleurs de
+  `ItemConfig.RarityColors`, réglages dans `OverheadConfig.TitleTag`. En match, aucune étiquette sur les ennemis (inchangé).
+- **Avant-match** : `MatchService` lance, après le vote de carte et avant `RoundService.StartMatch`, un écran de
+  `GameConfig.Match.LineupSeconds` (10 s). Remote `Competitive/Lineup` (S→C). Le changement de classe réutilise
+  `Progression/SelectClass` (ClassService refuse seulement pendant une manche). Le serveur habille le personnage
+  (`CosmeticService.Apply`, attribut de personnage `KS_LineupClass`) ; le client montre une copie du personnage dans un ViewportFrame.
+  À la fin, la classe choisie remplace `classId` dans la fiche du match. Contrats v1.12.
+
+## D-051 — Noms au-dessus des joueurs, PNJ boutique, koï (OVH-001, NPC-001, KOI-001)
+- **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Colin) · IA de Colin. **À relire par Hugo** (utilise son API).
+- **Noms** : les noms Roblox par défaut sont coupés (`Humanoid.DisplayDistanceType = None`) par `Combat/OverheadService`.
+  Le titre équipé est répliqué par l'attribut joueur `KS_Title` (ItemId de type Title, ou nil). Aucun fichier de Hugo modifié :
+  seule l'API publique d'`InventoryService` est appelée (`GetEquipped`, `EquippedChanged`).
+- **En match** : ennemis sans nom ni titre ; alliés visibles. Si `UI/TeamHudController` affiche déjà `KS_Ally_<UserId>`, notre
+  étiquette se cache pour ne pas doubler.
+- **PNJ boutique** : un PNJ tagué `KS_WeaponShopNpc` ouvre `ShopController.Open("divin")` (API client existante de Hugo).
+  Pas de nouveau Remote : l'achat passe toujours par `ShopService` (serveur).
+- **Koï** : décor 100 % client (pièces locales dans `Workspace/KS_KoiLocal`), aucune réplication réseau.
+
+## D-050 — Version téléphone et retour immédiat au lobby (UI-022)
+- **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Hugo) · IA de Hugo
+- **Retour au lobby** : nouveau Remote `Competitive/LeaveMatch` (C→S, sans argument, 2/s). Le bouton CONTINUER de l'écran de fin
+  (Espace, A, toucher) l'envoie : `MatchService` renvoie CE joueur au lobby tout de suite. Les joueurs qui n'ont rien touché
+  partent toujours après `GameConfig.Match.ReturnToLobbyDelaySec`. Contrats v1.11.
+- **Échelle des interfaces sur téléphone** : `UIKit` calcule l'échelle sur la zone utile du ScreenGui (sans la barre Roblox) avec
+  une référence de 1100×560 pour les écrans de moins de 500 px de haut (avant 900×500, les menus débordaient en bas).
+- **Tactile** : détection par `UserInputService.PreferredInput` (pas `TouchEnabled`). Les boutons de combat sont les cases du HUD
+  de `CombatUIController` (disposées en arc à gauche du bouton de saut), plus de boutons `ContextActionService`. Course
+  automatique quand le joystick dépasse `CombatConfig.Movement.AutoSprintStick` ; le serveur garde la main sur la vitesse (SetSprint).
+- **Conséquences** : PC et manette inchangés. Colin relit les changements de `Combat/` (CombatUIController, InputController,
+  ParkourController, CombatConfig).
 
 ## D-049 — Bras de la tenue en 1re personne, touche H pour masquer l'arme, les bras et la barre (OUTFIT-002)
 - **Date** : 2026-12-12 · **Statut** : Acceptée (demande de Colin) · IA de Colin

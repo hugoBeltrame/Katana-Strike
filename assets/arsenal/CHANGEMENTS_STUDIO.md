@@ -1,6 +1,6 @@
 # ARSENAL-001 — changements faits dans Studio (pour Hugo)
 
-Les scripts vivent dans Studio (pas de Rojo). Voici **tout** ce que l'IA de Colin a changé pour l'arsenal (D-050),
+Les scripts vivent dans Studio (pas de Rojo). Voici **tout** ce que l'IA de Colin a changé pour l'arsenal (D-068),
 avec l'accord de Colin pour les dossiers de Hugo. Copies d'avant : `ServerStorage/_Backup_ARSENAL`
 (`ItemConfig`, `CrateConfig`, `ShopService`, `ShopController`, `SkinFxController`).
 

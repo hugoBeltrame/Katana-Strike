@@ -1,6 +1,6 @@
 -- Bloc ajouté dans StarterPlayer/StarterPlayerScripts/Combat/SkinFxController (après la table FX), ARSENAL-001.
 -- Copie de référence pour GitHub (les scripts vivent dans Studio). Original : ServerStorage/_Backup_ARSENAL/SkinFxController.
--- ARSENAL-001 (D-050, IA de Colin) : les armes de l'arsenal (attribut Arsenal sur le modèle de Assets/Cosmetics) sans entrée
+-- ARSENAL-001 (D-068, IA de Colin) : les armes de l'arsenal (attribut Arsenal sur le modèle de Assets/Cosmetics) sans entrée
 -- ci-dessus reçoivent une aura selon leur rareté (Épique et au-dessus), aux couleurs de leurs pièces Neon. Divin : plus dense,
 -- plus lumineux, blanc nacré et or (D-048). Calculé une fois par skin, à la première demande (FX[skin]).
 local RARITY_FX: { [string]: { rate: number, size: number, life: number, light: number, burst: number, rise: number } } = {

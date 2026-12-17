@@ -1,4 +1,4 @@
-# Arsenal (ARSENAL-001, D-050)
+# Arsenal (ARSENAL-001, D-068)
 
 96 armes cosmétiques : 4 par rareté (Commun, Rare, Épique, Légendaire, Mythique, Divin) × 4 classes (Samouraï = Katana,
 Ninja = Shuriken, Éventail = Fan, Sarbacane = Blowgun). Livrées par vagues de 16. Divin : Robux uniquement, jamais en caisse.
