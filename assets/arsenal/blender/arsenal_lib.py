@@ -27,17 +27,26 @@ def blender_material(key):
     p = PALETTE[key]
     m = bpy.data.materials.new("KS_" + key)
     m.use_nodes = True
-    bsdf = m.node_tree.nodes.get("Principled BSDF")
+    # par type (le nom du nœud est traduit quand l'interface de Blender est en français)
+    bsdf = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf is None:
+        bsdf = m.node_tree.nodes.new("ShaderNodeBsdfPrincipled")
+        out = next((n for n in m.node_tree.nodes if n.type == "OUTPUT_MATERIAL"), None) or m.node_tree.nodes.new("ShaderNodeOutputMaterial")
+        m.node_tree.links.new(bsdf.outputs[0], out.inputs[0])
     col = [c / 255 for c in p["c"]] + [1]
-    bsdf.inputs["Base Color"].default_value = col
+
+    def inp(ident):  # par identifiant (les noms affichés peuvent être traduits)
+        return next(i for i in bsdf.inputs if i.identifier == ident)
+
+    inp("Base Color").default_value = col
     if p["m"] in ("Metal", "Foil"):
-        bsdf.inputs["Metallic"].default_value = 0.85
-        bsdf.inputs["Roughness"].default_value = 0.3
+        inp("Metallic").default_value = 0.85
+        inp("Roughness").default_value = 0.3
     else:
-        bsdf.inputs["Roughness"].default_value = 0.6
+        inp("Roughness").default_value = 0.6
     if p["m"] == "Neon":
-        bsdf.inputs["Emission Color"].default_value = col
-        bsdf.inputs["Emission Strength"].default_value = 4.0
+        inp("Emission Color").default_value = col
+        inp("Emission Strength").default_value = 1.3
     return m
 
 
@@ -401,7 +410,13 @@ def render_icon(path, size=512):
         sc.collection.objects.link(lo)
         lights.append(lo)
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    keep = set(objs) | {cam} | set(lights)
+    hidden = [o for o in sc.objects if o not in keep and not o.hide_render]
+    for o in hidden:
+        o.hide_render = True
     sc.render.filepath = path
     bpy.ops.render.render(write_still=True)
+    for o in hidden:
+        o.hide_render = False
     for o in [cam] + lights:
         bpy.data.objects.remove(o, do_unlink=True)

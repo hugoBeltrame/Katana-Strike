@@ -3,6 +3,45 @@
 > Historique des décisions techniques. Une décision « Proposée » doit être validée par Hugo (et Colin si elle touche au combat)
 > avant d'être appliquée. Format : ID, date, statut, contexte, décision, conséquences.
 
+## D-070 — Tenues Fondateur (une par classe) et titre « Fondateur » (FOND-002)
+- **Date** : 2026-12-17 · **Statut** : Acceptée (Colin, « feu vert » au plan) · IA de Colin
+- **4 tenues** rareté Fondateur, au-dessus de Divin : Shōgun Fondateur (Katana, o-yoroi laqué noir, casque à kuwagata d'or,
+  visage visible, jinbaori impérial), Ombre du Fondateur (Shuriken, shinobi de nuit, capuche **sans masque**, plastron or,
+  écharpe rouge, kunaïs d'or, lames de poignet), Impératrice du Fondateur (Éventail, kimono de cour, manches furisode,
+  grand éventail impérial ouvert dans le dos), Prêtre-dragon du Fondateur (Sarbacane, robe, cornes de dragon, chapelet
+  jade et or, carquois). Commun aux 4 : auréole or + rouge lumineux, blason du Fondateur dans le dos, palette noir / or /
+  rouge impérial. Faites dans Blender (`assets/tenues/blender/outfits_fondateur.py`, construites en direct dans la scène
+  ouverte de Colin par `live_fondateur_tenues.py`), exportées par le kit des tenues (D-048), importées dans
+  `Assets/Costumes/<ItemId>` par `MapTools/OutfitImporter` (IDs d'assets dans `assets/tenues/export/asset_ids.json`).
+- **Titre** `title_fondateur` (type Title, rareté Fondateur). Style dans `OverheadConfig.TitleTag.Rarity.Fondateur` :
+  contour épais (3), étoiles « ★ » (le « ✦ » n'existe pas dans la police Gotham), dégradé propre au titre (rouge → or →
+  or pâle → or → rouge). `OverheadController` accepte désormais un champ facultatif `Gradient` dans le style d'une rareté
+  (sinon `RarityGradients[rareté]` comme avant).
+- **Obtention** : uniquement par le code **FONDATEUR** existant (`CodeConfig`, aucun nouveau système) : il donne maintenant
+  les 4 skins (D-069) + les 4 tenues + le titre. Tous `exclusive = true`, `price = nil`, pas de `productId` : jamais en
+  caisse, jamais en vente (`ShopService.Purchase` → « pas en vente »), non recyclables, non échangeables (règle existante
+  des tenues sans prix ni produit). Le marchand Kimono (`OutfitShopController`) n'affiche une tenue exclusive que si le
+  joueur la possède déjà (pour l'équiper).
+- **Code FONDATEURTENUES** (ajout du 2026-12-18, demande de Colin) : pour ceux qui avaient déjà utilisé FONDATEUR avant
+  l'ajout des tenues : donne seulement les 4 tenues + le titre (une fois par joueur, même règles d'exclusivité).
+- **Attention** : un joueur qui a déjà utilisé le code ne reçoit pas les nouveaux objets (code une fois par joueur).
+  Jeu pas encore publié : seul le profil Studio de Colin l'avait utilisé ; pendant le test on a retiré `redeemedCodes.FONDATEUR`
+  de ce profil puis réutilisé le code (il possède donc tout, tenues et titre équipés).
+
+## D-069 — Skins Fondateur (un par classe), code FONDATEUR (FOND-001)
+- **Date** : 2026-12-17 · **Statut** : Acceptée (Colin, propriétaire du jeu, « feu vert » au plan) · IA de Colin
+- **4 skins** (un par classe, choix de Colin sur la carte de décision) : Tenka, la lame du Fondateur (katana),
+  Sceau du Fondateur (shuriken), Éventail impérial du Fondateur, Souffle du Fondateur (sarbacane). Faits dans Blender
+  (`assets/arsenal/blender/weapons_fondateur.py`, construits en direct dans la scène Blender ouverte de Colin par le module MCP
+  Blender, `live_fondateur.py`), 6 000 à 12 000 triangles, noir laqué / or royal / rouge impérial Neon. Même chaîne que
+  l'Arsenal (D-068) : Open Cloud (asset 117240317920265, inséré par `insert_asset` : `InsertService:LoadAsset` est maintenant
+  refusé) → `WeaponImporter` → `Assets/Cosmetics/<ItemId>`.
+- **Rareté `Fondateur`** (`ItemConfig.RarityOrder`, au sommet, couleur or, dégradé rouge → or → noir) ; `exclusive = true` :
+  jamais en caisse (absent de `CrateConfig`, `register.py` refuse), jamais en vente, non recyclable, jamais donné aux bots.
+- **Obtention** : uniquement le code `FONDATEUR` (`CodeConfig.Codes`, système existant D-029 : serveur, une fois par joueur,
+  `redeemedCodes`), qui donne les 4 skins. Aura propre (`SkinFxController`, `RARITY_FX.Fondateur`, or et rouge).
+- **Hugo, à relire** : `ItemConfig` (4 lignes + couleur / dégradé / ordre), `CodeConfig` (1 code). Copies : `ServerStorage/_Backup_FOND001`.
+
 ## D-068 — Arsenal : 96 armes Blender (4 par rareté × 6 raretés × 4 classes), Divin en Robux (ARSENAL-001)
 - **Date** : 2026-12-12 · **Statut** : Acceptée (Colin, propriétaire du jeu) · IA de Colin · **Hugo, à relire**
 - **Autorisation** : Colin autorise l'IA de Colin à modifier les dossiers de Hugo pour ce chantier (`ItemConfig`, caisses,
