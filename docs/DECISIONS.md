@@ -22,6 +22,8 @@
   caisse, jamais en vente (`ShopService.Purchase` → « pas en vente »), non recyclables, non échangeables (règle existante
   des tenues sans prix ni produit). Le marchand Kimono (`OutfitShopController`) n'affiche une tenue exclusive que si le
   joueur la possède déjà (pour l'équiper).
+- **Code FONDATEURTENUES** (ajout du 2026-12-18, demande de Colin) : pour ceux qui avaient déjà utilisé FONDATEUR avant
+  l'ajout des tenues : donne seulement les 4 tenues + le titre (une fois par joueur, même règles d'exclusivité).
 - **Attention** : un joueur qui a déjà utilisé le code ne reçoit pas les nouveaux objets (code une fois par joueur).
   Jeu pas encore publié : seul le profil Studio de Colin l'avait utilisé ; pendant le test on a retiré `redeemedCodes.FONDATEUR`
   de ce profil puis réutilisé le code (il possède donc tout, tenues et titre équipés).

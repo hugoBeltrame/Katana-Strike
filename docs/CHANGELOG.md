@@ -2,6 +2,9 @@
 
 > Une entrée par changement notable, la plus récente en haut. Format : date · auteur · tâche · description.
 
+## 2026-12-18
+- **Colin (IA)** · FOND-002 (D-070) · Nouveau code **FONDATEURTENUES** (demande de Colin) : les 4 tenues Fondateur + le titre, pour ceux qui avaient utilisé FONDATEUR avant l'ajout des tenues. Testé en playtest Studio : FONDATEUR déjà utilisé → refusé, FONDATEURTENUES → 4 tenues + titre, 2e essai refusé. Profil Studio de Colin remis comme avant le code (tenues et titre retirés, code non utilisé) pour qu'il l'essaie lui-même.
+
 ## 2026-12-17
 - **Colin (IA)** · FOND-002 (D-070) · 4 **tenues Fondateur** (une par classe) faites dans Blender en direct, importées dans `Assets/Costumes` (57 / 39 / 35 / 42 pièces, pose vérifiée sur mannequin R15 face et dos) + **titre « Fondateur »** (étoiles, contour épais, dégradé rouge-or). Obtenus seulement par le code FONDATEUR (jamais en caisse, en vente, recyclage ni échange ; le marchand Kimono ne montre une tenue exclusive qu'à son propriétaire). Testé en playtest Studio : code → 4 tenues + titre, 2e essai refusé, tenue Éventail Fondateur posée sur le personnage, titre équipé (`KS_Title = title_fondateur`), achat refusé « pas en vente », 0 objet Fondateur dans les caisses. Captures `docs/screenshots/fondateur/tenues-*` et `titre-fondateur.jpg`.
 - **Colin (IA)** · FOND-001 (D-069) · 4 skins **Fondateur** (un par classe) faits dans Blender en direct, importés dans `Assets/Cosmetics`, nouvelle rareté Fondateur (jamais en caisse, en vente ni recyclable), code **FONDATEUR** dans le système de codes existant (Paramètres). Testé en playtest Studio : code accepté (4 skins ajoutés), 2e essai refusé, skin équipé en main avec son aura, aucune arme Fondateur dans les caisses, Output sans erreur. Captures `docs/screenshots/fondateur/`.
